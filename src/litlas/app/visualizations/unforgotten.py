@@ -409,6 +409,17 @@ def render_unforgotten():
                 display: none;
             }}
 
+            .litlas-unforgotten-header {{
+                margin-bottom: 4px;
+            }}
+
+            .litlas-unforgotten-subtitle {{
+                margin-top: 2px;
+            }}
+
+            .litlas-unforgotten-grid {{
+                margin-top: 8px;
+            }}
             .litlas-unforgotten-subtitle .subtitle-mobile {{
                 display: inline;
             }}
