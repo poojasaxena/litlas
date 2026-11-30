@@ -111,8 +111,62 @@ def apply_map_style(m: folium.Map) -> None:
             border: 1px solid #D4C1A7 !important;
             border-radius: 4px !important;
         }
+        
+    /* Geographical attribution inside the map */
+    .litlas-map-attribution {
+        position: absolute;
+        bottom: 2px;
+        left: 2px;
+        transform: none;
+        width: max-content;
+        max-width: 90%;
+        z-index: 1000;
+        font-family: Georgia, serif;
+        font-size: 14px;
+        font-style: italic;
+        color: #795740;
+        text-align: left;
+        line-height: 1.4;
+        pointer-events: none;
+    }
+
+    .litlas-mobile-text {
+    display: none;
+}
+
+@media screen and (max-width: 640px) {
+    .litlas-desktop-text {
+        display: none;
+    }
+
+    .litlas-mobile-text {
+        display: inline;
+    }
+
+    .litlas-map-attribution {
+        font-size: 11px;
+        bottom: 2px;
+        left: 8px;
+        transform: none;
+        width: calc(100% - 145px);
+        text-align: left;
+        line-height: 1.3;
+    }
+}
+
     </style>
     """).substitute(ocean_color=OCEAN_COLOR)))
+
+    m.get_root().html.add_child(Element("""
+        <div class="litlas-map-attribution">
+            <span class="litlas-desktop-text">
+                Geographical attribution is based on authors’ countries of birth
+            </span>
+            <span class="litlas-mobile-text">
+                Mapped by authors’ birth countries.
+            </span>
+        </div>
+    """))
 
 class ResponsiveInitialView(MacroElement):
     def __init__(self):

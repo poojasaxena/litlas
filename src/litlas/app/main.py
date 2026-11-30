@@ -77,8 +77,8 @@ render_page_header(
     mobile_header_bottom_gap=-14,  # Pull the mobile navigation up toward the header
 )
 
-if not st.session_state.get("litlas_welcome_dismissed", False):
-
+##if not st.session_state.get("litlas_welcome_dismissed", False):
+if False:
     st.html("""
     <style>
     /* Shared welcome layout */
@@ -728,15 +728,32 @@ m.get_root().header.add_child(Element("""
 </style>
 """))
 
-# Discreet About Litlas invitation — above the map
+# About Litlas invitation and geographical attribution
+# Map instructions and About Litlas invitation
 st.html("""
 <style>
+.litlas-map-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.litlas-map-instruction {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #795740;
+    text-align: left;
+    line-height: 1.3;
+}
+
 .litlas-about-hint {
     font-family: Georgia, serif;
     font-size: 13px;
     font-style: italic;
     color: #896A50;
-    text-align: left;
+    text-align: right;
     white-space: nowrap;
     margin: 0;
     padding: 0;
@@ -754,19 +771,74 @@ st.html("""
     text-decoration: underline;
 }
 
+/* Mobile map introduction */
 @media screen and (max-width: 640px) {
+    .litlas-map-intro {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-top: -15px;
+    }
+
+    .litlas-map-instruction {
+        font-size: 11px;
+        text-align: left;
+        white-space: nowrap;
+        line-height: 1.3;
+    }
+
     .litlas-about-hint {
-        font-size: 10px;
+        font-size: 11px;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .litlas-about-hint a {
+        margin-left: 2px;
     }
 }
+
+.litlas-mobile-text {
+    display: none;
+}
+
+@media screen and (max-width: 640px) {
+    .litlas-desktop-text {
+        display: none;
+    }
+
+    .litlas-mobile-text {
+        display: inline;
+    }
+}
+
 </style>
 
-<div class="litlas-about-hint">
-    Curious about the story behind this atlas?
-    <a href="/About_Litlas">📖 About Litlas</a>
-</div>
-""")
+<div class="litlas-map-intro">
 
+    <div class="litlas-map-instruction">
+        <span class="litlas-desktop-text">
+            Select a country's flag to explore its literary journey.
+        </span>
+        <span class="litlas-mobile-text">
+            Tap a flag to explore.
+        </span>
+    </div>
+
+    <div class="litlas-about-hint">
+        <span class="litlas-desktop-text">
+            Curious about the story behind this atlas?
+        </span>
+        <span class="litlas-mobile-text">
+            Behind the atlas —
+        </span>
+        <a href="/About_Litlas">📖 About Litlas</a>
+    </div>
+
+</div>
+
+""")
 
 density_layer = add_reading_density(m, books, show=False)
 if density_layer is not None:
@@ -780,23 +852,31 @@ with st.container(key="litlas_main_map"):
         returned_objects=[],
         key="literarymap",
     )
+
 st.html(f"""
 <style>
+/* Desktop map positioning */
 @media screen and (min-width: 641px) {{
 
-    /* Move the About Litlas invitation upward */
-    .litlas-about-hint {{
+    .litlas-map-intro {{
         transform: translateY({MAP_TOP_OFFSET}px);
     }}
 
-    /* Move the map upward */
     .st-key-litlas_main_map {{
-        margin-top: {MAP_TOP_OFFSET}px !important;
+        margin-top: {MAP_TOP_OFFSET - 12}px !important;
     }}
+}}
 
+/* Mobile map positioning */
+@media screen and (max-width: 640px) {{
+
+    .st-key-litlas_main_map {{
+        margin-top: -10px !important;
+    }}
 }}
 </style>
 """)
+
 
 if mapped.empty:
     st.info('No author birth countries assigned yet. Run `litlas-prepare` in your terminal, then refresh this page.')
