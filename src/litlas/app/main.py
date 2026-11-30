@@ -5,6 +5,7 @@ import streamlit as st
 import folium
 from branca.element import Element
 import math
+import base64
 from html import escape
 from streamlit_folium import st_folium
 from litlas.processing.paths import load_config
@@ -591,6 +592,25 @@ TOTAL_COUNTRIES = len(sovereign_country_codes())
 explored_count = len(read_countries)
 unexplored_count = max(0, TOTAL_COUNTRIES - explored_count)
 
+
+ABOUT_ICON = """
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="#795740"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <rect width="8" height="18" x="3" y="3" rx="1"/>
+    <path d="M7 3v18"/>
+    <path d="M20.4 18.9c.2.5 0 1.1-.6 1.3l-1.9.7c-.5.2-1.1 0-1.3-.6L11.6 5.1c-.2-.5 0-1.1.6-1.3l1.9-.7c.5-.2 1.1 0 1.3.6Z"/>
+</svg>
+"""
+
+ABOUT_ICON_IMAGE = base64.b64encode(
+    ABOUT_ICON.encode("utf-8")
+).decode("ascii")
+
 journey_html = f"""
 <div class="litlas-journey-card" style="
     position:fixed;
@@ -833,12 +853,19 @@ st.html("""
         <span class="litlas-mobile-text">
             Behind the atlas —
         </span>
-        <a href="/About_Litlas">📖 About Litlas</a>
+        <a href="/About_Litlas">
+            <img src="data:image/svg+xml;base64,ABOUT_ICON_PLACEHOLDER"
+                width="15"
+                height="15"
+                alt=""
+                style="vertical-align: -3px;">
+            About Litlas
+        </a>
     </div>
 
 </div>
 
-""")
+""".replace("ABOUT_ICON_PLACEHOLDER", ABOUT_ICON_IMAGE))
 
 density_layer = add_reading_density(m, books, show=False)
 if density_layer is not None:
