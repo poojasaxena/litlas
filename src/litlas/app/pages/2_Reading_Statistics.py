@@ -1080,7 +1080,6 @@ div[role="dialog"]:has(.st-key-litlas_year_books, .st-key-litlas_rating_books)
    Reading Statistics — second-row subtitles
    ===================================================== */
 
-/* Second-row headings — mobile typography */
 @media screen and (max-width: 640px) {
     .litlas-second-row-title {
         font-size: 1.2rem !important;
@@ -1090,6 +1089,15 @@ div[role="dialog"]:has(.st-key-litlas_year_books, .st-key-litlas_rating_books)
     .litlas-second-row-subtitle {
         font-size: 12px !important;
         line-height: 1.3;
+        margin-top: 2px;
+    }
+
+    .litlas-second-row-header {
+        margin-bottom: 3px;
+    }
+
+    .litlas-highlight-row:first-child {
+        padding-top: 2px;
     }
 }
 
