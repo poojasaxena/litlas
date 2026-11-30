@@ -169,7 +169,7 @@ def pop_html(group, name, code):
 
             /* Country heading — mobile only */
             .litlas-country-popup > h3 {{
-                font-size: 14px !important;
+                font-size: 16px !important;
                 font-weight: 500;
                 line-height: 1.3;
                 margin: 0 0 5px;
