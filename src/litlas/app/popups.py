@@ -166,7 +166,16 @@ def pop_html(group, name, code):
                 width: 200px;
                 max-height: 260px;
             }}
+
+            /* Country heading — mobile only */
+            .litlas-country-popup > h3 {{
+                font-size: 14px !important;
+                font-weight: 500;
+                line-height: 1.3;
+                margin: 0 0 5px;
+            }}
         }}
+
         .litlas-interactive-stars {{
             display: inline-block;
             cursor: pointer;
