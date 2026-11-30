@@ -163,7 +163,7 @@ def apply_map_style(m: folium.Map) -> None:
                 Geographical attribution is based on authors’ countries of birth
             </span>
             <span class="litlas-mobile-text">
-                Mapped by authors’ birth countries.
+               By authors’ birthplaces
             </span>
         </div>
     """))
