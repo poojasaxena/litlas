@@ -394,7 +394,17 @@ def render_unforgotten():
             display: none;
         }}
 
-        @media (max-width: 600px) {{
+        @media screen and (max-width: 640px) {{
+            .litlas-unforgotten-title {{
+                font-size: 1.2rem !important;
+                font-weight: 600;
+            }}
+
+            .litlas-unforgotten-subtitle {{
+                font-size: 12px !important;
+                line-height: 1.3;
+            }}
+
             .litlas-unforgotten-subtitle .subtitle-desktop {{
                 display: none;
             }}
