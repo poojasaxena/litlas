@@ -854,11 +854,22 @@ st.html("""
             Behind the atlas —
         </span>
         <a href="/About_Litlas">
-            <img src="data:image/svg+xml;base64,ABOUT_ICON_PLACEHOLDER"
-                width="15"
-                height="15"
+            <img class="litlas-desktop-about-icon"
+                src="data:image/svg+xml;base64,ABOUT_ICON_PLACEHOLDER"
+                width="13"
+                height="13"
                 alt=""
                 style="vertical-align: -3px;">
+
+            <svg class="litlas-mobile-about-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="currentColor">
+                <path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+            </svg>
+
             About Litlas
         </a>
     </div>
