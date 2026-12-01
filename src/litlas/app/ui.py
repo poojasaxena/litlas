@@ -300,6 +300,7 @@ div[data-testid="stAlert"] [data-testid="stIconMaterial"] {
         padding-top: 0 !important;
         padding-bottom: 0 !important;
         margin-top: 0 !important;
+        margin-bottom: var(--mobile-header-bottom-gap, 0px) !important;
         row-gap: 8px !important;
     }
 
