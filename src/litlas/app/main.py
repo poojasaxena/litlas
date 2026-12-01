@@ -857,9 +857,22 @@ st.html("""
     }
 
     .litlas-mobile-about-icon {
-        display: inline-block !important;
-        vertical-align: -3px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 12px;
+        height: 12px;
+        border: 1.4px solid currentColor;
+        border-radius: 50%;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        font-weight: 700;
+        font-style: normal;
+        line-height: 1;
+        vertical-align: 0px;
         margin-right: 2px;
+        color: #795740;
     }
 }
 </style>
@@ -890,11 +903,8 @@ st.html("""
                 alt=""
                 style="vertical-align: -3px;">
 
-                <img class="litlas-mobile-about-icon"
-                    src="data:image/svg+xml;base64,MOBILE_ICON_PLACEHOLDER"
-                    width="14"
-                    height="14"
-                    alt="">
+                <span class="litlas-mobile-about-icon"
+                    aria-hidden="true">i</span>
 
             About Litlas
         </a>
@@ -902,7 +912,7 @@ st.html("""
 
 </div>
 
-""".replace("ABOUT_ICON_PLACEHOLDER", ABOUT_ICON_IMAGE))
+""".replace("ABOUT_ICON_PLACEHOLDER", ABOUT_ICON_IMAGE).replace("MOBILE_ICON_PLACEHOLDER", MOBILE_ABOUT_ICON_IMAGE))
 
 density_layer = add_reading_density(m, books, show=False)
 if density_layer is not None:
