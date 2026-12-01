@@ -832,7 +832,21 @@ st.html("""
         display: inline;
     }
 }
+.litlas-mobile-about-icon {
+    display: none;
+}
 
+@media screen and (max-width: 640px) {
+    .litlas-desktop-about-icon {
+        display: none !important;
+    }
+
+    .litlas-mobile-about-icon {
+        display: inline-block !important;
+        vertical-align: -3px;
+        margin-right: 2px;
+    }
+}
 </style>
 
 <div class="litlas-map-intro">
