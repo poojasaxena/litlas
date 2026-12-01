@@ -611,6 +611,21 @@ ABOUT_ICON_IMAGE = base64.b64encode(
     ABOUT_ICON.encode("utf-8")
 ).decode("ascii")
 
+MOBILE_ABOUT_ICON = """
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 24 24"
+     fill="#795740">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10
+             10 10 10-4.48 10-10S17.52 2 12 2z
+             M13 17h-2v-6h2v6z
+             M13 9h-2V7h2v2z"/>
+</svg>
+"""
+
+MOBILE_ABOUT_ICON_IMAGE = base64.b64encode(
+    MOBILE_ABOUT_ICON.encode("utf-8")
+).decode("ascii")
+
 journey_html = f"""
 <div class="litlas-journey-card" style="
     position:fixed;
@@ -875,14 +890,11 @@ st.html("""
                 alt=""
                 style="vertical-align: -3px;">
 
-            <svg class="litlas-mobile-about-icon"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                width="14"
-                height="14"
-                fill="currentColor">
-                <path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
-            </svg>
+                <img class="litlas-mobile-about-icon"
+                    src="data:image/svg+xml;base64,MOBILE_ICON_PLACEHOLDER"
+                    width="14"
+                    height="14"
+                    alt="">
 
             About Litlas
         </a>
