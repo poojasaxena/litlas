@@ -831,6 +831,8 @@ st.html("""
 
     .litlas-about-hint a {
         margin-left: 2px;
+        font-size: 11px !important;
+        font-weight: 400;
     }
 }
 
