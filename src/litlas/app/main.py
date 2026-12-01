@@ -61,7 +61,7 @@ render_page_header(
     mobile_illustration_top=0,  # Move the illustration up 4 px
 
     # Mobile layout of the text group
-    mobile_heading_gap=0,         # Gap between the illustration and text columns
+    mobile_heading_gap=60,         # Gap between the illustration and text columns
     mobile_heading_offset_x=-45,  # Move the entire text group left 45 px
 
     # Individual elements, from top to bottom
@@ -75,7 +75,7 @@ render_page_header(
     mobile_ornament_offset_y=-12,  # Move the line up
     mobile_subtitle_offset_x=13,   # Where stories meet the world
     mobile_subtitle_offset_y=-12,  # Move “Where stories meet the world” up
-    mobile_header_bottom_gap=90,   # Pull the mobile navigation up toward the header
+    mobile_header_bottom_gap=-14,   # Pull the mobile navigation up toward the header
 )
 
 ##if not st.session_state.get("litlas_welcome_dismissed", False):
