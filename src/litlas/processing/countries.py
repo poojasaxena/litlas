@@ -36,6 +36,7 @@ TERRITORY_MERGES = {
 }
 
 COUNTRY_DISPLAY_NAMES = {
+    "GRL": "Greenland",
     "VEN": "Venezuela",
     "VAT": "Vatican City",
     "FSM": "Micronesia",
@@ -72,6 +73,7 @@ SPECIAL_COORDINATES = {
     "XKX": [42.6, 21.0],    # Kosovo
     "TWN": [23.7, 121.0],  # Taiwan
     "PSE": [31.9, 35.2],   # Palestine
+    "GRL": [72.0, -40.0],  # Greenland
 }
 
 
@@ -92,6 +94,8 @@ ALIASES = {
     "Czech Republic": "CZE",
     "Kosovo": "XKX",
     "Ivory Coast": "CIV",
+    "Greenland": "GRL",
+
 }
 
 def iso3(name):
@@ -127,9 +131,9 @@ def sovereign_country_codes() -> frozenset[str]:
             f"Unexpected UN member-state count: {len(members)}"
         )
 
-    accepted = members | {"VAT", "PSE", "TWN"}
+    accepted = members | {"VAT", "PSE", "TWN","GRL"}
 
-    if len(accepted) != 196:
+    if len(accepted) != 197:
         raise ValueError(
             f"Unexpected Litlas country count: {len(accepted)}"
         )
@@ -138,7 +142,7 @@ def sovereign_country_codes() -> frozenset[str]:
 
 
 def is_litlas_country(iso: str) -> bool:
-    """Check whether an ISO3 code belongs to Litlas's 195 countries."""
+    """Check whether an ISO3 code belongs to Litlas's accepted literary territories."""
     return (
         isinstance(iso, str)
         and iso.strip().upper() in sovereign_country_codes()
