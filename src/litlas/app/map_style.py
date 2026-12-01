@@ -189,7 +189,14 @@ class ResponsiveInitialView(MacroElement):
                 litlasMap.scrollWheelZoom.disable();
 
             } else {
-                litlasMap.fitBounds([[-55, -170], [75, 180]]);
+                litlasMap.fitBounds(
+                    [[-55, -170], [75, 180]],
+                    {
+                        paddingTopLeft: [0, 50],
+                        paddingBottomRight: [0, 0],
+                        animate: false
+                    }
+                );
             }
         {% endmacro %}
         """)
