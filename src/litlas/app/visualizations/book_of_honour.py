@@ -330,7 +330,7 @@ def render_book_of_honour(authors):
     /* Mobile — raise the Exceptional ornament */
         .honour-mobile .honour-left-page .honour-divider {
             position: relative;
-            top: -20px;
+            top: -15px;
         }
 
 }
