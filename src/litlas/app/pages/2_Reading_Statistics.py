@@ -3056,30 +3056,31 @@ with favourite_col:
 
             # Visual indicator on a 0-5 scale.
             score_width = min(100, max(0, score / 5 * 100))
-
+            
             cards.append(dedent(f"""
             <div style="
                 background:#F5EFE4;
                 border:1px solid #D4C1A7;
                 border-radius:7px;
-                padding:13px 16px;
-                margin-bottom:{'0' if i == len(favourites) - 1 else '10px'};
+                padding:{'8px 10px' if is_mobile else '13px 16px'};
+                margin-bottom:{'0' if i == len(favourites) - 1 else ('6px' if is_mobile else '10px')};
                 font-family:Georgia,serif;
                 color:#58412F;
+                line-height:{'1.25' if is_mobile else 'normal'};
             ">
                 <div style="
                     display:flex;
                     align-items:center;
                     justify-content:space-between;
-                    gap:10px;
+                    gap:{'6px' if is_mobile else '10px'};
                 ">
                     <span style="
-                        font-size:18px;
+                        font-size:{'14px' if is_mobile else '18px'};
                         font-weight:bold;
                     ">{name}</span>
 
                     <span style="
-                        font-size:19px;
+                        font-size:{'15px' if is_mobile else '19px'};
                         font-style:italic;
                         color:#A47B43;
                     ">{roman_ranks[i]}</span>
@@ -3088,9 +3089,9 @@ with favourite_col:
                 <div style="
                     display:flex;
                     justify-content:space-between;
-                    gap:10px;
-                    margin-top:7px;
-                    font-size:13px;
+                    gap:{'6px' if is_mobile else '10px'};
+                    margin-top:{'3px' if is_mobile else '7px'};
+                    font-size:{'11px' if is_mobile else '13px'};
                     color:#81776E;
                 ">
                     <span>{books} books · {rated} rated</span>
@@ -3101,8 +3102,8 @@ with favourite_col:
 
                 <div style="
                     background:#E2D5C3;
-                    height:5.0px;
-                    margin-top:12px;
+                    height:{'3px' if is_mobile else '5px'};
+                    margin-top:{'6px' if is_mobile else '12px'};
                     border-radius:4px;
                     overflow:hidden;
                 ">
