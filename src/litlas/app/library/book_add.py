@@ -17,6 +17,19 @@ add_book = get_repository().add_book
 
 def render_add_book():
     """Render the Add a Book workspace."""
+    if st.session_state.pop("reset_add_book_form", False):
+        for key in (
+            "add_book_title",
+            "add_book_author",
+            "add_book_country",
+            "add_book_existing_country",
+            "add_book_confirm_similar",
+            "add_book_rating",
+            "add_book_pages",
+            "add_book_date",
+            "add_book_reading_note",
+        ):
+            st.session_state.pop(key, None)
 
     with connect() as db:
         authors = db.execute(
@@ -120,6 +133,69 @@ def render_add_book():
                     key="add_book_existing_country",
                 )
 
+
+    # -------------------------------------------------
+    # Existing-book duplicate protection
+    # -------------------------------------------------
+    duplicate_book = False
+
+    if title.strip() and author_id is not None:
+
+        normalized_title = " ".join(title.split()).casefold()
+
+        with connect() as db:
+            existing_books = db.execute(
+                """
+                SELECT display_title, original_title
+                FROM books
+                WHERE author_id = %s
+                  AND excluded_from_display = 0
+                """,
+                (author_id,),
+            ).fetchall()
+
+        duplicate_book = any(
+            normalized_title == " ".join(str(value).split()).casefold()
+            for book in existing_books
+            for value in (
+                book["display_title"],
+                book["original_title"],
+            )
+            if value
+        )
+
+    if duplicate_book:
+        st.html("""
+            <div style="
+                text-align:center;
+                font-family:Georgia,serif;
+                padding:8px 0 12px;
+                line-height:1.4;
+            ">
+                <div style="
+                    color:#A47B43;
+                    font-size:18px;
+                ">❦</div>
+
+                <div style="
+                    color:#79533D;
+                    font-size:15px;
+                    font-weight:600;
+                ">
+                    Already in your literary collection
+                </div>
+
+                <div style="
+                    color:#81776E;
+                    font-size:13px;
+                    font-style:italic;
+                    margin-top:3px;
+                ">
+                    To revisit or revise this entry,
+                    use Edit a Book.
+                </div>
+            </div>
+        """)
     # -------------------------------------------------
     # New-author duplicate protection
     # -------------------------------------------------
@@ -141,8 +217,6 @@ def render_add_book():
     # -------------------------------------------------
     # Book details
     # -------------------------------------------------
-    if "added_book" in st.session_state:
-        st.session_state.pop("add_book_reading_note", None)
 
     with st.form(
         "add_book_form",
@@ -157,6 +231,7 @@ def render_add_book():
                     "My rating",
                     list(RATING_OPTIONS),
                     index=0,
+                    key="add_book_rating",
                 )
 
             with col5:
@@ -166,6 +241,7 @@ def render_add_book():
                     value=0,
                     step=1,
                     help="Leave at 0 if unknown.",
+                    key="add_book_pages",
                 )
 
             with col6:
@@ -191,6 +267,7 @@ def render_add_book():
             "Add to Litlas",
             type="secondary",
             width="stretch",
+            disabled=duplicate_book,
         )
 
     if "added_book" in st.session_state:
@@ -256,5 +333,7 @@ def render_add_book():
             st.error(str(exc))
         else:
             st.session_state["added_book"] = title.strip()
+            st.session_state["reset_add_book_form"] = True
+            st.cache_data.clear()
             st.rerun()
 

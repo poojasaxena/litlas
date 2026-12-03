@@ -659,6 +659,37 @@ def add_book(
                 raise ValueError("Selected author does not exist.")
 
 
+
+        # Prevent accidental duplicate books for the same author.
+        normalized_title = " ".join(title.split()).casefold()
+
+        existing_books = db.execute(
+            """
+            SELECT goodreads_id, display_title, original_title
+            FROM books
+            WHERE author_id = %s
+              AND excluded_from_display = 0
+            """,
+            (author_id,),
+        ).fetchall()
+
+        for book in existing_books:
+            existing_titles = {
+                " ".join(str(value).split()).casefold()
+                for value in (
+                    book["display_title"],
+                    book["original_title"],
+                )
+                if value
+            }
+
+            if normalized_title in existing_titles:
+                raise ValueError(
+                    f"'{title}' already exists in your library. "
+                    "Use Edit a Book to modify its details "
+                    "or reading note."
+                )
+
         # A literary work must exist for country statistics
         # and unique-work counting.
         db.execute(
