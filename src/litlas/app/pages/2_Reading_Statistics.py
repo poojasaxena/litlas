@@ -2436,6 +2436,27 @@ with recent_col:
                     width: 100% !important;
                     flex: none !important;
                 }
+
+                /* Mobile — Ratings header only */
+
+    .st-key-litlas_ratings_header {
+        margin-top: 20px !important;
+    }
+
+    .st-key-litlas_ratings_header
+    [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .st-key-litlas_ratings_header
+    [data-testid="stColumn"] {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
             }
             @media screen and (min-width: 641px) {
                 .litlas-recent-reads {
@@ -2466,19 +2487,20 @@ books_by_rating["unrated"] = cached_ratings.get("unrated", [])
 
 
 with ratings_col:
-    heading_col, toggle_col = st.columns(
-        [3, 2], vertical_alignment="center"
-    )
-
-    with heading_col:
-        st.subheader("Ratings")
-
-    with toggle_col:
-        show_unrated = st.checkbox(
-            "Show unrated",
-            value=False,
-            key="litlas_show_unrated",
+    with st.container(key="litlas_ratings_header"):
+        heading_col, toggle_col = st.columns(
+            [3, 2], vertical_alignment="center"
         )
+
+        with heading_col:
+            st.subheader("Ratings")
+
+        with toggle_col:
+            show_unrated = st.checkbox(
+                "Show unrated",
+                value=False,
+                key="litlas_show_unrated",
+            )
 
     if ratings.empty:
         st.info("No rated books available yet.")
