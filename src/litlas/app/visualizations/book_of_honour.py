@@ -335,7 +335,7 @@ def render_book_of_honour(authors):
 
     .honour-mobile .honour-right-page
     .honour-mobile-group:nth-child(2) {
-        transform: translateY(-5px);
+        transform: translateY(-10px);
     }
 }
         </style>
