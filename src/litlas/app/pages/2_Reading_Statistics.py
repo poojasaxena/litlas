@@ -1063,26 +1063,7 @@ div[role="dialog"]:has(.st-key-litlas_year_books, .st-key-litlas_rating_books)
     }
 }
 
-/* Mobile — Ratings heading and checkbox side by side */
-@media screen and (max-width: 640px) {
 
-    [data-testid="stHorizontalBlock"]:has(
-        > [data-testid="stColumn"] .st-key-litlas_show_unrated
-    ) {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        gap: 8px !important;
-    }
-
-    [data-testid="stHorizontalBlock"]:has(
-        > [data-testid="stColumn"] .st-key-litlas_show_unrated
-    ) > [data-testid="stColumn"] {
-        width: auto !important;
-        min-width: 0 !important;
-        flex: 1 1 0 !important;
-    }
-}
 
 /* Litlas — Show unrated checkbox */
 
