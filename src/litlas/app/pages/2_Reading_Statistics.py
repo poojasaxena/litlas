@@ -3039,7 +3039,7 @@ with favourite_col:
                 ["favourite_score", "rated_books", "author"],
                 ascending=[False, False, True],
             )
-            .head(4)
+            .head(5)
             .reset_index(drop=True)
         )
 
@@ -3062,7 +3062,7 @@ with favourite_col:
                 background:#F5EFE4;
                 border:1px solid #D4C1A7;
                 border-radius:7px;
-                padding:{'8px 10px' if is_mobile else '13px 16px'};
+                padding:{'8px 10px' if is_mobile else '9px 16px'};
                 margin-bottom:{'0' if i == len(favourites) - 1 else ('6px' if is_mobile else '10px')};
                 font-family:Georgia,serif;
                 color:#58412F;
@@ -3096,7 +3096,7 @@ with favourite_col:
                 ">
                     <span>{books} books · {rated} rated</span>
                     <span style="color:#A47B43;">
-                        {average:.1f}★ average
+                        {score:.2f} score
                     </span>
                 </div>
 
