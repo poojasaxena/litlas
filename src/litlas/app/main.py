@@ -184,6 +184,14 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
         max-width: 320px !important;
         margin: 0 auto !important;
     }
+    
+    .st-key-litlas_welcome_mobile_image [data-testid="stImageContainer"] {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+
 
     /* Bring the entry button closer to the instruction */
     .st-key-litlas_enter_atlas {
