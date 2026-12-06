@@ -168,7 +168,7 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
         align-items: center !important;
         width: 100% !important;
         max-width: 100% !important;
-        margin: -80px auto 0 !important;
+        margin: -100px auto 0 !important;
         opacity: 0.8 !important;
     }
 
