@@ -166,7 +166,7 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
         display: block !important;
         max-width: 320px;
         margin: 0 auto;
-        margin-top: -75px !important;
+        margin-top: -80px !important;
     }
 
     /* Bring the entry button closer to the instruction */
