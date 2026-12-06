@@ -229,7 +229,7 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
 
         st.html("""
         <p class="litlas-welcome-instruction">
-            Welcome to Iris’s personal reading journey through world literature.
+            Welcome to Pooja’s personal reading journey through world literature.
         </p>
         """)
 
