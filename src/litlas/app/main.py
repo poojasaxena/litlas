@@ -163,12 +163,19 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
     }
 
     .st-key-litlas_welcome_mobile_image {
-        display: block !important;
+        display: flex !important;
+        flex-direction: column;
+        align-items: center !important;
+        width: 100%;
         max-width: 320px;
-        margin: 0 auto;
-        position: center;
-        margin-top: -80px !important;
+        margin: -80px auto 0 !important;
         opacity: 0.8 !important;
+    }
+
+    .st-key-litlas_welcome_mobile_image img {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     /* Bring the entry button closer to the instruction */
