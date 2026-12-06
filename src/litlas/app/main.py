@@ -153,7 +153,7 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
         }
 
         .litlas-welcome-instruction {
-            margin-top: -25px;
+            margin-top: -20px;
             font-size: 14px;
             line-height: 1.4;
         }
