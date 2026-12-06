@@ -163,33 +163,21 @@ if not st.session_state.get("litlas_welcome_dismissed", False):
     }
 
     .st-key-litlas_welcome_mobile_image {
-        display: flex !important;
-        flex-direction: column;
-        align-items: center !important;
-        width: 100% !important;
-        max-width: 100% !important;
+        display: block !important;
+        max-width: 320px;
         margin: -80px auto 0 !important;
         opacity: 0.8 !important;
     }
 
-    .st-key-litlas_welcome_mobile_image [data-testid="stImage"] {
-        display: flex !important;
-        justify-content: center !important;
-        width: 100% !important;
+    /* Centre Streamlit's inner image wrapper */
+    .st-key-litlas_welcome_mobile_image
+    [data-testid="stFullScreenFrame"] > div {
+        margin-inline: auto !important;
     }
 
+    /* Compensate for asymmetric whitespace in the original image */
     .st-key-litlas_welcome_mobile_image img {
-        display: block !important;
-        width: 100% !important;
-        max-width: 320px !important;
-        margin: 0 auto !important;
-    }
-    
-    .st-key-litlas_welcome_mobile_image [data-testid="stImageContainer"] {
-        display: flex !important;
-        justify-content: center !important;
-        width: 100% !important;
-        margin: 0 auto !important;
+        transform: translateX(15px) !important;
     }
 
 
