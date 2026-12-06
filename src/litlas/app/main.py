@@ -79,7 +79,7 @@ render_page_header(
 )
 
 ##if not st.session_state.get("litlas_welcome_dismissed", False):
-if False:
+if not st.session_state.get("litlas_welcome_dismissed", False):
     st.html("""
     <style>
     /* Shared welcome layout */
@@ -120,7 +120,7 @@ if False:
     /* Instruction */
     .litlas-welcome-instruction {
         font-family: Georgia, serif;
-        font-size: 14px;
+        font-size: 18px;
         font-style: italic;
         color: #795740;
         text-align: center;
@@ -212,7 +212,7 @@ if False:
 
         st.html("""
         <p class="litlas-welcome-instruction">
-            Select a country's flag to explore its literary journey.
+            Welcome to Iris’s personal reading journey through world literature.
         </p>
         """)
 
