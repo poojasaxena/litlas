@@ -11,6 +11,7 @@ backup_dir = "Backups"
 
 [map]
 flag_size = 14
+mobile_flag_size = 11
 height = 580
 mobile_height = 380
 top_offset= -25

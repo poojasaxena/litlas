@@ -38,7 +38,19 @@ from litlas.app.ui import apply_page_style, render_page_header
 config = load_config()
 map_config = config.get("map", {})
 
-FLAG_SIZE = map_config.get("flag_size", 14)
+user_agent = st.context.headers.get("user-agent", "").lower()
+
+is_mobile = any(
+    device in user_agent
+    for device in ("android", "iphone", "ipod", "mobile")
+)
+
+FLAG_SIZE = (
+    map_config.get("mobile_flag_size", 11)
+    if is_mobile
+    else map_config.get("flag_size", 14)
+)
+
 MAP_TOP_OFFSET = int(map_config.get("top_offset", -25))
 
 st.set_page_config(page_title='Literary Atlas',
