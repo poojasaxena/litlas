@@ -96,9 +96,73 @@ def render_unforgotten_editor() -> None:
             border-color: #90684f;
         }
 
-        @media (max-width: 768px) {
-            .st-key-litlas_unforgotten_panel { padding: 12px; }
+        /* Delete — same styling as Edit a Book */
+.st-key-unforgotten_delete_area button {
+    width: auto !important;
+    min-height: 28px !important;
+    padding: 2px 8px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #512D29 !important;
+    font-size: 13px !important;
+}
+
+.st-key-unforgotten_delete_area button p {
+    color: #512D29 !important;
+    font-size: 13px !important;
+}
+
+.st-key-unforgotten_delete_area button:hover p {
+    color: #35201D !important;
+    text-decoration: underline !important;
+}
+
+    @media (max-width: 768px) {
+        .st-key-litlas_unforgotten_panel {
+            padding: 12px;
+            gap: 0.1rem !important;
         }
+
+        /* Vertical spacing between widgets */
+        .st-key-litlas_unforgotten_panel
+        [data-testid="stVerticalBlock"] {
+            gap: 0.25rem !important;
+        }
+
+        /* Spacing between stacked columns */
+        .st-key-litlas_unforgotten_panel
+        [data-testid="stHorizontalBlock"] {
+            gap: 0.25rem !important;
+        }
+
+        /* Remove additional form spacing */
+        .st-key-litlas_unforgotten_panel
+        [data-testid="stForm"] {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .st-key-unforgotten_delete_area {
+            margin: 0 !important;
+        }
+
+        /* Compact character count */
+        .st-key-litlas_unforgotten_panel
+        [data-testid="stCaptionContainer"] {
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 0 !important;
+        }
+
+        .st-key-litlas_unforgotten_panel
+        [data-testid="stCaptionContainer"] p {
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.2 !important;
+        }
+
+    }
         </style>
         """,
         unsafe_allow_html=True,
@@ -195,23 +259,20 @@ def render_unforgotten_editor() -> None:
                     key=f"{prefix}_visible",
                 )
 
-            _, delete_col, save_col, message_col, _ = st.columns(
-                [1.5, 1, 1, 0.8, 1.5],
-                gap="small",
-                vertical_alignment="center",
+            save_requested = st.form_submit_button(
+                "Save",
+                type="secondary",
+                width="stretch",
             )
-            with save_col:
-                save_requested = st.form_submit_button(
-                    "Save", type="secondary", width="stretch"
-                )
-            with message_col:
-                message = st.session_state.pop("unforgotten_message", None)
-                if message:
-                    st.markdown(
-                        f'<span style="color:#90684f;font-size:13px;'
-                        f'white-space:nowrap;">✓ {message}</span>',
-                        unsafe_allow_html=True,
-                    )
+
+        message = st.session_state.pop("unforgotten_message", None)
+
+        if message:
+            st.markdown(
+                f'<span style="color:#90684f;font-size:13px;">'
+                f'✓ {message}</span>',
+                unsafe_allow_html=True,
+            )
 
         delete_requested = False
 
