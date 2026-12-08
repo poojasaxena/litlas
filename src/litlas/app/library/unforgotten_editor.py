@@ -88,11 +88,14 @@ def render_unforgotten_editor() -> None:
         .st-key-litlas_unforgotten_panel div[data-testid="stCaptionContainer"] {
             margin: 0;
         }
-        .st-key-litlas_unforgotten_panel [data-testid="stFormSubmitButton"] button {
+        /* Save — warm brown */
+        .st-key-litlas_unforgotten_panel
+        [data-testid="stFormSubmitButton"] button[kind="secondary"] {
             background: #90684f;
             color: white;
             border-color: #90684f;
         }
+
         @media (max-width: 768px) {
             .st-key-litlas_unforgotten_panel { padding: 12px; }
         }
@@ -124,7 +127,7 @@ def render_unforgotten_editor() -> None:
         prefix = f"unforgotten_{selected_id}" if item else "unforgotten_new"
         default_work = str(item["work_id"]) if item else None
 
-        with st.form(f"{prefix}_form", clear_on_submit=False, border=False):
+        with st.form(f"{prefix}_form", clear_on_submit=False, border=False, enter_to_submit=False,):
             col_name, col_familiar, col_work = st.columns(3, gap="small")
             with col_name:
                 name = st.text_input(
@@ -197,10 +200,6 @@ def render_unforgotten_editor() -> None:
                 gap="small",
                 vertical_alignment="center",
             )
-            with delete_col:
-                delete_requested = st.form_submit_button(
-                    "Delete", disabled=item is None, width="stretch"
-                )
             with save_col:
                 save_requested = st.form_submit_button(
                     "Save", type="secondary", width="stretch"
@@ -213,6 +212,16 @@ def render_unforgotten_editor() -> None:
                         f'white-space:nowrap;">✓ {message}</span>',
                         unsafe_allow_html=True,
                     )
+
+        delete_requested = False
+
+        if item is not None:
+            with st.container(key="unforgotten_delete_area"):
+                delete_requested = st.button(
+                    "Delete character",
+                    key="unforgotten_delete_button",
+                    type="tertiary",
+                )
 
         if save_requested:
             if not name.strip():
