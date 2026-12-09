@@ -90,8 +90,21 @@ render_page_header(
     mobile_header_bottom_gap=30,   # Pull the mobile navigation up toward the header
 )
 
-##if not st.session_state.get("litlas_welcome_dismissed", False):
-if not st.session_state.get("litlas_welcome_dismissed", False):
+# Check whether the authenticated user is the Litlas owner.
+owner_email = str(
+    st.secrets.get("admin_email", "")
+).strip().casefold()
+
+is_owner = (
+    bool(owner_email)
+    and bool(getattr(st.user, "is_logged_in", False))
+    and st.user.get("email_verified") is True
+    and str(st.user.get("email", "")).strip().casefold()
+    == owner_email
+)
+
+# Show the welcome page only to visitors who have not dismissed it.
+if not is_owner and not st.session_state.get("litlas_welcome_dismissed", False):
     st.html("""
     <style>
     /* Shared welcome layout */
