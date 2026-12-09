@@ -829,7 +829,7 @@ m.get_root().header.add_child(Element("""
     .litlas-journey-card {
         bottom: 2px !important;
         right: 2px !important;
-        width: 110px !important;
+        width: 100px !important;
         padding: 3px 4px !important;
         box-sizing: border-box !important;
         background: rgba(250, 247, 241, 0.98) !important;
@@ -839,6 +839,7 @@ m.get_root().header.add_child(Element("""
     .litlas-journey-card > div:first-child {
         font-size: 10px !important;
         line-height: 1.1 !important;
+        white-space: nowrap !important;
     }
 
     /* Numbers */
