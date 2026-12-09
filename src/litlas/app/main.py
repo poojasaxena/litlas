@@ -825,28 +825,32 @@ m.get_root().html.add_child(Element(journey_html))
 m.get_root().header.add_child(Element("""
 <style>
 @media screen and (max-width: 640px) {
+
     .litlas-journey-card {
         bottom: 2px !important;
         right: 2px !important;
-        width: 120px !important;
-        padding: 5px 6px !important;
+        width: 100px !important;
+        padding: 3px 4px !important;
         box-sizing: border-box !important;
         background: rgba(250, 247, 241, 0.98) !important;
     }
 
-    /* Explored Card main heading font size */
+    /* Main heading */
     .litlas-journey-card > div:first-child {
-        font-size: 11px !important;
+        font-size: 10px !important;
+        line-height: 1.1 !important;
     }
 
-    /* Explored Number font size */
+    /* Numbers */
     .litlas-journey-card > div:nth-child(2) > div > div:first-child {
-        font-size: 13px !important;
+        font-size: 12px !important;
+        line-height: 1.1 !important;
     }
 
-    /* Awaiting Explored font size */
+    /* Explored and Awaiting labels */
     .litlas-journey-card > div:nth-child(2) > div > div:last-child {
-    font-size: 10px !important;
+        font-size: 9px !important;
+        line-height: 1.1 !important;
     }
 }
 </style>
