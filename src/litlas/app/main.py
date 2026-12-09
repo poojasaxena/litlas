@@ -737,7 +737,8 @@ journey_html = f"""
         text-align:center;
         margin-bottom:0;
     ">
-        My Literary Journey
+    <span class="journey-desktop-title">My Literary Journey</span>
+    <span class="journey-mobile-title">Literary Journey</span>
     </div>
 
     <div style="
