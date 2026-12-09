@@ -103,6 +103,53 @@ is_owner = (
     == owner_email
 )
 
+if not is_owner:
+    welcome_storage = st.components.v2.component(
+        "litlas_welcome_storage",
+        js="""
+        export default function(component) {
+            const { data, setStateValue } = component;
+
+            let dismissed = Boolean(data.dismissed);
+
+            try {
+                if (dismissed) {
+                    localStorage.setItem(
+                        "litlas_welcome_dismissed", "true"
+                    );
+                }
+
+                dismissed = dismissed || (
+                    localStorage.getItem(
+                        "litlas_welcome_dismissed"
+                    ) === "true"
+                );
+            } catch (error) {
+                // Fall back to the current session.
+            }
+
+            setStateValue("dismissed", dismissed);
+        }
+        """,
+    )
+
+    welcome_result = welcome_storage(
+        key="litlas_welcome_storage",
+        data={
+            "dismissed": st.session_state.get(
+                "litlas_welcome_dismissed", False
+            )
+        },
+        default={"dismissed": None},
+        on_dismissed_change=lambda: None,
+    )
+
+    if welcome_result.dismissed is None:
+        st.stop()
+
+    if welcome_result.dismissed:
+        st.session_state["litlas_welcome_dismissed"] = True
+        
 # Show the welcome page only to visitors who have not dismissed it.
 if not is_owner and not st.session_state.get("litlas_welcome_dismissed", False):
     st.html("""
