@@ -2495,12 +2495,15 @@ with ratings_col:
         with heading_col:
             st.subheader("Ratings")
 
-        with toggle_col:
-            show_unrated = st.checkbox(
-                "Show unrated",
-                value=False,
-                key="litlas_show_unrated",
-            )
+        show_unrated = False
+
+        if can_edit_ratings:
+            with toggle_col:
+                show_unrated = st.checkbox(
+                    "Show unrated",
+                    value=False,
+                    key="litlas_show_unrated",
+                )
 
     if ratings.empty:
         st.info("No rated books available yet.")
@@ -2778,7 +2781,7 @@ with history_col:
     else:
         fig_history = build_year_spines_figure(
             history,
-            spine_width=0.80 if is_mobile else 0.60,
+            spine_width=0.6 if is_mobile else 0.8,
             image_height=430,
         )
 
