@@ -2781,7 +2781,7 @@ with history_col:
     else:
         fig_history = build_year_spines_figure(
             history,
-            spine_width=0.6 if is_mobile else 0.8,
+            spine_width=0.8 if is_mobile else 0.8,
             image_height=430,
         )
 
