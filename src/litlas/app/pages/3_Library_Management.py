@@ -30,6 +30,8 @@ from litlas.app.library.unforgotten_editor import render_unforgotten_editor
 ADD_BOOK_ICON = str(illustration_path("add_book"))
 EDIT_BOOK_ICON = str(illustration_path("edit_book"))
 AUTHOR_ICON = str(illustration_path("author"))
+FAVOURITE_ICON = str(illustration_path("favourite"))
+UNFORGOTTEN_ICON = str(illustration_path("unforgotten"))
 
 def image_to_base64(path: str) -> str:
     return base64.b64encode(Path(path).read_bytes()).decode("ascii")
@@ -511,7 +513,7 @@ st.markdown(
     }
 
     .st-key-litlas_library_navigation {
-        margin-top: -70px !important;
+        margin-top: -100px !important;
     }
 
 
@@ -584,7 +586,7 @@ st.markdown(
 
     /* Unforgotten — smaller mobile label */
     .st-key-litlas_library_navigation
-    div[class*="st-key-tool_Unforgotten"]
+    div[class*="st-key-tool_unforgotten_details"]
     button:is([kind="secondary"], [kind="primary"])
     [data-testid="stMarkdownContainer"] p {
         font-size: 9px !important;
@@ -942,6 +944,81 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+favourite_icon_b64 = image_to_base64(FAVOURITE_ICON)
+
+st.markdown(
+    f"""
+    <style>
+    /* Vintage author illustration on the Author Details button */
+    .st-key-tool_favourite_details
+    span[data-has-shortcut="false"] > span:first-child {{
+        font-size: 0 !important;
+        display: block !important;
+        width: 80px !important;
+        height: 60px !important;
+        background-image: url("data:image/png;base64,{favourite_icon_b64}") !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+    }}
+
+    /* Hide the original emoji */
+    .st-key-tool_favourite_details
+    span[data-has-shortcut="false"] > span:first-child span {{
+        visibility: hidden !important;
+    }}
+
+    /* Mobile illustration size */
+    @media screen and (max-width: 640px) {{
+        .st-key-tool_favourite_details
+        span[data-has-shortcut="false"] > span:first-child {{
+            width: 33px !important;
+            height: 30px !important;
+        }}
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+unforgotten_icon_b64 = image_to_base64(UNFORGOTTEN_ICON)
+
+st.markdown(
+    f"""
+    <style>
+    /* Vintage author illustration on the Author Details button */
+    .st-key-tool_unforgotten_details
+    span[data-has-shortcut="false"] > span:first-child {{
+        font-size: 0 !important;
+        display: block !important;
+        width: 80px !important;
+        height: 60px !important;
+        background-image: url("data:image/png;base64,{unforgotten_icon_b64}") !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+    }}
+
+    /* Hide the original emoji */
+    .st-key-tool_unforgotten_details
+    span[data-has-shortcut="false"] > span:first-child span {{
+        visibility: hidden !important;
+    }}
+
+    /* Mobile illustration size */
+    @media screen and (max-width: 640px) {{
+        .st-key-tool_unforgotten_details
+        span[data-has-shortcut="false"] > span:first-child {{
+            width: 33px !important;
+            height: 30px !important;
+        }}
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 if "library_tool" not in st.session_state:
     st.session_state.library_tool = None
 
@@ -961,6 +1038,8 @@ with st.container(key="litlas_library_navigation"):
                     "Add a Book": "tool_add_book",
                     "Edit a Book": "tool_edit_book",
                     "Author": "tool_author_details",
+                    "Favourites": "tool_favourite_details",
+                    "Unforgotten": "tool_unforgotten_details",
                 }.get(name, f"tool_{name}"),
                 type="primary" if selected else "secondary",
                 width="stretch",

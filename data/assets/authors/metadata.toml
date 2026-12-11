@@ -644,3 +644,215 @@ artist = "Terry Ballard"
 credit = "https://www.flickr.com/photos/terryballard/40684622480/"
 attribution = ""
 modifications = "Resized and converted to WebP"
+
+[Q25298820]
+name = "Becky Chambers"
+wikidata_id = "Q25298820"
+wikidata_label = "Becky Chambers"
+birth_year = 1985
+portrait = "Q25298820.webp"
+portrait_status = "collected"
+commons_filename = "Matsunaga-phxcc-2016-drinks-w-authors-7599.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Matsunaga-phxcc-2016-drinks-w-authors-7599.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Bruce Matsunaga"
+credit = "https://www.flickr.com/photos/brucematsunaga/27707360642/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q96393602]
+name = "Beth O'Leary"
+wikidata_id = "Q96393602"
+wikidata_label = "Beth O'Leary"
+birth_year = 1992
+portrait_status = "review_required"
+
+[Q16984354]
+name = "Bill Burnett"
+wikidata_id = "Q16984354"
+wikidata_label = "Bill Burnett"
+portrait_status = "missing"
+
+[Q483927]
+name = "Bruce Cumings"
+wikidata_id = "Q483927"
+wikidata_label = "Bruce Cumings"
+birth_year = 1943
+portrait = "Q483927.webp"
+portrait_status = "collected"
+commons_filename = "BruceCumings.jpg"
+source = "https://commons.wikimedia.org/wiki/File:BruceCumings.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Jimiwo"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q120197860]
+name = "Carley Fortune"
+wikidata_id = "Q120197860"
+wikidata_label = "Carley Fortune"
+birth_year = 1984
+portrait_status = "missing"
+
+[Q1065817]
+name = "Charles Portis"
+wikidata_id = "Q1065817"
+wikidata_label = "Charles Portis"
+birth_year = 1933
+death_year = 2020
+portrait_status = "missing"
+
+[Q110831185]
+name = "Charlie Donlea"
+wikidata_id = "Q110831185"
+wikidata_label = "Charlie Donlea"
+birth_year = 1982
+portrait_status = "missing"
+
+[Q46926]
+name = "Chetan Bhagat"
+wikidata_id = "Q46926"
+wikidata_label = "Chetan Bhagat"
+birth_year = 1974
+portrait = "Q46926.webp"
+portrait_status = "collected"
+commons_filename = "Chetan bhagat 1.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Chetan_bhagat_1.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Vicharam"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q278917]
+name = "Claire Keegan"
+wikidata_id = "Q278917"
+wikidata_label = "Claire Keegan"
+birth_year = 1968
+portrait = "Q278917.webp"
+portrait_status = "collected"
+commons_filename = "Dublin Writers Festival 2007 (686228986) (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Dublin_Writers_Festival_2007_(686228986)_(cropped).jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Ian Oliver from Dublin, Ireland"
+credit = "Dublin Writers Festival 2007"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q120610837]
+name = "Clare Leslie Hall"
+wikidata_id = "Q120610837"
+wikidata_label = "Clare Leslie Hall"
+portrait_status = "missing"
+
+[Q58416607]
+name = "Clare Pooley"
+wikidata_id = "Q58416607"
+wikidata_label = "Clare Pooley"
+birth_year = 1970
+portrait_status = "missing"
+
+[Q64217567]
+name = "Claudia Guadalupe Martinez"
+wikidata_id = "Q64217567"
+wikidata_label = ""
+portrait_status = "review_required"
+
+[Q120076425]
+name = "Clémence Michallon"
+wikidata_id = "Q120076425"
+wikidata_label = "Clémence Michallon"
+portrait_status = "missing"
+
+[Q18348293]
+name = "Colleen Hoover"
+wikidata_id = "Q18348293"
+wikidata_label = "Colleen Hoover"
+birth_year = 1979
+portrait = "Q18348293.webp"
+portrait_status = "collected"
+commons_filename = "Colleen Hoover Video Call.png"
+source = "https://commons.wikimedia.org/wiki/File:Colleen_Hoover_Video_Call.png"
+license = "CC BY 3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0"
+artist = "\"GBH\" on YouTube"
+credit = "YouTube: https://www.youtube.com/watch?v=E-LgeQdtTLc – View/save archived versions on archive.org"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q351701]
+name = "Daniel Goleman"
+wikidata_id = "Q351701"
+wikidata_label = "Daniel Goleman"
+birth_year = 1946
+portrait = "Q351701.webp"
+portrait_status = "collected"
+commons_filename = "Daniel Goleman - World Economic Forum Annual Meeting 2011.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Daniel_Goleman_-_World_Economic_Forum_Annual_Meeting_2011.jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "World Economic Forum"
+credit = "Flickr: Daniel Goleman - World Economic Forum Annual Meeting 2011"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q185714]
+name = "Daniel Keyes"
+wikidata_id = "Q185714"
+wikidata_label = "Daniel Keyes"
+birth_year = 1927
+death_year = 2014
+portrait_status = "missing"
+
+[Q72653]
+name = "Danielle Steel"
+wikidata_id = "Q72653"
+wikidata_label = "Danielle Steel"
+birth_year = 1947
+portrait = "Q72653.webp"
+portrait_status = "collected"
+commons_filename = "Danielle Steel, 1987.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Danielle_Steel,_1987.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "From the Baltimore Sun on November 22, 1987, page 14N, via newspapers.com, https://www.newspapers.com/article/the-baltimore-sun-danielle-steel-1987/206057182/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q62112277]
+name = "Delia Owens"
+wikidata_id = "Q62112277"
+wikidata_label = "Delia Owens"
+birth_year = 1949
+portrait_status = "missing"
+
+[Q283267]
+name = "Dharamvir Bharati"
+wikidata_id = "Q283267"
+wikidata_label = "Dharamvir Bharati"
+birth_year = 1926
+death_year = 1997
+portrait = "Q283267.webp"
+portrait_status = "collected"
+commons_filename = "Dharamvir Bharti Konkani Vishwakosh.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Dharamvir_Bharti_Konkani_Vishwakosh.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Multiple Authors Goa University"
+credit = "Konkani Vishwakosh"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q236829]
+name = "Diana Wynne Jones"
+wikidata_id = "Q236829"
+wikidata_label = "Diana Wynne Jones"
+birth_year = 1934
+death_year = 2011
+portrait_status = "missing"
