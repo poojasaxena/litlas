@@ -1913,3 +1913,201 @@ artist = "Tulane Public Relations"
 credit = "Flickr: Michael Ondaatje"
 attribution = ""
 modifications = "Resized and converted to WebP"
+
+[Q30933986]
+name = "Michiko Aoyama"
+wikidata_id = "Q30933986"
+wikidata_label = "Michiko Aoyama"
+birth_year = 1970
+portrait_status = "missing"
+
+[Q455930]
+name = "Mieko Kawakami"
+wikidata_id = "Q455930"
+wikidata_label = "Mieko Kawakami"
+birth_year = 1976
+portrait = "Q455930.webp"
+portrait_status = "collected"
+commons_filename = "Mieko Kawakami.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Mieko_Kawakami.jpg"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+artist = "Millswyn"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q93166]
+name = "Milan Kundera"
+wikidata_id = "Q93166"
+wikidata_label = "Milan Kundera"
+birth_year = 1929
+death_year = 2023
+portrait = "Q93166.webp"
+portrait_status = "collected"
+commons_filename = "Milan Kundera redux.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Milan_Kundera_redux.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Elisa Cabot"
+credit = "This image has been extracted from another file"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q13563026]
+name = "Min Jin Lee"
+wikidata_id = "Q13563026"
+wikidata_label = "Min Jin Lee"
+birth_year = 1968
+portrait = "Q13563026.webp"
+portrait_status = "collected"
+commons_filename = "2018-us-nationalbookfestival-min-jin-lee.jpg"
+source = "https://commons.wikimedia.org/wiki/File:2018-us-nationalbookfestival-min-jin-lee.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Fuzheado"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q53672]
+name = "Mo Hayder"
+wikidata_id = "Q53672"
+wikidata_label = "Mo Hayder"
+birth_year = 1962
+death_year = 2021
+portrait_status = "missing"
+
+[Q110475788]
+name = "Morgan Housel"
+wikidata_id = "Q110475788"
+wikidata_label = "Morgan Housel"
+portrait_status = "missing"
+
+[Q260026]
+name = "Nancy Mitford"
+wikidata_id = "Q260026"
+wikidata_label = "Nancy Mitford"
+birth_year = 1904
+death_year = 1973
+portrait = "Q260026.webp"
+portrait_status = "collected"
+commons_filename = "Nancy-Mitford.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nancy-Mitford.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unidentified photographer for Bassano Ltd"
+credit = "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof. This may be due to recognition of the \"sweat of the brow\" doctrine, allowing works to be eligible for protection through skill and labour, and not purely by originality as is the case in the United States (where this website is hosted). These claims may or may not be valid in all jurisdictions.\nAs such, use of this image in the jurisdiction of the claimant or other countries may be regarded as copyright infringement. Please see Commons:When to use the PD-Art tag for more information."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1966159]
+name = "Natalie Goldberg"
+wikidata_id = "Q1966159"
+wikidata_label = "Natalie Goldberg"
+birth_year = 1948
+portrait = "Q1966159.webp"
+portrait_status = "collected"
+commons_filename = "Natalie Goldberg.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Natalie_Goldberg.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = ""
+credit = ""
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q741456]
+name = "Nathaniel Branden"
+wikidata_id = "Q741456"
+wikidata_label = "Nathaniel Branden"
+birth_year = 1930
+death_year = 2014
+portrait = "Q741456.webp"
+portrait_status = "collected"
+commons_filename = "Nathaniel Branden c. 1972.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nathaniel_Branden_c._1972.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "Daily News\n\nSun, Apr 09, 1972 ·Page 101"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q210059]
+name = "Neil Gaiman"
+wikidata_id = "Q210059"
+wikidata_label = "Neil Gaiman"
+birth_year = 1960
+portrait = "Q210059.webp"
+portrait_status = "collected"
+commons_filename = "Kyle-cassidy-neil-gaiman-April-2013.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kyle-cassidy-neil-gaiman-April-2013.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Kyle Cassidy"
+credit = "By email"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q111472131]
+name = "Nguyễn Phan Quế Mai"
+wikidata_id = "Q111472131"
+wikidata_label = "Nguyễn Phan Quế Mai"
+birth_year = 1973
+portrait = "Q111472131.webp"
+portrait_status = "collected"
+commons_filename = "Nguyễn Phan Quế Mai 01.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nguy%E1%BB%85n_Phan_Qu%E1%BA%BF_Mai_01.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Bengt Oberger"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q219377]
+name = "Nicholas Sparks"
+wikidata_id = "Q219377"
+wikidata_label = "Nicholas Sparks"
+birth_year = 1965
+portrait = "Q219377.webp"
+portrait_status = "collected"
+commons_filename = "Nicholas-Sparks-Autograph-1-4-06.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nicholas-Sparks-Autograph-1-4-06.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Lance Cpl. Drew W. Barker"
+credit = "http://www.marines.mil/units/mcieast/mcblejeune/_layouts/imagemeta.aspx?image=http://www.marines.mil/units/mcieast/mcblejeune/PublishingImages/2008/SPARKS6hr.jpg"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q28086152]
+name = "Nicola Upson"
+wikidata_id = "Q28086152"
+wikidata_label = "Nicola Upson"
+birth_year = 1970
+portrait_status = "missing"
+
+[Q43718]
+name = "Nikolai Gogol"
+wikidata_id = "Q43718"
+wikidata_label = "Nikolai Gogol"
+birth_year = 1809
+death_year = 1852
+portrait = "Q43718.webp"
+portrait_status = "collected"
+commons_filename = "N.Gogol by F.Moller (1840, Tretyakov gallery).jpg"
+source = "https://commons.wikimedia.org/wiki/File:N.Gogol_by_F.Moller_(1840,_Tretyakov_gallery).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Otto Friedrich Theodor von Möller"
+credit = "Tretyakov Gallery"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q116984567]
+name = "Olivia Atwater"
+wikidata_id = "Q116984567"
+wikidata_label = "Olivia Atwater"
+portrait_status = "missing"

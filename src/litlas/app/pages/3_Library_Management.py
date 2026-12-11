@@ -780,6 +780,70 @@ st.markdown(
         padding: 3px 0;
         color: #58412F;
     }
+
+    .st-key-litlas_author_edit_identity
+    [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+        gap: 6px !important;
+        align-items: end !important;
+    }
+
+    .st-key-litlas_author_edit_identity
+    [data-testid="stColumn"] {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .st-key-author_rename_toggle button {
+        background: transparent !important;
+        border: 1px solid #D4C1A7 !important;
+        color: #906A52 !important;
+        box-shadow: none !important;
+    }
+
+    .st-key-author_rename_toggle button p {
+        color: #906A52 !important;
+        font-size: 13px !important;
+    }
+
+    .st-key-litlas_author_edit_actions
+    [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+        align-items: center !important;
+    }
+
+    .st-key-litlas_author_edit_actions
+    [data-testid="stColumn"] {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .st-key-litlas_author_edit_actions
+    [data-testid="stFormSubmitButton"] button {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .st-key-author_delete_button button {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #906A52 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 28px !important;
+        padding: 2px 0 !important;
+    }
+
+    .st-key-author_delete_button button p {
+        color: #906A52 !important;
+        font-size: 13px !important;
+        font-weight: normal !important;
+    }
+
 }
 
 /* Compact mobile dropdown menus */

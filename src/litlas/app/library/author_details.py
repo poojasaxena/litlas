@@ -6,6 +6,7 @@ import pycountry
 from html import escape
 import streamlit as st
 from litlas.app.library.author_collection import render_author_collection
+from litlas.app.ui import is_mobile_browser
 
 from litlas.processing.countries import (
     COUNTRY_DISPLAY_NAMES,
@@ -218,12 +219,12 @@ def render_author_details():
                 == author_id
             ),
         ):
-            country_col, action_col = st.columns(
-                [4, 1],
-                gap="small",
-                vertical_alignment="bottom",
-            )
-
+            with st.container(key="litlas_author_edit_identity"):
+                country_col, action_col = st.columns(
+                    [3, 1],
+                    gap="small",
+                    vertical_alignment="bottom",
+                )
             with country_col:
                 if renaming:
                     new_name = st.text_input(
@@ -266,9 +267,12 @@ def render_author_details():
                     st.rerun()
 
             # Two actions, one compact row.
-            save_col, delete_col = st.columns(
-                2, gap="large"
-            )
+            with st.container(key="litlas_author_edit_actions"):
+                save_col, delete_col = st.columns(
+                    2,
+                    gap="small",
+                    vertical_alignment="center",
+                )
 
             with save_col:
                 with st.form(
@@ -343,11 +347,9 @@ def render_author_details():
                         st.rerun()
 
             # Explain disabled deletion in one small line.
+ 
             if deletion_blocked:
-                st.caption(
-                    f"Deletion unavailable: {books} book(s) "
-                    f"and {works} work(s) are linked."
-                )
+                st.caption(f"Deletion unavailable: {books} book(s) are linked.")
 
             # --------------------------------------------------
             # DELETE CONFIRMATION — only for unlinked authors
