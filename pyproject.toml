@@ -32,6 +32,7 @@ dependencies = [
     "country_converter>=0.7,<1",
     "psycopg[binary]>=3.2,<4",
     "shapely>=2.1,<3",
+    "tomli-w>=1.0",
 ]
 
 [project.scripts]
@@ -39,6 +40,7 @@ litlas = "litlas.launcher:main"
 litlas-cloud = "litlas.cloud_launcher:main"
 litlas-prepare = "litlas.processing.prepare:main"
 litlas-enrich = "litlas.enrichment.enrich:main"
+litlas-portraits = "litlas.enrichment.author_portraits:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

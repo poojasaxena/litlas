@@ -4,6 +4,7 @@ Conservative birthplace lookup. Never silently substitute citizenship for birthp
 """
 
 import requests
+import re
 from litlas.processing.countries import iso3
 
 API = 'https://www.wikidata.org/w/api.php'
@@ -12,8 +13,12 @@ class WikidataRateLimit(RuntimeError):
     """Raised when Wikidata asks the client to slow down."""
     pass
 
-HEADERS = {'User-Agent': 'PersonalLiteraryAtlas/0.1 (local personal research)'}
-
+HEADERS = {
+    "User-Agent": (
+        "Litlas/1.0 "
+        "(https://litlas.streamlit.app/)"
+    )
+}
 
 def api(params):
     response = requests.get(API, params={'format':'json', **params}, headers=HEADERS, timeout=18)
@@ -140,3 +145,88 @@ def resolve_birth_country(author):
 
     except (requests.RequestException, ValueError, KeyError) as exc:
         return "", f"lookup error: {str(exc)[:85]}", ""
+
+
+def claim_values(entry, prop):
+    """Return non-deprecated claim values, preferred claims first."""
+
+    claims = [
+        claim
+        for claim in entry.get("claims", {}).get(prop, [])
+        if claim.get("rank") != "deprecated"
+    ]
+
+    claims.sort(
+        key=lambda claim: claim.get("rank") != "preferred"
+    )
+
+    values = []
+
+    for claim in claims:
+        value = (
+            claim.get("mainsnak", {})
+            .get("datavalue", {})
+            .get("value")
+        )
+
+        if value is not None:
+            values.append(value)
+
+    return values
+
+
+def extract_year(entry, prop):
+    """Extract a year from a Wikidata date claim."""
+
+    for value in claim_values(entry, prop):
+
+        if not isinstance(value, dict):
+            continue
+
+        if value.get("precision", 0) < 9:
+            continue
+
+        match = re.match(
+            r"^([+-])(\d+)-",
+            value.get("time", ""),
+        )
+
+        if match:
+            year = int(match.group(2))
+            return -year if match.group(1) == "-" else year
+
+    return None
+
+
+def get_author_biography(qid):
+    """Retrieve portrait references and lifespan information."""
+
+    entry = entity(qid)
+
+    if not entry or "missing" in entry:
+        raise ValueError(f"Wikidata entity not found: {qid}")
+
+    if "Q5" not in claim_values_as_ids(entry, "P31"):
+        raise ValueError(f"Entity is not a human: {qid}")
+
+    return {
+        "wikidata_id": qid,
+        "wikidata_label": label(entry),
+        "birth_year": extract_year(entry, "P569"),
+        "death_year": extract_year(entry, "P570"),
+        "portraits": [
+            value
+            for value in claim_values(entry, "P18")
+            if isinstance(value, str)
+        ],
+    }
+
+
+def claim_values_as_ids(entry, prop):
+    """Extract entity identifiers from valid claims."""
+
+    return [
+        value["id"]
+        for value in claim_values(entry, prop)
+        if isinstance(value, dict) and value.get("id")
+    ]

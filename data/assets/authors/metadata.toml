@@ -1,0 +1,134 @@
+[Q132524]
+name = "Ayn Rand"
+wikidata_id = "Q132524"
+wikidata_label = "Ayn Rand"
+birth_year = 1905
+death_year = 1982
+portrait = "Q132524.webp"
+portrait_status = "collected"
+commons_filename = "Ayn Rand (1943 Talbot portrait).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ayn_Rand_(1943_Talbot_portrait).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Photo portrait credited to \"Talbot\" (though not on original dust jacket). Published by the Bobbs-Merrill Company."
+credit = "Scan via rohrbachlibrary.wordpress.com (direct link to jpg). The portrait as originally published on the dust jacket of The Fountainhead can be seen at this listing on Worthpoint."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q39212]
+name = "John Steinbeck"
+wikidata_id = "Q39212"
+wikidata_label = "John Steinbeck"
+birth_year = 1902
+death_year = 1968
+portrait = "Q39212.webp"
+portrait_status = "collected"
+commons_filename = "John Steinbeck 1939 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:John_Steinbeck_1939_(cropped).jpg"
+license = "Public domain"
+license_url = ""
+artist = "McFadden Publications, Inc.; no photographer credited; photo likely the work of Sonya Noskowiak, as Steinbeck is wearing the same clothes from her 1935 studio session that produced the work shown here: https://www.si.edu/object/npg_NPG.2006.74"
+credit = "Photoplay, November 1939 (page 22)\n\nPhotograph is flipped horizontally for magazine publication"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q611672]
+name = "Larry McMurtry"
+wikidata_id = "Q611672"
+wikidata_label = "Larry McMurtry"
+birth_year = 1936
+death_year = 2021
+portrait = "Q611672.webp"
+portrait_status = "collected"
+commons_filename = "Larry McMurtry Photo Last Picture Show 1966.png"
+source = "https://commons.wikimedia.org/wiki/File:Larry_McMurtry_Photo_Last_Picture_Show_1966.png"
+license = "Public domain"
+license_url = ""
+artist = "Douglas Peel"
+credit = "This photo was scanned from the dust jacket of the original edition of the novel \"The Last picture show\" (1966), published by Dial Press. Cropped to include only the portrait and lightly retouched by uploader.\n\nhttps://www.dustjackets.com/pages/books/4765/larry-mcmurtry/last-picture-show-the"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q7243]
+name = "Leo Tolstoy"
+wikidata_id = "Q7243"
+wikidata_label = "Leo Tolstoy"
+birth_year = 1828
+death_year = 1910
+portrait = "Q7243.webp"
+portrait_status = "collected"
+commons_filename = "L.N.Tolstoy Prokudin-Gorsky.jpg"
+source = "https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Sergei Prokudin-Gorskii"
+credit = "http://vm1.culture.ru/gosudarstvennyy_muzey_tolstogo/catalog/0003600108/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q535]
+name = "Victor Hugo"
+wikidata_id = "Q535"
+wikidata_label = "Victor Hugo"
+birth_year = 1802
+death_year = 1885
+portrait = "Q535.webp"
+portrait_status = "collected"
+commons_filename = "Victor Hugo by Étienne Carjat 1876 - full.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Étienne Carjat"
+credit = "Bibliothèque nationale de France"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q38337]
+name = "Alexandre Dumas"
+wikidata_id = "Q38337"
+wikidata_label = "Alexandre Dumas"
+birth_year = 1802
+death_year = 1870
+portrait = "Q38337.webp"
+portrait_status = "collected"
+commons_filename = "Alexander Dumas père par Nadar - Google Art Project.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Alexander_Dumas_p%C3%A8re_par_Nadar_-_Google_Art_Project.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Nadar"
+credit = "ZgHm9RK24bLVIg at Google Cultural Institute maximum zoom level"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q11685653]
+name = "Amor Towles"
+wikidata_id = "Q11685653"
+wikidata_label = "Amor Towles"
+birth_year = 1964
+portrait = "Q11685653.webp"
+portrait_status = "collected"
+commons_filename = "Amor towles 8125754.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Amor_towles_8125754.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Frypie"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q5686]
+name = "Charles Dickens"
+wikidata_id = "Q5686"
+wikidata_label = "Charles Dickens"
+birth_year = 1812
+death_year = 1870
+portrait = "Q5686.webp"
+portrait_status = "collected"
+commons_filename = "Dickens Gurney head.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Jeremiah Gurney"
+credit = "Heritage Auction Gallery"
+attribution = ""
+modifications = "Resized and converted to WebP"

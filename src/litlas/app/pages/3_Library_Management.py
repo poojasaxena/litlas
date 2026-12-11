@@ -180,8 +180,8 @@ if is_postgres():
 TOOLS = [
     ("Add a Book", "📚"),
     ("Edit a Book", "📖"),
-    ("Favourites", "🤎"),
     ("Author", "✒️"),
+    ("Favourites", "🤎"),
     ("Unforgotten", "📜"),
 ]
 

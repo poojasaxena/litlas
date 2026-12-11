@@ -137,3 +137,15 @@ def illustration_path(name: str) -> Path:
         ) from exc
 
     return resolve_project_path(configured)
+
+
+def author_portrait_dir() -> Path:
+    """Resolve the directory containing author portraits."""
+    configured = load_config()["authors"]["portrait_dir"]
+    return resolve_project_path(configured)
+
+
+def author_metadata_path() -> Path:
+    """Resolve the author profile metadata file."""
+    configured = load_config()["authors"]["metadata"]
+    return resolve_project_path(configured)

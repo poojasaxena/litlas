@@ -4,6 +4,9 @@ goodreads = "Goodreads"
 litlas = "Litlas"
 reading_date = "Reading_Dates"
 
+[authors]
+portrait_dir = "data/assets/authors/portraits"
+metadata = "data/assets/authors/metadata.toml"
 
 [database]
 filename = "litlas.db"
