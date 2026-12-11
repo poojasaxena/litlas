@@ -16,6 +16,7 @@ from litlas.app.library.author_favourites import (
     render_author_favourites,
     render_favourite_collection,
 )
+
 from textwrap import dedent
 from litlas.app.library.author_details import render_author_details
 from litlas.app.library.book_add import render_add_book
@@ -1016,13 +1017,34 @@ if selected_tool:
                 render_favourite_collection()
 
     elif selected_tool == "Author Details":
-        st.subheader("Author Details")
-        st.caption("Find, correct, or add authors to your literary atlas.")
 
-        editor_col, _ = st.columns([1.2, 1.8], gap="large")
+        editor_col, _ = st.columns(
+            [2, 1],
+            gap="large",
+        )
 
         with editor_col:
-            with st.container(border=True, key="litlas_editor_card"):
+            with st.container(
+                border=True,
+                key="litlas_editor_card",
+            ):
+                st.markdown("""
+                    <div style="
+                        font-family:Georgia,serif;
+                        font-size:23px;
+                        font-style:italic;
+                        font-weight:600;
+                        color:#795740;
+                    ">
+                        Explore an Author
+                    </div>
+                """, unsafe_allow_html=True)
+
+                st.caption(
+                    "Rediscover the authors and stories "
+                    "along your literary journey."
+                )
+
                 render_author_details()
 
 

@@ -5,7 +5,9 @@ from difflib import SequenceMatcher
 import pycountry
 from html import escape
 import streamlit as st
-
+from litlas.app.library.author_collection import (
+    render_author_collection,
+)
 from litlas.processing.countries import (
     COUNTRY_DISPLAY_NAMES,
     country_name,
@@ -104,6 +106,7 @@ def render_author_details():
         )
 
         st.session_state["author_rename_mode"] = False
+        st.session_state.pop("author_delete_pending", None)
         st.session_state.pop("author_deleted_message", None)
 
     with connect() as db:
@@ -116,13 +119,14 @@ def render_author_details():
 
     name = (
             st.selectbox(
-                "Author name",
+                "Explore an Author",
                 options=author_names,
                 index=None,
                 placeholder="Find or enter an author...",
                 accept_new_options=True,
                 filter_mode="contains",
                 key="author_details_name",
+                label_visibility="collapsed", # visible
                 on_change=author_name_changed,
             )
             or ""
@@ -197,187 +201,200 @@ def render_author_details():
         books, works = get_author_dependencies(author_id)
         deletion_blocked = bool(books or works)
 
-        renaming = st.session_state.get("author_rename_mode", False)
+        # Display the author's literary profile first.
+        render_author_collection(author_id)
 
-        country_col, action_col = st.columns(
-            [4, 1],
-            gap="small",
-            vertical_alignment="bottom",
+        renaming = st.session_state.get(
+            "author_rename_mode", False
         )
 
-        with country_col:
-            if renaming:
-                new_name = st.text_input(
-                    "New author name",
-                    value=author["name"],
-                    key=f"author_new_name_{author_id}",
-                ).strip()
-                iso3 = author["iso3"]
-            else:
-                new_name = author["name"]
-
-                current_iso3 = author["iso3"]
-                country_index = (
-                    country_codes.index(current_iso3)
-                    if current_iso3 in country_codes
-                    else None
-                )
-
-                iso3 = st.selectbox(
-                    "Country",
-                    options=country_codes,
-                    index=country_index,
-                    format_func=country_name,
-                    placeholder="Select country...",
-                    key=f"author_country_{author_id}",
-                )
-
-        ## Rename action
-        with action_col:
-            if st.button(
-                "Cancel" if renaming else "Rename",
-                key="author_rename_toggle",
-                type="secondary",
-                width="stretch",
-            ):
-                if renaming:
-                    st.session_state.pop(f"author_new_name_{author_id}", None)
-
-                st.session_state["author_rename_mode"] = not renaming
-                st.rerun()
-
-        # Two actions, one compact row.
-        save_col, delete_col = st.columns(
-            2, gap="large"
-        )
-
-        with save_col:
-            with st.form(
-                f"save_author_form_{author_id}",
-                border=False,
-            ):
-                save_submitted = st.form_submit_button(
-                    "Save Changes",
-                    type="secondary",
-                    width="stretch",
-                )
-
-        with delete_col:
-            with st.form(
-                f"delete_request_form_{author_id}",
-                border=False,
-            ):
-                delete_requested = st.form_submit_button(
-                    "Delete Author",
-                    type="secondary",
-                    disabled=deletion_blocked,
-                    width="stretch",
-                    key="author_delete_button",
-                )
-
-        ## Show confirmation if author details were recently saved.
-        saved = st.session_state.get("author_details_saved")
-
-        if saved and saved[0] == author_id:
-            st.markdown(
-                f"""
-                <div style="
-                    color:#6E4B3A;
-                    font-family:Georgia,serif;
-                    font-size:14px;
-                    margin-top:-18px;
-                    margin-bottom:14px;
-                    padding-left:6px;
-                ">
-                    ✓ Saved: {escape(saved[1])}
-                </div>
-                """,
-                unsafe_allow_html=True,
+        with st.expander(
+            "Edit author details",
+            expanded=(
+                renaming
+                or st.session_state.get("author_delete_pending")
+                == author_id
+            ),
+        ):
+            country_col, action_col = st.columns(
+                [4, 1],
+                gap="small",
+                vertical_alignment="bottom",
             )
 
-
-        # Save changes.
-        if save_submitted:
-            name_to_save = new_name if renaming else author["name"]
-
-            if not name_to_save.strip():
-                st.error("Author name cannot be empty.")
-            else:
-                try:
-                    update_author_details(
-                        author_id=author_id,
-                        name=name_to_save,
-                        country=country_name(iso3) if iso3 else "",
-                        iso3=iso3 or "",
-                    )
-                except ValueError as exc:
-                    st.error(str(exc))
+            with country_col:
+                if renaming:
+                    new_name = st.text_input(
+                        "New author name",
+                        value=author["name"],
+                        key=f"author_new_name_{author_id}",
+                    ).strip()
+                    iso3 = author["iso3"]
                 else:
-                    st.session_state["author_details_pending_name"] = name_to_save
-                    st.session_state["author_details_selected_id"] = author_id
-                    st.session_state["author_rename_mode"] = False
-                    st.session_state["author_details_saved"] = (
-                        author_id,
-                        name_to_save,
+                    new_name = author["name"]
+
+                    current_iso3 = author["iso3"]
+                    country_index = (
+                        country_codes.index(current_iso3)
+                        if current_iso3 in country_codes
+                        else None
                     )
-                    st.session_state.pop("author_delete_pending", None)
+
+                    iso3 = st.selectbox(
+                        "Country",
+                        options=country_codes,
+                        index=country_index,
+                        format_func=country_name,
+                        placeholder="Select country...",
+                        key=f"author_country_{author_id}",
+                    )
+
+            ## Rename action
+            with action_col:
+                if st.button(
+                    "Cancel" if renaming else "Rename",
+                    key="author_rename_toggle",
+                    type="secondary",
+                    width="stretch",
+                ):
+                    if renaming:
+                        st.session_state.pop(f"author_new_name_{author_id}", None)
+
+                    st.session_state["author_rename_mode"] = not renaming
                     st.rerun()
 
-        # Explain disabled deletion in one small line.
-        if deletion_blocked:
-            st.caption(
-                f"Deletion unavailable: {books} book(s) "
-                f"and {works} work(s) are linked."
+            # Two actions, one compact row.
+            save_col, delete_col = st.columns(
+                2, gap="large"
             )
 
-        # --------------------------------------------------
-        # DELETE CONFIRMATION — only for unlinked authors
-        # --------------------------------------------------
-        if delete_requested and not deletion_blocked:
-            st.session_state["author_delete_pending"] = author_id
-
-        if (
-            not deletion_blocked
-            and st.session_state.get("author_delete_pending")
-            == author_id
-        ):
-            confirm_col, button_col = st.columns(
-                2, gap="large", vertical_alignment="bottom"
-            )
-
-            with confirm_col:
-                confirmed = st.checkbox(
-                    f"Yes, permanently delete {author['name']}",
-                    key=f"confirm_delete_{author_id}",
-                )
-
-            with button_col:
+            with save_col:
                 with st.form(
-                    f"confirm_delete_form_{author_id}",
+                    f"save_author_form_{author_id}",
                     border=False,
                 ):
-                    delete_submitted = st.form_submit_button(
-                        "Confirm Deletion",
-                        disabled=not confirmed,
+                    save_submitted = st.form_submit_button(
+                        "Save Changes",
                         type="secondary",
                         width="stretch",
-                        key="author_confirm_delete_button",
                     )
 
-            if delete_submitted:
-                try:
-                    deleted_name = delete_author(author_id)
-                except ValueError as exc:
-                    st.error(str(exc))
-                else:
-                    st.session_state["author_details_pending_name"] = ""
-                    st.session_state["author_details_selected_id"] = None
-                    st.session_state.pop("author_details_saved", None)
-                    st.session_state.pop("author_delete_pending", None)
-                    st.session_state["author_deleted_message"] = (
-                        f"Deleted: {deleted_name}"
+            with delete_col:
+                with st.form(
+                    f"delete_request_form_{author_id}",
+                    border=False,
+                ):
+                    delete_requested = st.form_submit_button(
+                        "Delete Author",
+                        type="secondary",
+                        disabled=deletion_blocked,
+                        width="stretch",
+                        key="author_delete_button",
                     )
-                    st.rerun()
+
+            ## Show confirmation if author details were recently saved.
+            saved = st.session_state.get("author_details_saved")
+
+            if saved and saved[0] == author_id:
+                st.markdown(
+                    f"""
+                    <div style="
+                        color:#6E4B3A;
+                        font-family:Georgia,serif;
+                        font-size:14px;
+                        margin-top:-18px;
+                        margin-bottom:14px;
+                        padding-left:6px;
+                    ">
+                        ✓ Saved: {escape(saved[1])}
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+
+            # Save changes.
+            if save_submitted:
+                name_to_save = new_name if renaming else author["name"]
+
+                if not name_to_save.strip():
+                    st.error("Author name cannot be empty.")
+                else:
+                    try:
+                        update_author_details(
+                            author_id=author_id,
+                            name=name_to_save,
+                            country=country_name(iso3) if iso3 else "",
+                            iso3=iso3 or "",
+                        )
+                    except ValueError as exc:
+                        st.error(str(exc))
+                    else:
+                        st.session_state["author_details_pending_name"] = name_to_save
+                        st.session_state["author_details_selected_id"] = author_id
+                        st.session_state["author_rename_mode"] = False
+                        st.session_state["author_details_saved"] = (
+                            author_id,
+                            name_to_save,
+                        )
+                        st.session_state.pop("author_delete_pending", None)
+                        st.rerun()
+
+            # Explain disabled deletion in one small line.
+            if deletion_blocked:
+                st.caption(
+                    f"Deletion unavailable: {books} book(s) "
+                    f"and {works} work(s) are linked."
+                )
+
+            # --------------------------------------------------
+            # DELETE CONFIRMATION — only for unlinked authors
+            # --------------------------------------------------
+            if delete_requested and not deletion_blocked:
+                st.session_state["author_delete_pending"] = author_id
+
+            if (
+                not deletion_blocked
+                and st.session_state.get("author_delete_pending")
+                == author_id
+            ):
+                confirm_col, button_col = st.columns(
+                    2, gap="large", vertical_alignment="bottom"
+                )
+
+                with confirm_col:
+                    confirmed = st.checkbox(
+                        f"Yes, permanently delete {author['name']}",
+                        key=f"confirm_delete_{author_id}",
+                    )
+
+                with button_col:
+                    with st.form(
+                        f"confirm_delete_form_{author_id}",
+                        border=False,
+                    ):
+                        delete_submitted = st.form_submit_button(
+                            "Confirm Deletion",
+                            disabled=not confirmed,
+                            type="secondary",
+                            width="stretch",
+                            key="author_confirm_delete_button",
+                        )
+
+                if delete_submitted:
+                    try:
+                        deleted_name = delete_author(author_id)
+                    except ValueError as exc:
+                        st.error(str(exc))
+                    else:
+                        st.session_state["author_details_pending_name"] = ""
+                        st.session_state["author_details_selected_id"] = None
+                        st.session_state.pop("author_details_saved", None)
+                        st.session_state.pop("author_delete_pending", None)
+                        st.session_state["author_deleted_message"] = (
+                            f"Deleted: {deleted_name}"
+                        )
+                        st.rerun()
 
         return
 

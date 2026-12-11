@@ -740,6 +740,33 @@ def add_book(
 
     return book_id
 
+def get_author_reading_collection(author_id: int):
+    """Return an author's personal reading collection."""
+
+    query = """
+        SELECT
+            b.goodreads_id AS book_id,
+            b.display_title AS title,
+            COALESCE(
+                b.rating_override, b.rating
+            ) AS rating,
+            b.date_read,
+            COALESCE(
+                b.pages_override, b.pages
+            ) AS pages,
+            b.work_id
+        FROM books AS b
+        WHERE b.author_id = %s
+          AND b.shelf = 'read'
+          AND b.excluded_from_display = 0
+        ORDER BY
+            COALESCE(b.rating_override, b.rating, 0) DESC,
+            LOWER(b.display_title),
+            b.goodreads_id
+    """
+
+    with connect() as db:
+        return _read_dataframe(db, query, (author_id,))
     
 def get_reading_summary():
     """Return overall statistics for displayed read books."""
