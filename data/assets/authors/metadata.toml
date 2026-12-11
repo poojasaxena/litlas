@@ -2753,3 +2753,34 @@ wikidata_label = "William Golding"
 birth_year = 1911
 death_year = 1993
 portrait_status = "review_required"
+
+[Q534738]
+name = "William Kent Krueger"
+wikidata_id = "Q534738"
+wikidata_label = "William Kent Krueger"
+birth_year = 1950
+portrait = "Q534738.webp"
+portrait_status = "collected"
+commons_filename = "William Kent Krueger at Common Good Books - cropped.jpg"
+source = "https://commons.wikimedia.org/wiki/File:William_Kent_Krueger_at_Common_Good_Books_-_cropped.jpg"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0"
+artist = "August Schwerdfeger"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q18749288]
+name = "William Ury"
+wikidata_id = "Q18749288"
+wikidata_label = "William Ury"
+birth_year = 1953
+portrait_status = "missing"
+
+[Q8023184]
+name = "Wilson Rawls"
+wikidata_id = "Q8023184"
+wikidata_label = "Wilson Rawls"
+birth_year = 1913
+death_year = 1984
+portrait_status = "missing"

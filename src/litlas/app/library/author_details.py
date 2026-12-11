@@ -6,7 +6,6 @@ import pycountry
 from html import escape
 import streamlit as st
 from litlas.app.library.author_collection import render_author_collection
-from litlas.app.ui import is_mobile_browser
 
 from litlas.processing.countries import (
     COUNTRY_DISPLAY_NAMES,

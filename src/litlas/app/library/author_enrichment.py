@@ -1,6 +1,5 @@
 """Interactive author portrait enrichment."""
 
-import os
 import streamlit as st
 
 from litlas.db_backend import connect, is_postgres
