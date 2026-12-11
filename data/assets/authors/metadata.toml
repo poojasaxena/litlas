@@ -856,3 +856,263 @@ wikidata_label = "Diana Wynne Jones"
 birth_year = 1934
 death_year = 2011
 portrait_status = "missing"
+
+[Q2550958]
+name = "Diane Setterfield"
+wikidata_id = "Q2550958"
+wikidata_label = "Diane Setterfield"
+birth_year = 1964
+portrait_status = "missing"
+
+[Q42]
+name = "Douglas Adams"
+wikidata_id = "Q42"
+wikidata_label = ""
+birth_year = 1952
+death_year = 2001
+portrait_status = "review_required"
+
+[Q298685]
+name = "Dr. Seuss"
+wikidata_id = "Q298685"
+wikidata_label = "Dr. Seuss"
+birth_year = 1904
+death_year = 1991
+portrait = "Q298685.webp"
+portrait_status = "collected"
+commons_filename = "Ted Geisel NYWTS 2 crop.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ted_Geisel_NYWTS_2_crop.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Al Ravenna, New York World-Telegram and the Sun staff photographer"
+credit = "Library of Congress Prints and Photographs Division. New York World-Telegram and the Sun Newspaper Photograph Collection.  http://hdl.loc.gov/loc.pnp/cph.3c16956"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q5316899]
+name = "Dushyant Kumar"
+wikidata_id = "Q5316899"
+wikidata_label = "Dushyant Kumar"
+birth_year = 1933
+death_year = 1975
+portrait_status = "review_required"
+
+[Q18391]
+name = "Elie Wiesel"
+wikidata_id = "Q18391"
+wikidata_label = "Elie Wiesel"
+birth_year = 1928
+death_year = 2016
+portrait = "Q18391.webp"
+portrait_status = "collected"
+commons_filename = "Buchenwald Slave Laborers Liberation.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Buchenwald_Slave_Laborers_Liberation.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Private H. Miller. (Army)"
+credit = "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q231424]
+name = "Elizabeth Gilbert"
+wikidata_id = "Q231424"
+wikidata_label = "Elizabeth Gilbert"
+birth_year = 1969
+portrait_status = "review_required"
+
+[Q262712]
+name = "Elizabeth Strout"
+wikidata_id = "Q262712"
+wikidata_label = "Elizabeth Strout"
+birth_year = 1956
+portrait_status = "review_required"
+
+[Q80137]
+name = "Emily Brontë"
+wikidata_id = "Q80137"
+wikidata_label = "Emily Brontë"
+birth_year = 1818
+death_year = 1848
+portrait = "Q80137.webp"
+portrait_status = "collected"
+commons_filename = "Emily Brontë by Patrick Branwell Brontë restored.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Emily_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Branwell Brontë"
+credit = "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof. This may be due to recognition of the \"sweat of the brow\" doctrine, allowing works to be eligible for protection through skill and labour, and not purely by originality as is the case in the United States (where this website is hosted). These claims may or may not be valid in all jurisdictions.\nAs such, use of this image in the jurisdiction of the claimant or other countries may be regarded as copyright infringement. Please see Commons:When to use the PD-Art tag for more information."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q110904998]
+name = "Emily Henry"
+wikidata_id = "Q110904998"
+wikidata_label = "Emily Henry"
+birth_year = 1991
+portrait_status = "missing"
+
+[Q117803939]
+name = "Eric Jorgenson"
+wikidata_id = "Q117803939"
+wikidata_label = "Eric Jorgenson"
+birth_year = 1971
+portrait_status = "missing"
+
+[Q23434]
+name = "Ernest Hemingway"
+wikidata_id = "Q23434"
+wikidata_label = "Ernest Hemingway"
+birth_year = 1899
+death_year = 1961
+portrait = "Q23434.webp"
+portrait_status = "collected"
+commons_filename = "ErnestHemingway.jpg"
+source = "https://commons.wikimedia.org/wiki/File:ErnestHemingway.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Lloyd Arnold"
+credit = "http://www.phoodie.info/2013/07/19/from-the-desk-of-ernest-hemingway-this-weekend-cuba-libre-celebrates-my-birthday/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q107002]
+name = "Evelyn Waugh"
+wikidata_id = "Q107002"
+wikidata_label = "Evelyn Waugh"
+birth_year = 1903
+death_year = 1966
+portrait = "Q107002.webp"
+portrait_status = "collected"
+commons_filename = "Evelynwaugh.jpeg"
+source = "https://commons.wikimedia.org/wiki/File:Evelynwaugh.jpeg"
+license = "Public domain"
+license_url = ""
+artist = "Carl Van Vechten (1880–1964)"
+credit = "This image  is available from the United States Library of Congress's Prints and Photographs division under the digital ID cph.3a42832.This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q93354]
+name = "F. Scott Fitzgerald"
+wikidata_id = "Q93354"
+wikidata_label = "F. Scott Fitzgerald"
+birth_year = 1896
+death_year = 1940
+portrait = "Q93354.webp"
+portrait_status = "collected"
+commons_filename = "F. Scott Fitzgerald (1929 photo portrait by Nickolas Muray) Cropped.jpg"
+source = "https://commons.wikimedia.org/wiki/File:F._Scott_Fitzgerald_(1929_photo_portrait_by_Nickolas_Muray)_Cropped.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Nickolas Muray"
+credit = "Variations of this photo, both black-and-white and colorized, were published in a variety of newspapers and magazines throughout the year 1929. This scan is sourced via ElectricLiterature.com."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q5444469]
+name = "Fern Michaels"
+wikidata_id = "Q5444469"
+wikidata_label = "Fern Michaels"
+birth_year = 1933
+death_year = 2025
+portrait_status = "missing"
+
+[Q905]
+name = "Franz Kafka"
+wikidata_id = "Q905"
+wikidata_label = "Franz Kafka"
+birth_year = 1883
+death_year = 1924
+portrait = "Q905.webp"
+portrait_status = "collected"
+commons_filename = "Franz Kafka, 1923.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Franz_Kafka,_1923.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown photographer"
+credit = "Franz Kafka: Pictures of a Life by Klaus Wagenbach (1984), p. 209 and Kafka Bildarchiv. Photographer not identified.\nExhibition Kafka: Making of an Icon, Morgan Library & Museum (PDF, page 25)\nKafka: The Years of Insight by Reiner Stach (2013), fig. 70. Details about the photograph."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q5878]
+name = "Gabriel García Márquez"
+wikidata_id = "Q5878"
+wikidata_label = "Gabriel García Márquez"
+birth_year = 1927
+death_year = 2014
+portrait = "Q5878.webp"
+portrait_status = "collected"
+commons_filename = "Gabriel Garcia Marquez.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Gabriel_Garcia_Marquez.jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "Jose Lara"
+credit = "Flickr: Gabriel Garcia Marquez (on malvenko.net: [1])"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q529735]
+name = "Gabrielle Zevin"
+wikidata_id = "Q529735"
+wikidata_label = "Gabrielle Zevin"
+birth_year = 1977
+portrait = "Q529735.webp"
+portrait_status = "collected"
+commons_filename = "Gabrielle Zevin - 2014 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Gabrielle_Zevin_-_2014_(cropped).jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Picturessandwords"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q55357716]
+name = "Gail Honeyman"
+wikidata_id = "Q55357716"
+wikidata_label = "Gail Honeyman"
+birth_year = 1972
+portrait = "Q55357716.webp"
+portrait_status = "collected"
+commons_filename = "Gail Honeyman - 2019 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Gail_Honeyman_-_2019_(cropped).jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "ActuaLitté"
+credit = "Philippe Krhajac et Gail Honeyman"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q272706]
+name = "Georgette Heyer"
+wikidata_id = "Q272706"
+wikidata_label = "Georgette Heyer"
+birth_year = 1902
+death_year = 1974
+portrait = "Q272706.webp"
+portrait_status = "collected"
+commons_filename = "Georgette Heyer (New York Herald, 1921).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Georgette_Heyer_(New_York_Herald,_1921).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "New York Herald Newspaper Archives December 4, 1921 Page 81"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1509177]
+name = "Georgi Gospodinov"
+wikidata_id = "Q1509177"
+wikidata_label = "Georgi Gospodinov"
+birth_year = 1968
+portrait = "Q1509177.webp"
+portrait_status = "collected"
+commons_filename = "Georgi Gospodinow - Buch Wien 2025.JPG"
+source = "https://commons.wikimedia.org/wiki/File:Georgi_Gospodinow_-_Buch_Wien_2025.JPG"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "C.Stadler/Bwag"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
