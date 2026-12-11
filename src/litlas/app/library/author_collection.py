@@ -642,7 +642,6 @@ def render_author_collection(
     show_fetch = (
         allow_portrait_fetch
         and not portrait_uri
-        and os.getenv("LITLAS_ENABLE_PORTRAIT_FETCH") == "1"
     )
 
     if not show_fetch:

@@ -31,10 +31,6 @@ def portrait_message(message):
 def render_portrait_enrichment(author):
     """Allow manual portrait enrichment from the author editor."""
 
-    # Enable only in the local development environment.
-    if os.getenv("LITLAS_ENABLE_PORTRAIT_FETCH") != "1":
-        return
-
     author = dict(author)
     author_id = int(author["id"])
     qid = author.get("wikidata_id") or ""

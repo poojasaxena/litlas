@@ -2111,3 +2111,645 @@ name = "Olivia Atwater"
 wikidata_id = "Q116984567"
 wikidata_label = "Olivia Atwater"
 portrait_status = "missing"
+
+[Q7102841]
+name = "Orison Swett Marden"
+wikidata_id = "Q7102841"
+wikidata_label = "Orison Swett Marden"
+birth_year = 1848
+death_year = 1924
+portrait = "Q7102841.webp"
+portrait_status = "collected"
+commons_filename = "Orison Swett Marden - Project Gutenberg eText 21291 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Orison_Swett_Marden_-_Project_Gutenberg_eText_21291_(cropped).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Orison Swett Marden. Photo credit is \"copyright by Pach Bros. N.Y.\""
+credit = "The Project Gutenberg EBook of Pushing to the Front, by Orison Swett Marden - http://www.gutenberg.org/ebooks/21291"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q122372531]
+name = "Oscar Hokeah"
+wikidata_id = "Q122372531"
+wikidata_label = "Oscar Hokeah"
+birth_year = 1975
+portrait_status = "missing"
+
+[Q20707944]
+name = "Ottessa Moshfegh"
+wikidata_id = "Q20707944"
+wikidata_label = "Ottessa Moshfegh"
+birth_year = 1981
+portrait_status = "review_required"
+
+[Q2057843]
+name = "Patrick Ness"
+wikidata_id = "Q2057843"
+wikidata_label = "Patrick Ness"
+birth_year = 1971
+portrait = "Q2057843.webp"
+portrait_status = "collected"
+commons_filename = "Patrick Ness by Gage Skidmore.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Patrick_Ness_by_Gage_Skidmore.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Gage Skidmore"
+credit = "Own work"
+attribution = "Gage Skidmore"
+modifications = "Resized and converted to WebP"
+
+[Q22087287]
+name = "Paul Kalanithi"
+wikidata_id = "Q22087287"
+wikidata_label = "Paul Kalanithi"
+birth_year = 1977
+death_year = 2015
+portrait_status = "missing"
+
+[Q12881]
+name = "Paulo Coelho"
+wikidata_id = "Q12881"
+wikidata_label = "Paulo Coelho"
+birth_year = 1947
+portrait = "Q12881.webp"
+portrait_status = "collected"
+commons_filename = "Paulo Coelho, June 2024.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Paulo_Coelho,_June_2024.jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "Lula Oficial"
+credit = "13.06.2024 - Cerimônia de lançamento internacional de selo comemorativo alusivo aos “35 anos da obra O Alquimista”"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q4846313]
+name = "Rachel Joyce"
+wikidata_id = "Q4846313"
+wikidata_label = "Rachel Joyce"
+birth_year = 1962
+portrait = "Q4846313.webp"
+portrait_status = "collected"
+commons_filename = "Rachel joyce.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Rachel_joyce.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Zen1thnl"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q28086160]
+name = "Ragnar Jónasson"
+wikidata_id = "Q28086160"
+wikidata_label = "Ragnar Jónasson"
+birth_year = 1976
+portrait = "Q28086160.webp"
+portrait_status = "collected"
+commons_filename = "Crime writer Ragnar Jónasson.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Crime_writer_Ragnar_J%C3%B3nasson.jpg"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+artist = "Appelsinan"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q15703238]
+name = "Rainbow Rowell"
+wikidata_id = "Q15703238"
+wikidata_label = "Rainbow Rowell"
+birth_year = 1973
+portrait_status = "review_required"
+
+[Q40640]
+name = "Ray Bradbury"
+wikidata_id = "Q40640"
+wikidata_label = "Ray Bradbury"
+birth_year = 1920
+death_year = 2012
+portrait = "Q40640.webp"
+portrait_status = "collected"
+commons_filename = "Ray Bradbury (1975) -cropped-.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ray_Bradbury_(1975)_-cropped-.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Alan Light"
+credit = "https://www.flickr.com/photos/alan-light/332925230/ (cropped - lossless - by High on a tree)"
+attribution = "photo by Alan Light"
+modifications = "Resized and converted to WebP"
+
+[Q180377]
+name = "Raymond Chandler"
+wikidata_id = "Q180377"
+wikidata_label = "Raymond Chandler"
+birth_year = 1888
+death_year = 1959
+portrait = "Q180377.webp"
+portrait_status = "collected"
+commons_filename = "Raymond Chandler (Lady in the Lake portrait, 1943).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Raymond_Chandler_(Lady_in_the_Lake_portrait,_1943).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Photographer uncredited. Published by Alfred A. Knopf."
+credit = "*Original source: Back cover of the dust jacket of The Lady in the Lake (1943), published by Alfred A. Knopf.\nImmediate source: Scan via Heritage Auctions. Cropped from original, then retouched; see unretouched version in upload history below."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q16204629]
+name = "Rebecca Makkai"
+wikidata_id = "Q16204629"
+wikidata_label = "Rebecca Makkai"
+birth_year = 1978
+portrait = "Q16204629.webp"
+portrait_status = "collected"
+commons_filename = "Rebecca Makka 8125783.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Rebecca_Makka_8125783.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Frypie"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q238378]
+name = "Rhonda Byrne"
+wikidata_id = "Q238378"
+wikidata_label = "Rhonda Byrne"
+birth_year = 1951
+portrait_status = "missing"
+
+[Q28839634]
+name = "Robert Dugoni"
+wikidata_id = "Q28839634"
+wikidata_label = "Robert Dugoni"
+birth_year = 1961
+portrait_status = "missing"
+
+[Q1512]
+name = "Robert Louis Stevenson"
+wikidata_id = "Q1512"
+wikidata_label = "Robert Louis Stevenson"
+birth_year = 1850
+death_year = 1894
+portrait = "Q1512.webp"
+portrait_status = "collected"
+commons_filename = "Robert Louis Stevenson by Henry Walter Barnett bw.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Henry Walter Barnett"
+credit = "State Library of New South Wales"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q7350381]
+name = "Robert Thorogood"
+wikidata_id = "Q7350381"
+wikidata_label = "Robert Thorogood"
+birth_year = 1972
+portrait = "Q7350381.webp"
+portrait_status = "collected"
+commons_filename = "RTfullsizeoutput 14fa.jpg"
+source = "https://commons.wikimedia.org/wiki/File:RTfullsizeoutput_14fa.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Kratchenkertatch"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1380092]
+name = "Ruskin Bond"
+wikidata_id = "Q1380092"
+wikidata_label = "Ruskin Bond"
+birth_year = 1934
+portrait = "Q1380092.webp"
+portrait_status = "collected"
+commons_filename = "Ruskin Bond 2.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ruskin_Bond_2.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Vicharam"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q232260]
+name = "Ruth Rendell"
+wikidata_id = "Q232260"
+wikidata_label = "Ruth Rendell"
+birth_year = 1930
+death_year = 2015
+portrait = "Q232260.webp"
+portrait_status = "collected"
+commons_filename = "Ruth Rendell, English author, NY.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ruth_Rendell,_English_author,_NY.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Gotfryd, Bernard, photographer"
+credit = "https://www.loc.gov/pictures/item/2020732942/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q7384151]
+name = "Ryan Holiday"
+wikidata_id = "Q7384151"
+wikidata_label = "Ryan Holiday"
+birth_year = 1987
+portrait = "Q7384151.webp"
+portrait_status = "collected"
+commons_filename = "RyanHoliday.jpg"
+source = "https://commons.wikimedia.org/wiki/File:RyanHoliday.jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "Luiz Berengue"
+credit = "https://www.flickr.com/photos/92198343@N04/8377654883/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q63315433]
+name = "Ryder Carroll"
+wikidata_id = "Q63315433"
+wikidata_label = "Ryder Carroll"
+birth_year = 1980
+portrait_status = "missing"
+
+[Q156501]
+name = "Saadat Hasan Manto"
+wikidata_id = "Q156501"
+wikidata_label = "Saadat Hasan Manto"
+birth_year = 1912
+death_year = 1955
+portrait = "Q156501.webp"
+portrait_status = "collected"
+commons_filename = "Saadat Hasan Manto.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Saadat_Hasan_Manto.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "Saadat Hasan Manto: 'He anticipated where Pakistan would go'"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q110319846]
+name = "Saifedean Ammous"
+wikidata_id = "Q110319846"
+wikidata_label = "Saifedean Ammous"
+birth_year = 1980
+portrait = "Q110319846.webp"
+portrait_status = "collected"
+commons_filename = "Saifedean-ammous-portrait.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Saifedean-ammous-portrait.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Nadezhda Hope Boginya"
+credit = "Saifedean Ammous sent it to me"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q17215922]
+name = "Sanaka Hiiragi"
+wikidata_id = "Q17215922"
+wikidata_label = "Sanaka Hiiragi"
+birth_year = 1974
+portrait_status = "missing"
+
+[Q56531378]
+name = "Sangu Mandanna"
+wikidata_id = "Q56531378"
+wikidata_label = "Sangu Mandanna"
+portrait_status = "missing"
+
+[Q28828538]
+name = "Sarah Beth Durst"
+wikidata_id = "Q28828538"
+wikidata_label = "Sarah Beth Durst"
+birth_year = 1974
+portrait = "Q28828538.webp"
+portrait_status = "collected"
+commons_filename = "Sarah Beth Durst (21801).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Sarah_Beth_Durst_(21801).jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Rhododendrites"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q11523472]
+name = "Sayaka Murata"
+wikidata_id = "Q11523472"
+wikidata_label = "Sayaka Murata"
+birth_year = 1979
+portrait_status = "review_required"
+
+[Q1072588]
+name = "Seishi Yokomizo"
+wikidata_id = "Q1072588"
+wikidata_label = "Seishi Yokomizo"
+birth_year = 1902
+death_year = 1981
+portrait = "Q1072588.webp"
+portrait_status = "collected"
+commons_filename = "Seishi-Yokomizo-1.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Seishi-Yokomizo-1.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "『日本推理小説大系 第7巻 横溝正史集』東都書房、1960年7月20日。"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q18280751]
+name = "Selva Almada"
+wikidata_id = "Q18280751"
+wikidata_label = "Selva Almada"
+birth_year = 1973
+portrait = "Q18280751.webp"
+portrait_status = "collected"
+commons_filename = "Selva Almada 2026.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Selva_Almada_2026.jpg"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0"
+artist = "Madamebiblio"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q16156426]
+name = "Shawn Achor"
+wikidata_id = "Q16156426"
+wikidata_label = "Shawn Achor"
+birth_year = 1978
+portrait = "Q16156426.webp"
+portrait_status = "collected"
+commons_filename = "Shawn Achor by Gage Skidmore.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Shawn_Achor_by_Gage_Skidmore.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Gage Skidmore"
+credit = "Own work"
+attribution = "Gage Skidmore"
+modifications = "Resized and converted to WebP"
+
+[Q7493065]
+name = "Sheila Heti"
+wikidata_id = "Q7493065"
+wikidata_label = "Sheila Heti"
+birth_year = 1976
+portrait = "Q7493065.webp"
+portrait_status = "collected"
+commons_filename = "Sheila Heti Octavia Books 29 June 2013 A.JPG"
+source = "https://commons.wikimedia.org/wiki/File:Sheila_Heti_Octavia_Books_29_June_2013_A.JPG"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Infrogmation of New Orleans"
+credit = "Photo by Infrogmation of New Orleans"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q361257]
+name = "Shel Silverstein"
+wikidata_id = "Q361257"
+wikidata_label = "Shel Silverstein"
+birth_year = 1930
+death_year = 1999
+portrait = "Q361257.webp"
+portrait_status = "collected"
+commons_filename = "Portrait of Shel Silverstein in c. 1964 by Jerry Yulsman.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Portrait_of_Shel_Silverstein_in_c._1964_by_Jerry_Yulsman.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Jerry Yulsman"
+credit = "eBay (v1): [1] (shows all sides of dust jacket)\neBay (v2): [2] (shows right flap more clearly)\n\nImage source: [3]"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q121472467]
+name = "Shelby Van Pelt"
+wikidata_id = "Q121472467"
+wikidata_label = "Shelby Van Pelt"
+portrait_status = "review_required"
+
+[Q7499334]
+name = "Shivani"
+wikidata_id = "Q7499334"
+wikidata_label = "Shivani"
+birth_year = 1923
+death_year = 2003
+portrait_status = "missing"
+
+[Q120616887]
+name = "Sophie Irwin"
+wikidata_id = "Q120616887"
+wikidata_label = "Sophie Irwin"
+birth_year = 1994
+portrait_status = "missing"
+
+[Q502]
+name = "Stendhal"
+wikidata_id = "Q502"
+wikidata_label = "Stendhal"
+birth_year = 1783
+death_year = 1842
+portrait = "Q502.webp"
+portrait_status = "collected"
+commons_filename = "Stendhal.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Stendhal.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Olof Johan Södermark"
+credit = "[1]"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q186317]
+name = "Stieg Larsson"
+wikidata_id = "Q186317"
+wikidata_label = "Stieg Larsson"
+birth_year = 1954
+death_year = 2004
+portrait_status = "missing"
+
+[Q291774]
+name = "Sue Monk Kidd"
+wikidata_id = "Q291774"
+wikidata_label = "Sue Monk Kidd"
+birth_year = 1948
+portrait = "Q291774.webp"
+portrait_status = "collected"
+commons_filename = "Sue Monk Kidd at Westminster Town Hall Forum.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Sue_Monk_Kidd_at_Westminster_Town_Hall_Forum.jpg"
+license = "CC BY 3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0"
+artist = "MySPNN"
+credit = "Sue Monk Kidd: Life is a Story at approximately 25:22"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q2036370]
+name = "Susan Cain"
+wikidata_id = "Q2036370"
+wikidata_label = "Susan Cain"
+birth_year = 1968
+portrait = "Q2036370.webp"
+portrait_status = "collected"
+commons_filename = "SusanCainPortrait 250px 20120305.jpg"
+source = "https://commons.wikimedia.org/wiki/File:SusanCainPortrait_250px_20120305.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Susan Cain"
+credit = "Banner of subject's website http://www.thepowerofintroverts.com/about-the-book/bonus-content/ (Webcite archive https://www.webcitation.org/67UWeSuTy shows \"Author Photo\")  Photo Credit: Aaron Fedor"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q232772]
+name = "Susanna Clarke"
+wikidata_id = "Q232772"
+wikidata_label = "Susanna Clarke"
+birth_year = 1959
+portrait_status = "review_required"
+
+[Q1683201]
+name = "Tami Hoag"
+wikidata_id = "Q1683201"
+wikidata_label = "Tami Hoag"
+birth_year = 1959
+portrait_status = "missing"
+
+[Q208468]
+name = "Taslima Nasrin"
+wikidata_id = "Q208468"
+wikidata_label = "Taslima Nasrin"
+birth_year = 1962
+portrait = "Q208468.webp"
+portrait_status = "collected"
+commons_filename = "Taslima Nasrin par Claude Truong-Ngoc novembre 2013.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Taslima_Nasrin_par_Claude_Truong-Ngoc_novembre_2013.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Photo Claude TRUONG-NGOC"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q46248]
+name = "Terry Pratchett"
+wikidata_id = "Q46248"
+wikidata_label = "Terry Pratchett"
+birth_year = 1948
+death_year = 2015
+portrait = "Q46248.webp"
+portrait_status = "collected"
+commons_filename = "10.12.12TerryPratchettByLuigiNovi1.jpg"
+source = "https://commons.wikimedia.org/wiki/File:10.12.12TerryPratchettByLuigiNovi1.jpg"
+license = "CC BY 3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0"
+artist = "Luigi Novi"
+credit = "Own work"
+attribution = "Luigi Novi"
+modifications = "Resized and converted to WebP"
+
+[Q130787195]
+name = "Thomas Lee"
+wikidata_id = "Q130787195"
+wikidata_label = "Thomas Lee"
+portrait_status = "missing"
+
+[Q72334]
+name = "Toni Morrison"
+wikidata_id = "Q72334"
+wikidata_label = "Toni Morrison"
+birth_year = 1931
+death_year = 2019
+portrait = "Q72334.webp"
+portrait_status = "collected"
+commons_filename = "Toni Morrison.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Toni_Morrison.jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "John Mathew Smith (celebrity-photos.com)"
+credit = "Flickr (archive)"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q380429]
+name = "Tony Robbins"
+wikidata_id = "Q380429"
+wikidata_label = "Tony Robbins"
+birth_year = 1960
+portrait = "Q380429.webp"
+portrait_status = "collected"
+commons_filename = "Tony Robbins (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tony_Robbins_(cropped).jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "Randy Stewart"
+credit = "https://www.flickr.com/photos/stewtopia/3948482669/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q107585585]
+name = "Toshikazu Kawaguchi"
+wikidata_id = "Q107585585"
+wikidata_label = "Toshikazu Kawaguchi"
+birth_year = 1971
+portrait = "Q107585585.webp"
+portrait_status = "collected"
+commons_filename = "Toshikazu Kawaguchi (2).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Toshikazu_Kawaguchi_(2).jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Serine Ben Brahim"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q114292132]
+name = "Travis Baldree"
+wikidata_id = "Q114292132"
+wikidata_label = "Travis Baldree"
+birth_year = 1977
+portrait_status = "missing"
+
+[Q328212]
+name = "Veronica Roth"
+wikidata_id = "Q328212"
+wikidata_label = "Veronica Roth"
+birth_year = 1988
+portrait = "Q328212.webp"
+portrait_status = "collected"
+commons_filename = "Veronica Roth 2024 (facecrop).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Veronica_Roth_2024_(facecrop).jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "Gage Skidmore from Surprise, AZ, United States of America"
+credit = "Veronica Roth"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q40909]
+name = "Virginia Woolf"
+wikidata_id = "Q40909"
+wikidata_label = "Virginia Woolf"
+birth_year = 1882
+death_year = 1941
+portrait = "Q40909.webp"
+portrait_status = "collected"
+commons_filename = "Virginia Woolf 1927.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Virginia_Woolf_1927.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "Harvard Theater Collection, Houghton Library, Harvard University"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q44183]
+name = "William Golding"
+wikidata_id = "Q44183"
+wikidata_label = "William Golding"
+birth_year = 1911
+death_year = 1993
+portrait_status = "review_required"
