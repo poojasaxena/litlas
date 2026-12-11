@@ -1619,3 +1619,297 @@ wikidata_id = "Q533400"
 wikidata_label = "Kristin Hannah"
 birth_year = 1960
 portrait_status = "missing"
+
+[Q333719]
+name = "Lee Child"
+wikidata_id = "Q333719"
+wikidata_label = "Lee Child"
+birth_year = 1954
+portrait = "Q333719.webp"
+portrait_status = "collected"
+commons_filename = "Lee Child, Bouchercon 2010.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Lee_Child,_Bouchercon_2010.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Mark Coggins at Flickr"
+credit = "Lee Child"
+attribution = "Mark Coggins"
+modifications = "Resized and converted to WebP"
+
+[Q6519385]
+name = "Leif Enger"
+wikidata_id = "Q6519385"
+wikidata_label = "Leif Enger"
+birth_year = 1961
+portrait_status = "missing"
+
+[Q38082]
+name = "Lewis Carroll"
+wikidata_id = "Q38082"
+wikidata_label = "Lewis Carroll"
+birth_year = 1832
+death_year = 1898
+portrait = "Q38082.webp"
+portrait_status = "collected"
+commons_filename = "LewisCarrollSelfPhoto.jpg"
+source = "https://commons.wikimedia.org/wiki/File:LewisCarrollSelfPhoto.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Lewis Carroll"
+credit = "https://www.npg.org.uk/collections/search/portrait/mw01891/Lewis-Carroll?LinkID=mp01321&role=sit&displayNo=60&rNo=2"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q448776]
+name = "Lisa See"
+wikidata_id = "Q448776"
+wikidata_label = "Lisa See"
+birth_year = 1955
+portrait = "Q448776.webp"
+portrait_status = "collected"
+commons_filename = "Lisa See, 2012 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Lisa_See,_2012_(cropped).jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Asís G. Ayerbe"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q238124]
+name = "Lois Lowry"
+wikidata_id = "Q238124"
+wikidata_label = "Lois Lowry"
+birth_year = 1937
+portrait_status = "review_required"
+
+[Q102443584]
+name = "Loretta Graziano Breuning"
+wikidata_id = "Q102443584"
+wikidata_label = "Loretta Graziano Breuning"
+birth_year = 1953
+portrait_status = "missing"
+
+[Q6681071]
+name = "Lori Gottlieb"
+wikidata_id = "Q6681071"
+wikidata_label = "Lori Gottlieb"
+birth_year = 1966
+portrait_status = "missing"
+
+[Q460414]
+name = "Louise Penny"
+wikidata_id = "Q460414"
+wikidata_label = "Louise Penny"
+birth_year = 1958
+portrait = "Q460414.webp"
+portrait_status = "collected"
+commons_filename = "LouisePenny2.jpg"
+source = "https://commons.wikimedia.org/wiki/File:LouisePenny2.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Ian Crysler"
+credit = "Transferred from en.wikipedia"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q264855]
+name = "Maj Sjöwall"
+wikidata_id = "Q264855"
+wikidata_label = "Maj Sjöwall"
+birth_year = 1935
+death_year = 2020
+portrait = "Q264855.webp"
+portrait_status = "collected"
+commons_filename = "Maj Sjöwall 01.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Maj_Sj%C3%B6wall_01.jpg"
+license = "CC BY 3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0"
+artist = "Dr. Jost Hindersmann Krimidoedel"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q122142877]
+name = "Margarita Montimore"
+wikidata_id = "Q122142877"
+wikidata_label = "Margarita Montimore"
+portrait_status = "missing"
+
+[Q112561819]
+name = "Marianne Cronin"
+wikidata_id = "Q112561819"
+wikidata_label = "Marianne Cronin"
+birth_year = 1990
+portrait_status = "missing"
+
+[Q237106]
+name = "Marie NDiaye"
+wikidata_id = "Q237106"
+wikidata_label = "Marie NDiaye"
+birth_year = 1967
+portrait = "Q237106.webp"
+portrait_status = "collected"
+commons_filename = "Marie Ndiaye 01.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Marie_Ndiaye_01.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Bengt Oberger"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q356357]
+name = "Mark Haddon"
+wikidata_id = "Q356357"
+wikidata_label = "Mark Haddon"
+portrait_status = "review_required"
+
+[Q27704915]
+name = "Mark Manson"
+wikidata_id = "Q27704915"
+wikidata_label = "Mark Manson"
+birth_year = 1984
+portrait = "Q27704915.webp"
+portrait_status = "collected"
+commons_filename = "Mark-manson-headshot-2018-1.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Mark-manson-headshot-2018-1.jpg"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0"
+artist = "Maria Midoes"
+credit = "https://markmanson.net/media-kit"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q61522]
+name = "Markus Zusak"
+wikidata_id = "Q61522"
+wikidata_label = "Markus Zusak"
+birth_year = 1975
+portrait = "Q61522.webp"
+portrait_status = "collected"
+commons_filename = "Markus Zusak 2019 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Markus_Zusak_2019_(cropped).jpg"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+artist = "Library of Congress Life"
+credit = "20190831EJ1103.jpg"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q440146]
+name = "Mary Ann Shaffer"
+wikidata_id = "Q440146"
+wikidata_label = "Mary Ann Shaffer"
+birth_year = 1934
+death_year = 2008
+portrait_status = "missing"
+
+[Q51754802]
+name = "Mary H.K. Choi"
+wikidata_id = "Q51754802"
+wikidata_label = "Mary H.K. Choi"
+portrait_status = "review_required"
+
+[Q926682]
+name = "Matt Haig"
+wikidata_id = "Q926682"
+wikidata_label = "Matt Haig"
+birth_year = 1975
+portrait_status = "review_required"
+
+[Q314771]
+name = "Maurice Sendak"
+wikidata_id = "Q314771"
+wikidata_label = "Maurice Sendak"
+birth_year = 1928
+death_year = 2012
+portrait = "Q314771.webp"
+portrait_status = "collected"
+commons_filename = "Maurice Sendak (Wichita Falls Times, 1957).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Maurice_Sendak_(Wichita_Falls_Times,_1957).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Lotte Jacobi"
+credit = "Wichita Falls Times (Wichita Falls, TX 23 Jun 1957)"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q19526]
+name = "Maya Angelou"
+wikidata_id = "Q19526"
+wikidata_label = "Maya Angelou"
+birth_year = 1928
+death_year = 2014
+portrait = "Q19526.webp"
+portrait_status = "collected"
+commons_filename = "Angelou at Clinton inauguration (cropped 2).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Angelou_at_Clinton_inauguration_(cropped_2).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Clinton Library"
+credit = "William J. Clinton Presidential Library"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q138410532]
+name = "Megan Bannen"
+wikidata_id = "Q138410532"
+wikidata_label = "Megan Bannen"
+birth_year = 1990
+portrait_status = "missing"
+
+[Q16735271]
+name = "Mel Robbins"
+wikidata_id = "Q16735271"
+wikidata_label = "Mel Robbins"
+birth_year = 1968
+portrait_status = "missing"
+
+[Q313193]
+name = "Michael Connelly"
+wikidata_id = "Q313193"
+wikidata_label = "Michael Connelly"
+birth_year = 1956
+portrait = "Q313193.webp"
+portrait_status = "collected"
+commons_filename = "MConnelly.jpg"
+source = "https://commons.wikimedia.org/wiki/File:MConnelly.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Mark Coggins from San Francisco"
+credit = "Michael Connelly\n\nUploaded by tripsspace"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1311883]
+name = "Michael Hjorth"
+wikidata_id = "Q1311883"
+wikidata_label = "Michael Hjorth"
+birth_year = 1963
+portrait = "Q1311883.webp"
+portrait_status = "collected"
+commons_filename = "Michael Hjorth, Göteborg Book Fair 2014 1.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Michael_Hjorth,_G%C3%B6teborg_Book_Fair_2014_1.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Albin Olsson"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q313593]
+name = "Michael Ondaatje"
+wikidata_id = "Q313593"
+wikidata_label = "Michael Ondaatje"
+birth_year = 1943
+portrait = "Q313593.webp"
+portrait_status = "collected"
+commons_filename = "Michael Ondaatje at Tulane 2010.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Michael_Ondaatje_at_Tulane_2010.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Tulane Public Relations"
+credit = "Flickr: Michael Ondaatje"
+attribution = ""
+modifications = "Resized and converted to WebP"

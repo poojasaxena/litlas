@@ -523,6 +523,9 @@ st.markdown(
 
 @media screen and (max-width: 640px) {
 
+    .st-key-litlas_editor_card {
+        padding: 10px 10px 6px !important;
+    }
     .st-key-litlas_library_navigation {
         margin-top: -35px !important;
     }
@@ -608,17 +611,17 @@ st.markdown(
 
     .st-key-litlas_editor_card
     [data-testid="stVerticalBlock"] {
-        gap: 10px !important;
+        gap: 5px !important;
     }
 
     .st-key-litlas_editor_card
     [data-testid="stHorizontalBlock"] {
-        gap: 8px !important;
+        gap: 0px !important;
     }
 
     .st-key-litlas_editor_card
     [data-testid="stWidgetLabel"] {
-        margin-bottom: 3px !important;
+        margin-bottom: 0px !important;
     }
 }
 
@@ -1200,9 +1203,9 @@ if selected_tool:
                     </div>
                 """, unsafe_allow_html=True)
 
+                caption= "Rediscover the authors' journey." if is_mobile_browser else "Rediscover the authors and stories along your literary journey."
                 st.caption(
-                    "Rediscover the authors and stories "
-                    "along your literary journey."
+                    caption
                 )
 
                 render_author_details()

@@ -276,45 +276,79 @@ div[class*="st-key-approve_portrait_identity_"] {
     margin-left: 81px;
 }
 
-@media screen and (max-width: 640px) {
-    .st-key-litlas_author_identity_enrichment
-    div[class*="st-key-fetch_portrait_"] {
-        margin-left: 73px;
-    }
-
-    .st-key-litlas_author_identity_enrichment
-    div[class*="st-key-approve_portrait_identity_"] {
-        margin-left: 73px;
-    }
-}
 
     /* Mobile layout */
 
     @media screen and (max-width: 640px) {
 
+        .st-key-litlas_author_identity_enrichment {
+        gap: 0 !important;
+    }
+
+    .st-key-litlas_author_identity_enrichment
+    [data-testid="stVerticalBlock"] {
+        gap: 0 !important;
+    }
+
+    .st-key-litlas_author_identity_enrichment
+    div[class*="st-key-fetch_portrait_"] {
+        margin-left: 60px !important;
+        margin-top: -12px !important;
+        margin-bottom: 0 !important;
+        width: fit-content !important;
+    }
+
+    .st-key-litlas_author_identity_enrichment
+    div[class*="st-key-fetch_portrait_"] button {
+        min-height: 24px !important;
+        padding: 2px 8px !important;
+    }
+
+    .st-key-litlas_author_identity_enrichment
+    div[class*="st-key-approve_portrait_identity_"] {
+        margin-left: 60px !important;
+    }
         .litlas-author-profile {
             padding: 0;
         }
 
         .litlas-author-identity {
             gap: 8px;
-            margin-bottom: 4px;
-            flex-wrap: wrap;
+            margin-bottom: 2px;
+            flex-wrap: nowrap;
         }
 
         .litlas-author-portrait {
-            width: 65px;
-            height: 80px;
+            width: 52px;
+            height: 65px;
         }
 
         .litlas-author-name {
-            font-size: 20px;
+            font-size: 18px;
+            margin-bottom: 3px;
         }
 
         .litlas-author-country,
         .litlas-author-favourite {
-            font-size: 13px;
+            font-size: 12px;
+            margin-bottom: 3px;
         }
+
+        .litlas-author-collection-heading {
+            margin-bottom: 0px;
+        }
+        .litlas-author-lifespan {
+            font-size: 11px;
+        }
+
+        .litlas-author-average {
+            font-size: 16px;
+        }
+
+        .litlas-author-summary-label {
+            font-size: 10px;
+        }
+
 
         .litlas-author-collection-title {
             font-size: 17px;
@@ -327,7 +361,7 @@ div[class*="st-key-approve_portrait_identity_"] {
         .litlas-author-book-row {
             grid-template-columns: 14px minmax(0, 1fr) auto;
             gap: 6px;
-            padding: 8px 0;
+            padding: 2px 0;
         }
 
         .litlas-author-book-title {
@@ -340,7 +374,7 @@ div[class*="st-key-approve_portrait_identity_"] {
         }
 
         .litlas-author-divider {
-            margin: 12px 0;
+            margin: -2px 0 4px 0;
         }
 
         .litlas-author-summary {
