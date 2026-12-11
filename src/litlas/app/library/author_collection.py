@@ -9,6 +9,10 @@ import streamlit as st
 from litlas.db_backend import connect, get_repository, is_postgres
 from litlas.processing.countries import country_name
 from litlas.app.popups import flag
+from litlas.app.library.author_profile import (
+    author_portrait_data_uri,
+    author_lifespan,
+)
 
 
 FAVOURITE_TIERS = {
@@ -122,6 +126,15 @@ def apply_author_collection_style():
         color: #58412F;
         line-height: 1.3;
         margin-bottom: 6px;
+    }
+
+    .litlas-author-lifespan {
+        font-family: Georgia, serif;
+        font-size: 13px;
+        font-style: italic;
+        color: #906A52;
+        margin-top: -4px;
+        margin-bottom: 5px;
     }
 
     .litlas-author-country {
@@ -396,6 +409,23 @@ def render_author_collection(author_id=None):
 
     name = escape(author["name"])
 
+    wikidata_id = author["wikidata_id"]
+
+    portrait_uri = author_portrait_data_uri(wikidata_id)
+    lifespan = author_lifespan(wikidata_id)
+
+    portrait_html = (
+        f'<img src="{portrait_uri}" alt="Portrait of {name}">'
+        if portrait_uri
+        else svg_image(AUTHOR_ICON, "litlas-placeholder")
+    )
+
+    lifespan_html = (
+        f'<div class="litlas-author-lifespan">{escape(lifespan)}</div>'
+        if lifespan
+        else ""
+    )
+
     iso3 = author["iso3"] or ""
     country = escape(
         country_name(iso3)
@@ -506,7 +536,7 @@ def render_author_collection(author_id=None):
         <div class="litlas-author-identity">
 
             <div class="litlas-author-portrait">
-                {svg_image(AUTHOR_ICON, "litlas-placeholder")}
+                {portrait_html}
             </div>
 
             <div class="litlas-author-identity-text">
@@ -514,6 +544,7 @@ def render_author_collection(author_id=None):
                 <div class="litlas-author-name">
                     {name}
                 </div>
+                {lifespan_html}
 
                 <div class="litlas-author-country">
                     {country_flag} {country}

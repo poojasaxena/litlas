@@ -6,12 +6,9 @@ Library Management workspace for Litlas.
 import streamlit as st
 import base64
 from pathlib import Path
-import pandas as pd
 from textwrap import dedent
 
-from html import escape
 from litlas.db_backend import is_postgres
-
 from litlas.app.library.author_favourites import (
     render_author_favourites,
     render_favourite_collection,
@@ -31,7 +28,8 @@ from litlas.processing.paths import illustration_path
 from litlas.app.library.unforgotten_editor import render_unforgotten_editor
 
 ADD_BOOK_ICON = str(illustration_path("add_book"))
-
+EDIT_BOOK_ICON = str(illustration_path("edit_book"))
+AUTHOR_ICON = str(illustration_path("author"))
 
 def image_to_base64(path: str) -> str:
     return base64.b64encode(Path(path).read_bytes()).decode("ascii")
@@ -512,6 +510,11 @@ st.markdown(
         border-color: #6E4B3A !important;
     }
 
+    .st-key-litlas_library_navigation {
+        margin-top: -70px !important;
+    }
+
+
 /* ==========================================
    LIBRARY NAVIGATION — MOBILE ONLY
    ========================================== */
@@ -865,6 +868,80 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+edit_book_icon_b64 = image_to_base64(EDIT_BOOK_ICON)
+
+st.markdown(
+    f"""
+    <style>
+    /* Vintage open book on the Edit a Book button */
+    .st-key-tool_edit_book
+    span[data-has-shortcut="false"] > span:first-child {{
+        font-size: 0 !important;
+        display: block !important;
+        width: 100px !important;
+        height: 85px !important;
+        background-image: url("data:image/png;base64,{edit_book_icon_b64}") !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+    }}
+
+    /* Hide the original emoji */
+    .st-key-tool_edit_book
+    span[data-has-shortcut="false"] > span:first-child span {{
+        visibility: hidden !important;
+    }}
+
+    /* Mobile illustration size */
+    @media screen and (max-width: 640px) {{
+        .st-key-tool_edit_book
+        span[data-has-shortcut="false"] > span:first-child {{
+            width: 33px !important;
+            height: 30px !important;
+        }}
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+author_icon_b64 = image_to_base64(AUTHOR_ICON)
+
+st.markdown(
+    f"""
+    <style>
+    /* Vintage author illustration on the Author Details button */
+    .st-key-tool_author_details
+    span[data-has-shortcut="false"] > span:first-child {{
+        font-size: 0 !important;
+        display: block !important;
+        width: 80px !important;
+        height: 60px !important;
+        background-image: url("data:image/png;base64,{author_icon_b64}") !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+    }}
+
+    /* Hide the original emoji */
+    .st-key-tool_author_details
+    span[data-has-shortcut="false"] > span:first-child span {{
+        visibility: hidden !important;
+    }}
+
+    /* Mobile illustration size */
+    @media screen and (max-width: 640px) {{
+        .st-key-tool_author_details
+        span[data-has-shortcut="false"] > span:first-child {{
+            width: 33px !important;
+            height: 30px !important;
+        }}
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 if "library_tool" not in st.session_state:
     st.session_state.library_tool = None
 
@@ -876,11 +953,15 @@ with st.container(key="litlas_library_navigation"):
     for column, (name, symbol) in zip(columns, TOOLS):
         with column:
             selected = st.session_state.library_tool == name
-            label = "Author" if is_mobile and name == "Author Details" else name
+            label =name
             if st.button(
                 label,
                 icon=symbol,
-                key="tool_add_book" if name == "Add a Book" else f"tool_{name}",
+                key={
+                    "Add a Book": "tool_add_book",
+                    "Edit a Book": "tool_edit_book",
+                    "Author": "tool_author_details",
+                }.get(name, f"tool_{name}"),
                 type="primary" if selected else "secondary",
                 width="stretch",
             ):

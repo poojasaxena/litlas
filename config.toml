@@ -34,6 +34,8 @@ lib_management = "data/assets/illustrations/litlas_logo.png"
 book_author = "data/assets/illustrations/litlas_logo.png"
 about_litlas = "data/assets/illustrations/litlas_logo.png"
 add_book = "data/assets/illustrations/add_book.png"
+edit_book = "data/assets/illustrations/edit_book.png"
+author = "data/assets/illustrations/author.png"
 constellation_illustration = "data/assets/illustrations/constellation_background.png"
 
 [client]

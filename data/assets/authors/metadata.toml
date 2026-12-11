@@ -132,3 +132,515 @@ artist = "Jeremiah Gurney"
 credit = "Heritage Auction Gallery"
 attribution = ""
 modifications = "Resized and converted to WebP"
+
+[Q14155798]
+name = "Fredrik Backman"
+wikidata_id = "Q14155798"
+wikidata_label = "Fredrik Backman"
+birth_year = 1981
+portrait = "Q14155798.webp"
+portrait_status = "collected"
+commons_filename = "Fredrik Backman, Bokmässan 2014 1 (crop).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Fredrik_Backman,_Bokm%C3%A4ssan_2014_1_(crop).jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Albin Olsson"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q3335]
+name = "George Orwell"
+wikidata_id = "Q3335"
+wikidata_label = "George Orwell"
+birth_year = 1903
+death_year = 1950
+portrait = "Q3335.webp"
+portrait_status = "collected"
+commons_filename = "George Orwell, c. 1940 (41928180381).jpg"
+source = "https://commons.wikimedia.org/wiki/File:George_Orwell,_c._1940_(41928180381).jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Cassowary Colorizations"
+credit = "George Orwell, c. 1940"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q182658]
+name = "Harper Lee"
+wikidata_id = "Q182658"
+wikidata_label = "Harper Lee"
+birth_year = 1926
+death_year = 2016
+portrait = "Q182658.webp"
+portrait_status = "collected"
+commons_filename = "Harper Lee Medal (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Harper_Lee_Medal_(cropped).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Eric Draper"
+credit = "White House photo by Eric Draper via [1]"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q134798]
+name = "Haruki Murakami"
+wikidata_id = "Q134798"
+wikidata_label = "Haruki Murakami"
+birth_year = 1949
+portrait = "Q134798.webp"
+portrait_status = "collected"
+commons_filename = "Conversatorio Haruki Murakami (12 de 12) (45747009452) (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Conversatorio_Haruki_Murakami_(12_de_12)_(45747009452)_(cropped).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Ministerio Cultura y Patrimonio from Quito, Ecuador"
+credit = "Conversatorio Haruki Murakami (12 de 12)"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1993428]
+name = "Nirmal Verma"
+wikidata_id = "Q1993428"
+wikidata_label = "Nirmal Verma"
+birth_year = 1929
+death_year = 2005
+portrait = "Q1993428.webp"
+portrait_status = "collected"
+commons_filename = "Nirmal Verma (1929 - 2005).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nirmal_Verma_(1929_-_2005).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Gaurav Sharma at U.S. Library of Congress - South Asian Literary Recordings Project."
+credit = "https://www.loc.gov/acq/ovop/delhi/salrp/nirmalverma.html"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q30875]
+name = "Oscar Wilde"
+wikidata_id = "Q30875"
+wikidata_label = "Oscar Wilde"
+birth_year = 1854
+death_year = 1900
+portrait = "Q30875.webp"
+portrait_status = "collected"
+commons_filename = "Oscar Wilde by Napoleon Sarony. Three-quarter-length photograph, seated.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Napoleon Sarony / Adam Cuerden"
+credit = "This image  is available from the United States Library of Congress's Prints and Photographs division under the digital ID ppmsca.07757.This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q7241]
+name = "Rabindranath Tagore"
+wikidata_id = "Q7241"
+wikidata_label = "Rabindranath Tagore"
+birth_year = 1861
+death_year = 1941
+portrait = "Q7241.webp"
+portrait_status = "collected"
+commons_filename = "Rabindranath Tagore in 1909.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Generalstabens litografiska anstalt"
+credit = "Various, e.g. [1], published in 1914 in Sweden in Les Prix Nobel 1913, p. 60"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q558430]
+name = "Richard Russo"
+wikidata_id = "Q558430"
+wikidata_label = "Richard Russo"
+birth_year = 1949
+portrait = "Q558430.webp"
+portrait_status = "collected"
+commons_filename = "Richard Russo.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Richard_Russo.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "Camille Gévaudan (K'm)"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q296752]
+name = "Carlos Ruiz Zafón"
+wikidata_id = "Q296752"
+wikidata_label = "Carlos Ruiz Zafón"
+birth_year = 1964
+death_year = 2020
+portrait = "Q296752.webp"
+portrait_status = "collected"
+commons_filename = "Carlos Ruiz Zafón - 002.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Carlos_Ruiz_Zaf%C3%B3n_-_002.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Mutari"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q18763622]
+name = "Celeste Ng"
+wikidata_id = "Q18763622"
+wikidata_label = "Celeste Ng"
+birth_year = 1980
+portrait = "Q18763622.webp"
+portrait_status = "collected"
+commons_filename = "Celeste Ng at 2018 National Book Festival (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Celeste_Ng_at_2018_National_Book_Festival_(cropped).jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Avery Jensen"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q125970]
+name = "Keigo Higashino"
+wikidata_id = "Q125970"
+wikidata_label = "Keigo Higashino"
+birth_year = 1958
+death_year = 2026
+portrait_status = "missing"
+
+[Q193116]
+name = "Khaled Hosseini"
+wikidata_id = "Q193116"
+wikidata_label = "Khaled Hosseini"
+birth_year = 1965
+portrait = "Q193116.webp"
+portrait_status = "collected"
+commons_filename = "Khaled Hosseini, 2013 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Khaled_Hosseini,_2013_(cropped).jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Counse"
+credit = "Khaled Hossein"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q3116742]
+name = "Shahriar Mandanipour"
+wikidata_id = "Q3116742"
+wikidata_label = "Shahriar Mandanipour"
+birth_year = 1957
+portrait = "Q3116742.webp"
+portrait_status = "collected"
+commons_filename = "Shahriar Mandanipour, BBC Persian - Feb 18, 2021.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Shahriar_Mandanipour,_BBC_Persian_-_Feb_18,_2021.jpg"
+license = "CC BY 3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0"
+artist = "BBC Persian"
+credit = "YouTube: https://www.youtube.com/watch?v=yY9mUEtN3Zs – View/save archived versions on archive.org (01:49)"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q99233345]
+name = "Tiffany   McDaniel"
+wikidata_id = "Q99233345"
+wikidata_label = "Tiffany McDaniel"
+birth_year = 1985
+portrait_status = "missing"
+
+[Q317877]
+name = "Abdulrazak Gurnah"
+wikidata_id = "Q317877"
+wikidata_label = "Abdulrazak Gurnah"
+birth_year = 1948
+portrait = "Q317877.webp"
+portrait_status = "collected"
+commons_filename = "Abdulrazak Gurnah 2025.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Abdulrazak_Gurnah_2025.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Adrian Tync"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1446797]
+name = "Abraham   Verghese"
+wikidata_id = "Q1446797"
+wikidata_label = "Abraham Verghese"
+birth_year = 1955
+portrait = "Q1446797.webp"
+portrait_status = "collected"
+commons_filename = "Dr Abraham Verghese in 2023 06.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Dr_Abraham_Verghese_in_2023_06.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Christopher Michel"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q35064]
+name = "Agatha Christie"
+wikidata_id = "Q35064"
+wikidata_label = "Agatha Christie"
+birth_year = 1890
+death_year = 1976
+portrait = "Q35064.webp"
+portrait_status = "collected"
+commons_filename = "Agatha Christie in Nederland (detectiveschrijfster), bij aankomst op Schiphol me, Bestanddeelnr 916-8898 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Agatha_Christie_in_Nederland_(detectiveschrijfster),_bij_aankomst_op_Schiphol_me,_Bestanddeelnr_916-8898_(cropped).jpg"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+artist = "Joop van Bilsen for Anefo"
+credit = "https://proxy.handle.net/10648/aa799426-d0b4-102d-bcf8-003048976d84"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q34670]
+name = "Albert Camus"
+wikidata_id = "Q34670"
+wikidata_label = "Albert Camus"
+birth_year = 1913
+death_year = 1960
+portrait = "Q34670.webp"
+portrait_status = "collected"
+commons_filename = "Albert Camus, gagnant de prix Nobel, portrait en buste, posé au bureau, faisant face à gauche, cigarette de tabagisme.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Albert_Camus,_gagnant_de_prix_Nobel,_portrait_en_buste,_pos%C3%A9_au_bureau,_faisant_face_%C3%A0_gauche,_cigarette_de_tabagisme.jpg"
+license = "Public domain"
+license_url = ""
+artist = "Photograph by United Press International"
+credit = "This image  is available from the United States Library of Congress's Prints and Photographs division under the digital ID cph.3c08028.This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing."
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q34474]
+name = "Aleksandr Solzhenitsyn"
+wikidata_id = "Q34474"
+wikidata_label = "Aleksandr Solzhenitsyn"
+birth_year = 1918
+death_year = 2008
+portrait = "Q34474.webp"
+portrait_status = "collected"
+commons_filename = "Aleksandr Solzhenitsyn 1974crop.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Aleksandr_Solzhenitsyn_1974crop.jpg"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+artist = "Bert Verhoeff for Anefo"
+credit = "[1] Dutch National Archives, The Hague, Fotocollectie Algemeen Nederlands Persbureau (ANEFO), 1945-1989, Nummer toegang 2.24.01.05 Bestanddeelnummer 927-0019"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q62071397]
+name = "Alex Michaelides"
+wikidata_id = "Q62071397"
+wikidata_label = "Alex Michaelides"
+birth_year = 1977
+portrait_status = "missing"
+
+[Q364901]
+name = "Alexander McCall Smith"
+wikidata_id = "Q364901"
+wikidata_label = "Alexander McCall Smith"
+birth_year = 1948
+portrait = "Q364901.webp"
+portrait_status = "collected"
+commons_filename = "AlexanderMcCallSmith.jpg"
+source = "https://commons.wikimedia.org/wiki/File:AlexanderMcCallSmith.jpg"
+license = "CC BY 3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0"
+artist = "TimDuncan"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q234819]
+name = "Alice Munro"
+wikidata_id = "Q234819"
+wikidata_label = "Alice Munro"
+birth_year = 1931
+death_year = 2024
+portrait = "Q234819.webp"
+portrait_status = "collected"
+commons_filename = "Alice Munro 2006 (cropped).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Alice_Munro_2006_(cropped).jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "MacDowell"
+credit = "Alice Munro Accepts 2006 Edward MacDowell Medal 0:31"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q20631001]
+name = "Amal El-Mohtar"
+wikidata_id = "Q20631001"
+wikidata_label = "Amal El-Mohtar"
+birth_year = 1984
+portrait = "Q20631001.webp"
+portrait_status = "collected"
+commons_filename = "Amal El-Mohtar.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Amal_El-Mohtar.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "SouthernNights"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q336125]
+name = "Amitav Ghosh"
+wikidata_id = "Q336125"
+wikidata_label = "Amitav Ghosh"
+birth_year = 1956
+portrait = "Q336125.webp"
+portrait_status = "collected"
+commons_filename = "Amitav Ghosh (33426517822).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Amitav_Ghosh_(33426517822).jpg"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+artist = "Gage Skidmore from Peoria, AZ, United States of America"
+credit = "Amitav Ghosh"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q4746925]
+name = "Amitava Kumar"
+wikidata_id = "Q4746925"
+wikidata_label = "Amitava Kumar"
+birth_year = 1963
+portrait = "Q4746925.webp"
+portrait_status = "collected"
+commons_filename = "Amitava Kumar.png"
+source = "https://commons.wikimedia.org/wiki/File:Amitava_Kumar.png"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+artist = "Vassar_2013 (talk) (Uploads)"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q4765521]
+name = "Anita Diamant"
+wikidata_id = "Q4765521"
+wikidata_label = "Anita Diamant"
+birth_year = 1951
+portrait = "Q4765521.webp"
+portrait_status = "collected"
+commons_filename = "Anita Diamant crop.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Anita_Diamant_crop.jpg"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+artist = "GRuban"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q3643246]
+name = "Ann Cleeves"
+wikidata_id = "Q3643246"
+wikidata_label = "Ann Cleeves"
+birth_year = 1954
+portrait = "Q3643246.webp"
+portrait_status = "collected"
+commons_filename = "AnnCleeves2017.jpg"
+source = "https://commons.wikimedia.org/wiki/File:AnnCleeves2017.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "TimDuncan"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q137041207]
+name = "Anna  Johnston"
+wikidata_id = "Q137041207"
+wikidata_label = "Anna Johnston"
+birth_year = 1972
+portrait_status = "missing"
+
+[Q235615]
+name = "Anne Tyler"
+wikidata_id = "Q235615"
+wikidata_label = "Anne Tyler"
+birth_year = 1941
+portrait = "Q235615.webp"
+portrait_status = "collected"
+commons_filename = "Anne Tyler (The Accidental Tourist, 1985).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Anne_Tyler_(The_Accidental_Tourist,_1985).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Diana Walker"
+credit = "Original publication: dust jacket of Tyler, Anne; Distributed by Random House (1985)       The accidental tourist, Category:New York:  Knopf  ISBN:  978-0-394-54689-6. ; immediate: https://www.annewellman.com/anne-tyler-gallery"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q2908]
+name = "Antoine de Saint-Exupéry"
+wikidata_id = "Q2908"
+wikidata_label = "Antoine de Saint-Exupéry"
+birth_year = 1900
+death_year = 1944
+portrait = "Q2908.webp"
+portrait_status = "collected"
+commons_filename = "Antoine de Saint-Euxpery (1920).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Antoine_de_Saint-Euxpery_(1920).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Unknown authorUnknown author"
+credit = "https://www.thisdayinaviation.com/29-june-1900/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q296299]
+name = "Aravind Adiga"
+wikidata_id = "Q296299"
+wikidata_label = "Aravind Adiga"
+birth_year = 1974
+portrait_status = "missing"
+
+[Q314158]
+name = "Arnold Bennett"
+wikidata_id = "Q314158"
+wikidata_label = "Arnold Bennett"
+birth_year = 1867
+death_year = 1931
+portrait = "Q314158.webp"
+portrait_status = "collected"
+commons_filename = "Arnold Bennett - Project Gutenberg etext 13635.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Arnold_Bennett_-_Project_Gutenberg_etext_13635.jpg"
+license = "Public domain"
+license_url = ""
+artist = ""
+credit = ""
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q109603192]
+name = "Ashley Flowers"
+wikidata_id = "Q109603192"
+wikidata_label = "Ashley Flowers"
+birth_year = 1989
+portrait = "Q109603192.webp"
+portrait_status = "collected"
+commons_filename = "Ashley Flowers.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ashley_Flowers.jpg"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+artist = "Redcarguru63"
+credit = "Own work"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q1264643]
+name = "Barbara Kingsolver"
+wikidata_id = "Q1264643"
+wikidata_label = "Barbara Kingsolver"
+birth_year = 1955
+portrait = "Q1264643.webp"
+portrait_status = "collected"
+commons_filename = "Barbara Kingsolver speaking at BookExpo 2018.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Barbara_Kingsolver_speaking_at_BookExpo_2018.jpg"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+artist = "Terry Ballard"
+credit = "https://www.flickr.com/photos/terryballard/40684622480/"
+attribution = ""
+modifications = "Resized and converted to WebP"
