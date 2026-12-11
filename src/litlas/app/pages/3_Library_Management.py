@@ -181,7 +181,7 @@ TOOLS = [
     ("Add a Book", "📚"),
     ("Edit a Book", "📖"),
     ("Favourites", "🤎"),
-    ("Author Details", "✒️"),
+    ("Author", "✒️"),
     ("Unforgotten", "📜"),
 ]
 
@@ -1016,7 +1016,7 @@ if selected_tool:
 
                 render_favourite_collection()
 
-    elif selected_tool == "Author Details":
+    elif selected_tool == "Author":
 
         editor_col, _ = st.columns(
             [2, 1],
