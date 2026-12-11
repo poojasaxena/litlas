@@ -2784,3 +2784,43 @@ wikidata_label = "Wilson Rawls"
 birth_year = 1913
 death_year = 1984
 portrait_status = "missing"
+
+[Q134456]
+name = "Yukio Mishima"
+wikidata_id = "Q134456"
+wikidata_label = "Yukio Mishima"
+birth_year = 1925
+death_year = 1970
+portrait = "Q134456.webp"
+portrait_status = "collected"
+commons_filename = "Yukio Mishima, 1955 (cropped 850×950 px).jpg"
+source = "https://commons.wikimedia.org/wiki/File:Yukio_Mishima,_1955_(cropped_850%C3%97950_px).jpg"
+license = "Public domain"
+license_url = ""
+artist = "Ken Domon"
+credit = "https://unregardoblique.com/2018/02/04/ken-domon-yukio-mishima-1955/"
+attribution = ""
+modifications = "Resized and converted to WebP"
+
+[Q2484404]
+name = "Yuval Noah Harari"
+wikidata_id = "Q2484404"
+wikidata_label = "Yuval Noah Harari"
+birth_year = 1976
+portrait_status = "review_required"
+
+[Q256796]
+name = "Åsne Seierstad"
+wikidata_id = "Q256796"
+wikidata_label = "Åsne Seierstad"
+birth_year = 1970
+portrait = "Q256796.webp"
+portrait_status = "collected"
+commons_filename = "Asne Seierstad - Buch Wien 2026.JPG"
+source = "https://commons.wikimedia.org/wiki/File:Asne_Seierstad_-_Buch_Wien_2026.JPG"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0"
+artist = "C.Stadler/Bwag"
+credit = "Own work"
+attribution = "© C.Stadler/Bwag"
+modifications = "Resized and converted to WebP"

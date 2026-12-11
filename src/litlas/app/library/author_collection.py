@@ -124,7 +124,7 @@ def apply_author_collection_style():
     .litlas-author-name {
         font-size: 25px;
         font-weight: 600;
-        color: #58412F;
+        color: #795740;
         line-height: 1.3;
         margin-bottom: 6px;
     }

@@ -69,6 +69,20 @@ def render_portrait_enrichment(author):
         background: #EDE3D4 !important;
         border-color: #A98160 !important;
     }
+
+    /* Vintage portrait lookup spinner */
+    .st-key-litlas_author_identity_enrichment
+    [data-testid="stSpinner"] p {
+        font-family: Georgia, serif !important;
+        font-size: 13px !important;
+        font-style: italic !important;
+        color: #906A52 !important;
+    }
+
+    .st-key-litlas_author_identity_enrichment
+    [data-testid="stSpinner"] {
+        color: #906A52 !important;
+    }
     </style>
     """)
 
