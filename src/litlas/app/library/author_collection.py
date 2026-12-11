@@ -2,7 +2,7 @@
 
 from html import escape
 from base64 import b64encode
-
+import os
 import pandas as pd
 import streamlit as st
 
@@ -13,6 +13,8 @@ from litlas.app.library.author_profile import (
     author_portrait_data_uri,
     author_lifespan,
 )
+from litlas.app.library.author_enrichment import render_portrait_enrichment
+
 
 
 FAVOURITE_TIERS = {
@@ -263,6 +265,29 @@ def apply_author_collection_style():
         height: 16px;
     }
 
+    .st-key-litlas_author_identity_enrichment
+div[class*="st-key-fetch_portrait_"] {
+    margin-left: 81px;
+    margin-top: -3px;
+}
+
+.st-key-litlas_author_identity_enrichment
+div[class*="st-key-approve_portrait_identity_"] {
+    margin-left: 81px;
+}
+
+@media screen and (max-width: 640px) {
+    .st-key-litlas_author_identity_enrichment
+    div[class*="st-key-fetch_portrait_"] {
+        margin-left: 73px;
+    }
+
+    .st-key-litlas_author_identity_enrichment
+    div[class*="st-key-approve_portrait_identity_"] {
+        margin-left: 73px;
+    }
+}
+
     /* Mobile layout */
 
     @media screen and (max-width: 640px) {
@@ -383,7 +408,10 @@ def svg_image(svg: str, css_class: str = "") -> str:
     )
 
 
-def render_author_collection(author_id=None):
+def render_author_collection(
+    author_id=None,
+    allow_portrait_fetch=False,
+):
     """Display the selected author's profile and read books."""
 
     if author_id is None:
@@ -577,4 +605,31 @@ def render_author_collection(author_id=None):
     </div>
     """
 
-    st.html(profile_html)
+    show_fetch = (
+        allow_portrait_fetch
+        and not portrait_uri
+        and os.getenv("LITLAS_ENABLE_PORTRAIT_FETCH") == "1"
+    )
+
+    if not show_fetch:
+        st.html(profile_html)
+        return
+
+    identity_html, reading_html = profile_html.split(
+        '<hr class="litlas-author-divider">',
+        1,
+    )
+
+    with st.container(
+        key="litlas_author_identity_enrichment",
+        gap="xxsmall",
+    ):
+        st.html(identity_html + "</div>")
+
+        render_portrait_enrichment(author)
+
+    st.html(
+        '<div class="litlas-author-profile">'
+        '<hr class="litlas-author-divider">'
+        + reading_html
+    )

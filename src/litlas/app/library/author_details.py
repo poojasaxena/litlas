@@ -5,9 +5,8 @@ from difflib import SequenceMatcher
 import pycountry
 from html import escape
 import streamlit as st
-from litlas.app.library.author_collection import (
-    render_author_collection,
-)
+from litlas.app.library.author_collection import render_author_collection
+
 from litlas.processing.countries import (
     COUNTRY_DISPLAY_NAMES,
     country_name,
@@ -38,7 +37,7 @@ def find_author_matches(name: str):
     with connect() as db:
         authors = db.execute(
             """
-            SELECT id, name, country, iso3
+            SELECT id, name, country, iso3, wikidata_id
             FROM authors
             ORDER BY LOWER(name), name
             """
@@ -202,7 +201,10 @@ def render_author_details():
         deletion_blocked = bool(books or works)
 
         # Display the author's literary profile first.
-        render_author_collection(author_id)
+        render_author_collection(
+            author_id,
+            allow_portrait_fetch=True,
+        )
 
         renaming = st.session_state.get(
             "author_rename_mode", False
