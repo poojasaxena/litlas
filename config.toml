@@ -36,6 +36,8 @@ about_litlas = "data/assets/illustrations/litlas_logo.png"
 add_book = "data/assets/illustrations/add_book.png"
 edit_book = "data/assets/illustrations/edit_book.png"
 author = "data/assets/illustrations/author.png"
+favourite = "data/assets/illustrations/favourite.png"
+unforgotten = "data/assets/illustrations/unforgotten.png"
 constellation_illustration = "data/assets/illustrations/constellation_background.png"
 
 [client]
