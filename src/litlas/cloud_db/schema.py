@@ -62,6 +62,19 @@ CREATE TABLE IF NOT EXISTS author_portraits (
     )
 );
 
+-- Authors to Discover
+CREATE TABLE IF NOT EXISTS author_discoveries (
+    author_id INTEGER PRIMARY KEY
+        REFERENCES authors(id) ON DELETE CASCADE,
+
+    discovery_source TEXT,
+    note TEXT,
+    suggested_book TEXT,
+
+    added_at TIMESTAMPTZ NOT NULL
+        DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS works (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,

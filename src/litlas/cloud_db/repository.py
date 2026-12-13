@@ -1030,11 +1030,26 @@ def update_author_details(
             raise ValueError("Author not found.")
         
 
-def add_author(name: str, country: str, iso3: str,
-               confirm_similar: bool = False) -> int:
+def add_author(
+    name: str,
+    country: str,
+    iso3: str,
+    confirm_similar: bool = False,
+    *,
+    db=None,
+) -> int:
     """Add an author with duplicate protection."""
 
-    from difflib import SequenceMatcher
+    # Reuse an existing transaction when supplied.
+    if db is None:
+        with connect() as connection:
+            return add_author(
+                name=name,
+                country=country,
+                iso3=iso3,
+                confirm_similar=confirm_similar,
+                db=connection,
+            )
 
     name = " ".join(name.split())
 
@@ -1046,51 +1061,50 @@ def add_author(name: str, country: str, iso3: str,
 
     normalized = name.casefold()
 
-    with connect() as db:
-        # Serialize the duplicate check and insertion.
-        _lock_author_changes(db)
+    # Serialize the duplicate check and insertion.
+    _lock_author_changes(db)
 
-        existing = db.execute(
-            "SELECT id, name FROM authors"
-        ).fetchall()
+    existing = db.execute(
+        "SELECT id, name FROM authors"
+    ).fetchall()
 
-        for author in existing:
-            existing_name = " ".join(
-                author["name"].split()
-            ).casefold()
+    for author in existing:
+        existing_name = " ".join(
+            author["name"].split()
+        ).casefold()
 
-            if normalized == existing_name:
-                raise ValueError(
-                    f"Author already exists: {author['name']}"
-                )
+        if normalized == existing_name:
+            raise ValueError(
+                f"Author already exists: {author['name']}"
+            )
 
-            similarity = SequenceMatcher(
-                None, normalized, existing_name
-            ).ratio()
+        similarity = SequenceMatcher(
+            None, normalized, existing_name
+        ).ratio()
 
-            if similarity >= 0.80 and not confirm_similar:
-                raise ValueError(
-                    f"Similar author found: {author['name']}. "
-                    "Please confirm this is a different person."
-                )
+        if similarity >= 0.80 and not confirm_similar:
+            raise ValueError(
+                f"Similar author found: {author['name']}. "
+                "Please confirm this is a different person."
+            )
 
-        cursor = db.execute(
-            """
-            INSERT INTO authors
-                (name, country, iso3, status, source)
-            VALUES (%s, %s, %s, %s, %s)
-            RETURNING id
-            """,
-            (
-                name,
-                country,
-                iso3,
-                "manual",
-                "manual entry",
-            ),
-        )
+    cursor = db.execute(
+        """
+        INSERT INTO authors
+            (name, country, iso3, status, source)
+        VALUES (%s, %s, %s, %s, %s)
+        RETURNING id
+        """,
+        (
+            name,
+            country,
+            iso3,
+            "manual",
+            "manual entry",
+        ),
+    )
 
-        return cursor.fetchone()["id"]
+    return cursor.fetchone()["id"]
 
 
 def get_favourite_authors():
@@ -1505,3 +1519,192 @@ def save_author_portrait(
             metadata.get("modifications"),
         ),
     )
+
+# ============================================================
+# AUTHORS TO DISCOVER — Future literary encounters
+# ============================================================
+
+def add_author_for_discovery(
+    name: str,
+    country: str,
+    iso3: str,
+    discovery_source: str = "",
+    note: str = "",
+    suggested_book: str = "",
+    confirm_similar: bool = False,
+) -> int:
+    """Create an author and discovery entry atomically."""
+
+    with connect() as db:
+
+        author_id = add_author(
+            name=name,
+            country=country,
+            iso3=iso3,
+            confirm_similar=confirm_similar,
+            db=db,
+        )
+
+        db.execute(
+            """
+            INSERT INTO author_discoveries (
+                author_id,
+                discovery_source,
+                note,
+                suggested_book
+            )
+            VALUES (%s, %s, %s, %s)
+            """,
+            (
+                author_id,
+                discovery_source.strip() or None,
+                note.strip() or None,
+                suggested_book.strip() or None,
+            ),
+        )
+
+        return author_id
+    
+def get_authors_to_discover() -> list[dict]:
+    """Return saved authors whose books have not yet been read."""
+
+    query = """
+        SELECT
+            a.id AS author_id,
+            a.name,
+            a.country,
+            a.iso3,
+            a.wikidata_id,
+            d.discovery_source,
+            d.note,
+            d.suggested_book,
+            d.added_at
+        FROM author_discoveries AS d
+        JOIN authors AS a
+            ON a.id = d.author_id
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM books AS b
+            WHERE b.author_id = a.id
+              AND b.shelf = 'read'
+              AND b.excluded_from_display = 0
+        )
+        ORDER BY
+            d.added_at DESC,
+            LOWER(a.name)
+    """
+
+    with connect() as db:
+        return [
+            dict(row)
+            for row in db.execute(query)
+        ]
+
+def get_discovery_candidates() -> list[dict]:
+    """Return unread authors not already in the discovery collection."""
+
+    query = """
+        SELECT
+            a.id,
+            a.name,
+            a.country,
+            a.iso3,
+            a.wikidata_id
+        FROM authors AS a
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM books AS b
+            WHERE b.author_id = a.id
+              AND b.shelf = 'read'
+              AND b.excluded_from_display = 0
+        )
+        AND NOT EXISTS (
+            SELECT 1
+            FROM author_discoveries AS d
+            WHERE d.author_id = a.id
+        )
+        ORDER BY LOWER(a.name)
+    """
+
+    with connect() as db:
+        return [
+            dict(row)
+            for row in db.execute(query)
+        ]
+def save_author_discovery(
+    author_id: int,
+    discovery_source: str = "",
+    note: str = "",
+    suggested_book: str = "",
+) -> None:
+    """Add or update an author's discovery information."""
+
+    with connect() as db:
+        _lock_author_changes(db)
+
+        author = db.execute(
+            """
+            SELECT id
+            FROM authors
+            WHERE id = %s
+            """,
+            (int(author_id),),
+        ).fetchone()
+
+        if author is None:
+            raise ValueError("Author not found.")
+
+        already_read = db.execute(
+            """
+            SELECT EXISTS (
+                SELECT 1
+                FROM books
+                WHERE author_id = %s
+                  AND shelf = 'read'
+                  AND excluded_from_display = 0
+            ) AS already_read
+            """,
+            (int(author_id),),
+        ).fetchone()["already_read"]
+
+        if already_read:
+            raise ValueError(
+                "This author is already part of your reading collection."
+            )
+
+        db.execute(
+            """
+            INSERT INTO author_discoveries (
+                author_id,
+                discovery_source,
+                note,
+                suggested_book
+            )
+            VALUES (%s, %s, %s, %s)
+
+            ON CONFLICT (author_id) DO UPDATE SET
+                discovery_source = EXCLUDED.discovery_source,
+                note = EXCLUDED.note,
+                suggested_book = EXCLUDED.suggested_book
+            """,
+            (
+                int(author_id),
+                discovery_source.strip() or None,
+                note.strip() or None,
+                suggested_book.strip() or None,
+            ),
+        )
+def remove_author_discovery(author_id: int) -> None:
+    """Remove a discovery without deleting the author."""
+
+    with connect() as db:
+        cursor = db.execute(
+            """
+            DELETE FROM author_discoveries
+            WHERE author_id = %s
+            """,
+            (int(author_id),),
+        )
+
+        if cursor.rowcount != 1:
+            raise ValueError("Discovery entry not found.")

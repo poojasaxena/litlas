@@ -26,6 +26,7 @@ from litlas.database.importer import (
 from litlas.db_backend import get_repository
 from litlas.processing.paths import illustration_path
 from litlas.app.library.unforgotten_editor import render_unforgotten_editor
+from litlas.app.library.author_discoveries import render_author_discoveries
 
 ADD_BOOK_ICON = str(illustration_path("add_book"))
 EDIT_BOOK_ICON = str(illustration_path("edit_book"))
@@ -816,6 +817,216 @@ st.markdown(
    AUTHOR EDITOR — COMPACT VINTAGE DESIGN
    ========================================== */
 
+   /* ==========================================
+   AUTHOR NAVIGATION
+   ========================================== */
+
+.st-key-litlas_author_navigation
+[data-testid="stSegmentedControl"] {
+    width: 100% !important;
+}
+
+.st-key-litlas_author_navigation button {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 6px 12px 10px !important;
+}
+
+.st-key-litlas_author_navigation button p {
+    font-family: Georgia, serif !important;
+    font-size: 19px !important;
+    font-style: italic !important;
+    font-weight: normal !important;
+    color: #99836C !important;
+}
+
+/* ==========================================
+   AUTHORS TO DISCOVER
+   ========================================== */
+
+.litlas-discovery-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0 4px;
+    font-family: Georgia, serif;
+}
+
+.litlas-discovery-portrait,
+.litlas-discovery-placeholder {
+    width: 65px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1px solid #D4C1A7;
+}
+
+.litlas-discovery-portrait {
+    object-fit: cover;
+}
+
+.litlas-discovery-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EBE1D2;
+    color: #A98160;
+    font-size: 28px;
+}
+
+.litlas-discovery-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.litlas-discovery-name {
+    font-size: 21px;
+    font-weight: 600;
+    color: #795740;
+    line-height: 1.25;
+}
+
+.litlas-discovery-country,
+.litlas-discovery-lifespan {
+    font-size: 13px;
+    color: #99836C;
+    line-height: 1.5;
+}
+
+.litlas-discovery-source {
+    font-size: 13px;
+    font-style: italic;
+    color: #906A52;
+    margin-top: 5px;
+}
+
+.litlas-discovery-book {
+    font-size: 14px;
+    color: #795740;
+    margin-top: 3px;
+}
+
+.litlas-discovery-note {
+    font-size: 13px;
+    color: #81776E;
+    line-height: 1.5;
+    margin-top: 4px;
+    white-space: pre-wrap;
+}
+
+div[class*="st-key-discovery_card_"] {
+    border-bottom: 1px solid #D4C1A7;
+    padding-bottom: 10px;
+}
+/* Selected section */
+.st-key-litlas_author_navigation
+button[aria-pressed="true"] {
+    background: transparent !important;
+    border-bottom: 2px solid #A98160 !important;
+}
+
+.st-key-litlas_author_navigation
+button[aria-pressed="true"] p {
+    color: #795740 !important;
+    font-weight: 600 !important;
+}
+
+.st-key-litlas_author_navigation button:hover p {
+    color: #795740 !important;
+}
+
+/* Discovery expanders */
+
+.st-key-litlas_author_discoveries
+[data-testid="stExpander"] details {
+    background: transparent !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 7px !important;
+}
+
+.st-key-litlas_author_discoveries
+[data-testid="stExpander"] summary {
+    background: transparent !important;
+    padding: 6px 10px !important;
+}
+
+.st-key-litlas_author_discoveries
+[data-testid="stExpander"] summary p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    color: #795740 !important;
+}
+
+.st-key-litlas_author_discoveries
+[data-testid="stWidgetLabel"] p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    color: #906A52 !important;
+}
+
+/* Save actions */
+
+.st-key-discovery_save button,
+div[class*="st-key-discovery_update_"] button {
+    background: #8B634B !important;
+    border: 1px solid #8B634B !important;
+    color: #FFF9F1 !important;
+    border-radius: 6px !important;
+    min-height: 34px !important;
+    width: auto !important;
+    padding: 5px 14px !important;
+    box-shadow: none !important;
+}
+
+/* Subtle removal action */
+
+div[class*="st-key-discovery_remove_"] button {
+    background: transparent !important;
+    border: none !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+}
+
+.st-key-discovery_save button p,
+div[class*="st-key-discovery_update_"] button p,
+div[class*="st-key-discovery_remove_"] button p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    color: inherit !important;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 640px) {
+
+    .st-key-litlas_author_navigation button {
+        padding: 5px 4px 8px !important;
+    }
+
+    .st-key-litlas_author_navigation button p {
+        font-size: 14px !important;
+        white-space: nowrap !important;
+    }
+
+    .litlas-discovery-card {
+        gap: 9px;
+        padding-top: 6px;
+    }
+
+    .litlas-discovery-portrait,
+    .litlas-discovery-placeholder {
+        width: 48px;
+        height: 64px;
+    }
+
+    .litlas-discovery-name {
+        font-size: 18px;
+        overflow-wrap: break-word;
+    }
+}
 /* Expander */
 .st-key-litlas_author_editor
 [data-testid="stExpander"] details {
@@ -1327,6 +1538,10 @@ if selected_tool:
 
                 render_favourite_collection()
 
+
+
+
+
     elif selected_tool == "Author":
 
         editor_col, _ = st.columns(
@@ -1339,24 +1554,38 @@ if selected_tool:
                 border=True,
                 key="litlas_editor_card",
             ):
-                st.markdown("""
-                    <div style="
-                        font-family:Georgia,serif;
-                        font-size:23px;
-                        font-style:italic;
-                        font-weight:600;
-                        color:#795740;
-                    ">
-                        Explore an Author
-                    </div>
-                """, unsafe_allow_html=True)
+                with st.container(
+                    key="litlas_author_navigation",
+                    gap="xxsmall",
+                ):
+                    author_view = st.segmented_control(
+                        "Author navigation",
+                        options=[
+                            "Explore an Author",
+                            "Authors to Discover",
+                        ],
+                        default="Explore an Author",
+                        selection_mode="single",
+                        label_visibility="collapsed",
+                        key="litlas_author_view",
+                        width="stretch",
+                    )
 
-                caption= "Rediscover the authors' journey." if is_mobile_browser else "Rediscover the authors and stories along your literary journey."
-                st.caption(
-                    caption
-                )
+                if author_view == "Authors to Discover":
+                    with st.container(
+                        key="litlas_author_discoveries",
+                        gap="small",
+                    ):
+                        render_author_discoveries()
 
-                render_author_details()
+                else:
+                    st.caption(
+                        "Rediscover the authors' journey."
+                        if is_mobile
+                        else "Rediscover the authors and stories along your literary journey."
+                    )
+
+                    render_author_details()
 
 
     elif selected_tool == "Unforgotten":
