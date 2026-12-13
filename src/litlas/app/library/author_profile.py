@@ -1,50 +1,66 @@
-"""Access locally collected author profiles for the Litlas UI."""
+"""Access permanently stored author profiles for the Litlas UI."""
 
 import base64
 
-from litlas.enrichment.author_portraits import load_metadata
-from litlas.processing.paths import author_portrait_dir
+import streamlit as st
+
+from litlas.cloud_db.connection import connect
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def _load_author_profile(wikidata_id):
+    """Retrieve and cache an author profile from Neon."""
+
+    with connect() as db:
+        row = db.execute(
+            """
+            SELECT p.*
+            FROM author_portraits AS p
+            JOIN authors AS a
+                ON a.id = p.author_id
+               AND a.wikidata_id = p.wikidata_id
+            WHERE p.wikidata_id = %s
+            """,
+            (wikidata_id,),
+        ).fetchone()
+
+    return dict(row) if row else {}
 
 
 def get_author_profile(wikidata_id):
-    """Retrieve locally stored author metadata."""
+    """Retrieve permanently stored author metadata."""
 
     qid = str(wikidata_id or "").strip()
 
     if not qid:
         return {}
 
-    return load_metadata().get(qid, {})
+    return _load_author_profile(qid)
 
 
 def get_author_portrait(wikidata_id):
-    """Return the portrait path, if available."""
+    """Return the portrait bytes, if available."""
 
     profile = get_author_profile(wikidata_id)
 
     if profile.get("portrait_status") != "collected":
         return None
 
-    filename = profile.get("portrait")
+    image_data = profile.get("image_data")
 
-    if not filename:
-        return None
-
-    path = author_portrait_dir() / filename
-
-    return path if path.is_file() else None
+    return bytes(image_data) if image_data else None
 
 
 def author_portrait_data_uri(wikidata_id):
     """Encode a portrait for HTML rendering."""
 
-    path = get_author_portrait(wikidata_id)
+    image_data = get_author_portrait(wikidata_id)
 
-    if path is None:
+    if image_data is None:
         return None
 
     encoded = base64.b64encode(
-        path.read_bytes()
+        image_data
     ).decode("ascii")
 
     return f"data:image/webp;base64,{encoded}"
@@ -65,3 +81,9 @@ def author_lifespan(wikidata_id):
         return f"b. {birth}"
 
     return ""
+
+
+def clear_author_profile_cache():
+    """Invalidate cached profiles after portrait enrichment."""
+
+    _load_author_profile.clear()

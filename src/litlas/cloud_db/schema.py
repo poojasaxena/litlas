@@ -19,6 +19,49 @@ CREATE TABLE IF NOT EXISTS authors (
         CHECK (favourite_tier BETWEEN 0 AND 3)
 );
 
+-- Author portraits and biographical metadata
+CREATE TABLE IF NOT EXISTS author_portraits (
+    author_id INTEGER PRIMARY KEY
+        REFERENCES authors(id) ON DELETE CASCADE,
+
+    wikidata_id TEXT NOT NULL,
+    wikidata_label TEXT,
+
+    birth_year INTEGER,
+    death_year INTEGER,
+
+    portrait_status TEXT NOT NULL
+        CHECK (portrait_status IN (
+            'collected',
+            'missing',
+            'review_required'
+        )),
+
+    image_data BYTEA,
+    mime_type TEXT,
+
+    commons_filename TEXT,
+    source TEXT,
+
+    license TEXT,
+    license_url TEXT,
+    artist TEXT,
+    credit TEXT,
+    attribution TEXT,
+    modifications TEXT,
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CHECK (
+        portrait_status <> 'collected'
+        OR (
+            image_data IS NOT NULL
+            AND octet_length(image_data) > 0
+            AND mime_type IS NOT NULL
+        )
+    )
+);
+
 CREATE TABLE IF NOT EXISTS works (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,

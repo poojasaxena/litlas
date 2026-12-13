@@ -12,6 +12,10 @@ import tomllib
 
 from html import unescape
 from io import BytesIO
+from litlas.cloud_db.repository import (
+    save_author_portrait,
+    load_author_portrait_metadata,
+)
 
 import requests
 import tomli_w
@@ -219,8 +223,8 @@ def supported_license(license_name):
 # Image processing
 # ---------------------------------------------------------
 
-def download_portrait(image_url, destination):
-    """Download, resize and convert a portrait to WebP."""
+def download_portrait(image_url) -> bytes:
+    """Download, resize and convert a portrait to WebP in memory."""
 
     response = requests.get(
         image_url,
@@ -235,7 +239,7 @@ def download_portrait(image_url, destination):
 
     response.raise_for_status()
 
-    temporary_path = destination.with_suffix(".tmp")
+    buffer = BytesIO()
 
     with Image.open(BytesIO(response.content)) as image:
 
@@ -248,13 +252,13 @@ def download_portrait(image_url, destination):
         )
 
         image.save(
-            temporary_path,
+            buffer,
             format="WEBP",
             quality=85,
             method=6,
         )
 
-    temporary_path.replace(destination)
+    return buffer.getvalue()
 
 
 # ---------------------------------------------------------
@@ -284,36 +288,30 @@ def resolve_author_identity(author):
 # ---------------------------------------------------------
 
 def collect_author(author, metadata, delay=2.0):
+    """Collect and permanently store an author profile in Neon."""
 
     name = author["name"]
+    author_id = int(author["id"])
 
     qid, identity_status = resolve_author_identity(author)
 
     if identity_status == "missing_identity":
-
         print(f"  SKIP: No Wikidata identity for {name}")
-
         return "missing_identity"
 
     if identity_status == "review_identity":
-
         print(
             f"  REVIEW IDENTITY: {name} -> {qid}\n"
             f"  https://www.wikidata.org/wiki/{qid}"
         )
-
         return "review_identity"
-
-    filename = f"{qid}.webp"
-
-    destination = author_portrait_dir() / filename
 
     existing = metadata.get(qid, {})
 
     if (
-        destination.exists()
-        and existing.get("portrait") == filename
+        existing.get("has_portrait")
         and existing.get("portrait_status") == "collected"
+        and existing.get("author_id") == author_id
     ):
         print(f"  EXISTS: {name}")
         return "existing"
@@ -327,9 +325,23 @@ def collect_author(author, metadata, delay=2.0):
     }
 
     for key in ("birth_year", "death_year"):
-
         if biography[key] is not None:
             entry[key] = biography[key]
+
+    def persist(image_data=None):
+        """Save the collected profile and update batch metadata."""
+
+        save_author_portrait(
+            author_id=author_id,
+            metadata=entry,
+            image_data=image_data,
+        )
+
+        metadata[qid] = {
+            **entry,
+            "author_id": author_id,
+            "has_portrait": image_data is not None,
+        }
 
     portraits = biography["portraits"]
 
@@ -337,15 +349,12 @@ def collect_author(author, metadata, delay=2.0):
 
         entry["portrait_status"] = "missing"
 
-        metadata[qid] = entry
-        save_metadata(metadata)
+        persist()
 
         print(f"  NO PORTRAIT: {name}")
-
         return "missing_portrait"
 
     # Try available portraits until a suitable one is found.
-
     for portrait_name in portraits:
 
         time.sleep(delay)
@@ -361,13 +370,11 @@ def collect_author(author, metadata, delay=2.0):
 
         time.sleep(delay)
 
-        download_portrait(
-            commons["image_url"],
-            destination,
+        image_data = download_portrait(
+            commons["image_url"]
         )
 
         entry.update({
-            "portrait": filename,
             "portrait_status": "collected",
             "commons_filename": portrait_name,
             "source": commons["source"],
@@ -381,22 +388,17 @@ def collect_author(author, metadata, delay=2.0):
             ),
         })
 
-        metadata[qid] = entry
-        save_metadata(metadata)
+        persist(image_data)
 
-        print(f"  SAVED: {name} -> {filename}")
-
+        print(f"  SAVED TO NEON: {name} -> {qid}")
         return "collected"
 
     entry["portrait_status"] = "review_required"
 
-    metadata[qid] = entry
-    save_metadata(metadata)
+    persist()
 
     print(f"  REVIEW PORTRAIT LICENCE: {name}")
-
     return "review_required"
-
 
 # ---------------------------------------------------------
 # CLI
@@ -442,12 +444,7 @@ def main():
     if args.delay < 0:
         parser.error("--delay cannot be negative")
 
-    author_portrait_dir().mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    metadata = load_metadata()
+    metadata = load_author_portrait_metadata()
 
     authors = load_authors(
         favourites_only=args.favourites
@@ -460,12 +457,13 @@ def main():
         qid = author.get("wikidata_id") or ""
 
         existing = metadata.get(qid, {})
-        portrait = existing.get("portrait", "")
+
+        if existing.get("author_id") != author["id"]:
+            existing = {}
 
         if (
-            portrait
+            existing.get("has_portrait")
             and existing.get("portrait_status") == "collected"
-            and (author_portrait_dir() / portrait).exists()
         ):
             continue
 
@@ -542,8 +540,7 @@ def main():
     for status, count in sorted(results.items()):
         print(f"{status:22s}: {count}")
 
-    print(f"\nMetadata: {author_metadata_path()}")
-    print(f"Portraits: {author_portrait_dir()}")
+    print("\nStorage: Neon PostgreSQL / author_portraits")
 
 
 if __name__ == "__main__":

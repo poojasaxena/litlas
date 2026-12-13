@@ -1326,3 +1326,182 @@ def delete_unforgotten_character(character_id: int) -> str:
             raise ValueError("Character not found.")
 
         return row["name"]
+
+# ============================================================
+# AUTHOR PORTRAITS — Permanent portrait and biography storage
+# ============================================================
+
+PORTRAIT_STATUSES = (
+    "collected",
+    "missing",
+    "review_required",
+)
+
+def get_author_portrait(author_id: int) -> dict | None:
+    """Retrieve an author's portrait and biographical metadata."""
+
+    with connect() as db:
+        row = db.execute(
+            """
+            SELECT p.*
+            FROM author_portraits AS p
+            JOIN authors AS a
+                ON a.id = p.author_id
+               AND a.wikidata_id = p.wikidata_id
+            WHERE p.author_id = %s
+            """,
+            (int(author_id),),
+        ).fetchone()
+
+    return dict(row) if row else None
+def load_author_portrait_metadata() -> dict:
+    """Retrieve portrait metadata without loading binary images."""
+
+    with connect() as db:
+        rows = db.execute(
+            """
+            SELECT
+                p.author_id,
+                a.name,
+                p.wikidata_id,
+                p.wikidata_label,
+                p.birth_year,
+                p.death_year,
+                p.portrait_status,
+                p.mime_type,
+                p.commons_filename,
+                p.source,
+                p.license,
+                p.license_url,
+                p.artist,
+                p.credit,
+                p.attribution,
+                p.modifications,
+                p.updated_at,
+                p.image_data IS NOT NULL AS has_portrait
+            FROM author_portraits AS p
+            JOIN authors AS a
+                ON a.id = p.author_id
+               AND a.wikidata_id = p.wikidata_id
+            """
+        ).fetchall()
+
+    return {
+        row["wikidata_id"]: dict(row)
+        for row in rows
+    }
+
+def save_author_portrait(
+    author_id: int,
+    metadata: dict,
+    image_data: bytes | None = None,
+    *,
+    db=None,
+) -> None:
+    """Save an author's portrait and biographical metadata."""
+
+    qid = metadata["wikidata_id"]
+    status = metadata["portrait_status"]
+
+    if status not in PORTRAIT_STATUSES:
+        raise ValueError(f"Invalid portrait status: {status}")
+
+    if status == "collected" and not image_data:
+        raise ValueError("Collected portrait requires image data.")
+
+    if status != "collected" and image_data is not None:
+        raise ValueError("Unexpected image data for portrait status.")
+
+    # Allow callers to reuse an existing transaction.
+    if db is None:
+        with connect() as connection:
+            save_author_portrait(
+                author_id,
+                metadata,
+                image_data,
+                db=connection,
+            )
+        return
+
+    _lock_author_changes(db)
+
+    # Verify that the portrait belongs to the correct author.
+    author = db.execute(
+        """
+        SELECT wikidata_id
+        FROM authors
+        WHERE id = %s
+        FOR UPDATE
+        """,
+        (int(author_id),),
+    ).fetchone()
+
+    if author is None:
+        raise ValueError("Author not found.")
+
+    if author["wikidata_id"] != qid:
+        raise ValueError(
+            f"Wikidata identity mismatch for author {author_id}."
+        )
+
+    db.execute(
+        """
+        INSERT INTO author_portraits (
+            author_id,
+            wikidata_id,
+            wikidata_label,
+            birth_year,
+            death_year,
+            portrait_status,
+            image_data,
+            mime_type,
+            commons_filename,
+            source,
+            license,
+            license_url,
+            artist,
+            credit,
+            attribution,
+            modifications
+        )
+        VALUES (
+            %s, %s, %s, %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s, %s, %s, %s
+        )
+        ON CONFLICT (author_id) DO UPDATE SET
+            wikidata_id = EXCLUDED.wikidata_id,
+            wikidata_label = EXCLUDED.wikidata_label,
+            birth_year = EXCLUDED.birth_year,
+            death_year = EXCLUDED.death_year,
+            portrait_status = EXCLUDED.portrait_status,
+            image_data = EXCLUDED.image_data,
+            mime_type = EXCLUDED.mime_type,
+            commons_filename = EXCLUDED.commons_filename,
+            source = EXCLUDED.source,
+            license = EXCLUDED.license,
+            license_url = EXCLUDED.license_url,
+            artist = EXCLUDED.artist,
+            credit = EXCLUDED.credit,
+            attribution = EXCLUDED.attribution,
+            modifications = EXCLUDED.modifications,
+            updated_at = CURRENT_TIMESTAMP
+        """,
+        (
+            int(author_id),
+            qid,
+            metadata.get("wikidata_label"),
+            metadata.get("birth_year"),
+            metadata.get("death_year"),
+            status,
+            image_data,
+            "image/webp" if image_data else None,
+            metadata.get("commons_filename"),
+            metadata.get("source"),
+            metadata.get("license"),
+            metadata.get("license_url"),
+            metadata.get("artist"),
+            metadata.get("credit"),
+            metadata.get("attribution"),
+            metadata.get("modifications"),
+        ),
+    )

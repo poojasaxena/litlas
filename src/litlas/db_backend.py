@@ -4,9 +4,9 @@ import os
 
 
 def backend_name() -> str:
-    """Return the configured backend, defaulting to local SQLite."""
+    """Return the configured backend, defaulting to Neon PostgreSQL."""
     backend = os.environ.get(
-        "LITLAS_DB_BACKEND", "sqlite"
+        "LITLAS_DB_BACKEND", "postgres"
     ).strip().lower()
 
     if backend not in ("sqlite", "postgres"):

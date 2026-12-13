@@ -6,11 +6,17 @@ from litlas.db_backend import connect, is_postgres
 
 from litlas.enrichment.author_portraits import (
     collect_author,
-    load_metadata,
     resolve_author_identity,
 )
 
-from litlas.processing.paths import author_portrait_dir
+from litlas.cloud_db.repository import (
+    load_author_portrait_metadata,
+)
+
+from litlas.app.library.author_profile import (
+    get_author_profile,
+    clear_author_profile_cache,
+)
 from html import escape
 
 def portrait_message(message):
@@ -34,16 +40,16 @@ def render_portrait_enrichment(author):
     author_id = int(author["id"])
     qid = author.get("wikidata_id") or ""
 
-    metadata = load_metadata()
-    profile = metadata.get(qid, {})
-    status = profile.get("portrait_status")
+    profile = get_author_profile(qid)
 
-    portrait = profile.get("portrait")
+    if profile.get("author_id") != author_id:
+        profile = {}
+
+    status = profile.get("portrait_status")
 
     if (
         status == "collected"
-        and portrait
-        and (author_portrait_dir() / portrait).is_file()
+        and profile.get("image_data")
     ):
         return
 
@@ -89,29 +95,34 @@ def render_portrait_enrichment(author):
     review_key = f"portrait_identity_review_{author_id}"
 
     def fetch_portrait():
-        author_portrait_dir().mkdir(
-            parents=True, exist_ok=True
-        )
 
         result = collect_author(
             author,
-            load_metadata(),
+            load_author_portrait_metadata(),
             delay=10,
         )
 
+        clear_author_profile_cache()
+
         st.session_state.pop(review_key, None)
 
-        if result == "collected":
+        if result in ("collected", "existing"):
             st.rerun()
 
         elif result == "missing_portrait":
-            portrait_message("No portrait available on Wikidata.")
+            portrait_message(
+                "No portrait available on Wikidata."
+            )
 
         elif result == "review_required":
-            portrait_message("Portrait licence requires review.")
+            portrait_message(
+                "Portrait licence requires review."
+            )
 
-        elif result == "existing":
-            st.rerun()
+        elif result == "missing_identity":
+            portrait_message(
+                "No matching author found on Wikidata."
+            )
 
     if st.button(
         "Retry Portrait" if status else "Fetch Portrait",
@@ -187,5 +198,7 @@ def render_portrait_enrichment(author):
                 with st.spinner("Collecting portrait..."):
                     fetch_portrait()
 
-            except Exception as exc:
-                st.warning(f"Enrichment failed: {exc}")
+            except Exception:
+                portrait_message(
+                    "Enrichment failed. Please try again later."
+                )
