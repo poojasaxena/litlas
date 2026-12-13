@@ -230,3 +230,78 @@ def claim_values_as_ids(entry, prop):
         for value in claim_values(entry, prop)
         if isinstance(value, dict) and value.get("id")
     ]
+
+def get_citizenship_options(entry):
+    """Retrieve recognised citizenship countries for manual review."""
+
+    countries = {}
+
+    for qid in set(claim_values_as_ids(entry, "P27")):
+        country = label(entity(qid))
+        code = iso3(country)
+
+        if code:
+            countries[code] = {
+                "name": country,
+                "iso3": code,
+            }
+
+    return sorted(
+        countries.values(),
+        key=lambda country: country["name"].casefold(),
+    )
+
+def lookup_author_for_discovery(author):
+    """Retrieve a prospective author's identity and country information."""
+
+    author = normalize_author_name(author)
+
+    if not author:
+        raise ValueError("Author name cannot be empty.")
+
+    match = candidate(author)
+
+    if not match:
+        return None
+
+    qid = match["id"]
+    entry = entity(qid)
+
+    if not entry or "missing" in entry:
+        raise ValueError(f"Wikidata entity not found: {qid}")
+
+    if "Q5" not in claim_values_as_ids(entry, "P31"):
+        raise ValueError(f"Entity is not a human: {qid}")
+
+    # Resolve birthplace using the existing Litlas convention.
+    birth_country = ""
+    birth_status = "review birthplace"
+
+    places = set(claim_values_as_ids(entry, "P19"))
+
+    if len(places) == 1:
+        birth_country, birth_status = resolve_place_country(
+            next(iter(places))
+        )
+
+    birth_iso3 = iso3(birth_country) if birth_country else ""
+
+    return {
+        "wikidata_id": qid,
+        "wikidata_label": label(entry),
+        "description": match.get("description", ""),
+        "birth_year": extract_year(entry, "P569"),
+        "death_year": extract_year(entry, "P570"),
+
+        "birth_country": birth_country,
+        "birth_iso3": birth_iso3,
+        "birth_country_status": birth_status,
+
+        "citizenships": get_citizenship_options(entry),
+
+        "portraits": [
+            value
+            for value in claim_values(entry, "P18")
+            if isinstance(value, str)
+        ],
+    }

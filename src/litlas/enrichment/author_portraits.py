@@ -201,13 +201,17 @@ def get_commons_metadata(filename):
 def supported_license(license_name):
     """Screen for commonly reusable image licences."""
 
-    license_name = license_name.strip().upper()
+    license_name = " ".join(
+        (license_name or "").upper().split()
+    )
 
     if license_name in {
         "PUBLIC DOMAIN",
         "PDM",
         "CC0",
         "CC0 1.0",
+        "CC BY 3.0 IGO",
+        "CC BY-SA 3.0 IGO",
     }:
         return True
 
@@ -217,7 +221,6 @@ def supported_license(license_name):
             license_name,
         )
     )
-
 
 # ---------------------------------------------------------
 # Image processing

@@ -1036,11 +1036,14 @@ def add_author(
     iso3: str,
     confirm_similar: bool = False,
     *,
+    wikidata_id: str | None = None,
     db=None,
 ) -> int:
     """Add an author with duplicate protection."""
 
-    # Reuse an existing transaction when supplied.
+    from difflib import SequenceMatcher
+    import re
+
     if db is None:
         with connect() as connection:
             return add_author(
@@ -1048,10 +1051,12 @@ def add_author(
                 country=country,
                 iso3=iso3,
                 confirm_similar=confirm_similar,
+                wikidata_id=wikidata_id,
                 db=connection,
             )
 
     name = " ".join(name.split())
+    wikidata_id = (wikidata_id or "").strip() or None
 
     if not name:
         raise ValueError("Author name cannot be empty.")
@@ -1059,19 +1064,32 @@ def add_author(
     if not country or not iso3:
         raise ValueError("Please select a country.")
 
+    if wikidata_id and not re.fullmatch(r"Q[1-9]\d*", wikidata_id):
+        raise ValueError("Invalid Wikidata ID.")
+
     normalized = name.casefold()
 
-    # Serialize the duplicate check and insertion.
+    # Serialize duplicate checks and insertion.
     _lock_author_changes(db)
 
     existing = db.execute(
-        "SELECT id, name FROM authors"
+        """
+        SELECT id, name, wikidata_id
+        FROM authors
+        """
     ).fetchall()
 
     for author in existing:
+
         existing_name = " ".join(
             author["name"].split()
         ).casefold()
+
+        if wikidata_id and author["wikidata_id"] == wikidata_id:
+            raise ValueError(
+                f"Wikidata identity already belongs to: "
+                f"{author['name']}"
+            )
 
         if normalized == existing_name:
             raise ValueError(
@@ -1090,9 +1108,15 @@ def add_author(
 
     cursor = db.execute(
         """
-        INSERT INTO authors
-            (name, country, iso3, status, source)
-        VALUES (%s, %s, %s, %s, %s)
+        INSERT INTO authors (
+            name,
+            country,
+            iso3,
+            status,
+            source,
+            wikidata_id
+        )
+        VALUES (%s, %s, %s, %s, %s, %s)
         RETURNING id
         """,
         (
@@ -1101,11 +1125,11 @@ def add_author(
             iso3,
             "manual",
             "manual entry",
+            wikidata_id,
         ),
     )
 
     return cursor.fetchone()["id"]
-
 
 def get_favourite_authors():
     """Return all classified authors, grouped by literary tier."""
@@ -1532,6 +1556,8 @@ def add_author_for_discovery(
     note: str = "",
     suggested_book: str = "",
     confirm_similar: bool = False,
+    *,
+    wikidata_id: str | None = None,
 ) -> int:
     """Create an author and discovery entry atomically."""
 
@@ -1542,6 +1568,7 @@ def add_author_for_discovery(
             country=country,
             iso3=iso3,
             confirm_similar=confirm_similar,
+            wikidata_id=wikidata_id,
             db=db,
         )
 
