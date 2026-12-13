@@ -919,6 +919,32 @@ button[kind="primary"] p {
 /* ==========================================
    AUTHORS TO DISCOVER
    ========================================== */
+/* Discovery collection grid */
+
+.st-key-litlas_discovery_grid
+[data-testid="stHorizontalBlock"] {
+    gap: 20px !important;
+    align-items: flex-start !important;
+}
+
+/* Single-column collection on mobile */
+
+@media screen and (max-width: 640px) {
+
+    .st-key-litlas_discovery_grid
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .st-key-litlas_discovery_grid
+    [data-testid="stColumn"] {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+    }
+}
+
 .st-key-litlas_discovery_optional_details
 [data-testid="stHorizontalBlock"] {
     gap: 10px !important;

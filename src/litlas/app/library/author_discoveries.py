@@ -802,9 +802,22 @@ def render_author_discoveries():
         "awaiting discovery"
     )
 
-    for author in authors:
-        with st.container(
-            key=f"discovery_card_{author['author_id']}",
-            gap="xxsmall",
-        ):
-            render_discovery_card(author)
+    # Responsive discovery collection
+    with st.container(
+        key="litlas_discovery_grid",
+        gap="small",
+    ):
+        for start in range(0, len(authors), 2):
+
+            columns = st.columns(2, gap="medium")
+
+            for col, author in zip(
+                columns,
+                authors[start:start + 2],
+            ):
+                with col:
+                    with st.container(
+                        key=f"discovery_card_{author['author_id']}",
+                        gap="xxsmall",
+                    ):
+                        render_discovery_card(author)
