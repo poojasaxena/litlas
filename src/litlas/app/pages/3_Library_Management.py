@@ -821,6 +821,79 @@ st.markdown(
    AUTHOR NAVIGATION
    ========================================== */
 
+   /* ==========================================
+   AUTHOR NAVIGATION
+   ========================================== */
+
+.st-key-litlas_author_navigation {
+    width: 100% !important;
+    gap: 24px !important;
+    margin-bottom: 4px !important;
+}
+
+/* Both navigation options */
+.st-key-litlas_author_navigation button {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 2px 0 7px !important;
+
+    color: #99836C !important;
+}
+
+/* Typography */
+.st-key-litlas_author_navigation button p {
+    font-family: Georgia, serif !important;
+    font-size: 19px !important;
+    font-style: italic !important;
+    font-weight: normal !important;
+    color: inherit !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Active section */
+.st-key-litlas_author_navigation
+button[kind="primary"] {
+    background: transparent !important;
+    border-bottom: 2px solid #A98160 !important;
+    color: #795740 !important;
+}
+
+.st-key-litlas_author_navigation
+button[kind="primary"] p {
+    font-weight: 600 !important;
+}
+
+/* Hover */
+.st-key-litlas_author_navigation button:hover {
+    background: transparent !important;
+    color: #795740 !important;
+}
+
+/* Mobile */
+@media screen and (max-width: 640px) {
+
+    .st-key-litlas_author_navigation {
+        gap: 12px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .st-key-litlas_author_navigation button {
+        min-height: 28px !important;
+        padding: 2px 0 5px !important;
+    }
+
+    .st-key-litlas_author_navigation button p {
+        font-size: 14px !important;
+    }
+}
+
 .st-key-litlas_author_navigation
 [data-testid="stSegmentedControl"] {
     width: 100% !important;
@@ -846,6 +919,23 @@ st.markdown(
 /* ==========================================
    AUTHORS TO DISCOVER
    ========================================== */
+.st-key-litlas_discovery_optional_details
+[data-testid="stHorizontalBlock"] {
+    gap: 10px !important;
+}
+
+.st-key-litlas_discovery_optional_details
+[data-testid="stTextArea"] textarea {
+    background: #FFFCF7 !important;
+    color: #58412F !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 7px !important;
+}
+
+.st-key-litlas_discovery_optional_details
+[data-testid="stTextArea"] textarea::placeholder {
+    color: #81776E !important;
+}
 
 .litlas-discovery-card {
     display: flex;
@@ -1200,6 +1290,173 @@ div[class*="st-key-discovery_remove_"] button p {
         gap: 6px !important;
     }
 }
+/* ==========================================
+   DISCOVERY — COMPACT LOOKUP AND APPROVAL
+   ========================================== */
+/* Identity selection and manual QID lookup */
+.st-key-discovery_select_identity button,
+.st-key-discovery_lookup_qid button {
+    background: transparent !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 6px !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+    min-height: 32px !important;
+    padding: 4px 12px !important;
+}
+
+/* Subtle alternative actions */
+.st-key-discovery_enter_qid button,
+.st-key-discovery_reject_matches button,
+.st-key-discovery_manual_fallback button {
+    background: transparent !important;
+    border: none !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+    min-height: 30px !important;
+    padding: 4px 8px !important;
+}
+
+/* Consistent typography */
+.st-key-discovery_select_identity button p,
+.st-key-discovery_lookup_qid button p,
+.st-key-discovery_enter_qid button p,
+.st-key-discovery_reject_matches button p,
+.st-key-discovery_manual_fallback button p,
+.st-key-discovery_selected_qid
+[data-testid="stMarkdownContainer"] p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    color: #906A52 !important;
+}
+
+/* Disabled identity selection */
+.st-key-discovery_select_identity button:disabled {
+    opacity: 0.45 !important;
+}
+
+/* Keep actions close together */
+.st-key-litlas_discovery_lookup_actions
+[data-testid="stHorizontalBlock"],
+.st-key-litlas_discovery_approval_actions
+[data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+}
+
+.st-key-litlas_discovery_lookup_actions
+[data-testid="stColumn"],
+.st-key-litlas_discovery_approval_actions
+[data-testid="stColumn"] {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+/* Look up and Approve — vintage outlined buttons */
+.st-key-discovery_lookup_button button,
+.st-key-discovery_approve_identity button {
+    background: transparent !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 6px !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+    min-height: 32px !important;
+    width: auto !important;
+    padding: 4px 12px !important;
+}
+
+.st-key-discovery_lookup_button button:hover,
+.st-key-discovery_approve_identity button:hover {
+    background: #EDE3D4 !important;
+    border-color: #A98160 !important;
+}
+
+/* Manual entry and rejection — subtle text actions */
+.st-key-discovery_manual_button button,
+.st-key-discovery_reject_identity button {
+    background: transparent !important;
+    border: none !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+    min-height: 30px !important;
+    width: auto !important;
+    padding: 4px 8px !important;
+}
+
+.st-key-discovery_manual_button button:hover,
+.st-key-discovery_reject_identity button:hover {
+    color: #58412F !important;
+    background: transparent !important;
+}
+
+/* Consistent button typography */
+.st-key-discovery_lookup_button button p,
+.st-key-discovery_approve_identity button p,
+.st-key-discovery_manual_button button p,
+.st-key-discovery_reject_identity button p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: normal !important;
+    color: inherit !important;
+}
+
+/* Vintage spinner text */
+.st-key-litlas_author_discoveries
+[data-testid="stSpinner"] p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    font-style: italic !important;
+    color: #906A52 !important;
+    margin: 0 !important;
+}
+
+/* Reduce vertical spacing throughout discovery */
+.st-key-litlas_author_discoveries,
+.st-key-litlas_author_discoveries
+[data-testid="stVerticalBlock"] {
+    gap: 7px !important;
+}
+
+/* Compact expander interior */
+.st-key-litlas_author_discoveries
+[data-testid="stExpanderDetails"] {
+    padding: 10px 12px !important;
+}
+
+/* Reduce caption spacing */
+.st-key-litlas_author_discoveries
+[data-testid="stCaptionContainer"] p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    color: #906A52 !important;
+    margin: 0 !important;
+}
+
+/* Mobile refinements */
+@media screen and (max-width: 640px) {
+
+    .st-key-litlas_author_discoveries,
+    .st-key-litlas_author_discoveries
+    [data-testid="stVerticalBlock"] {
+        gap: 5px !important;
+    }
+
+    .st-key-litlas_author_discoveries
+    [data-testid="stExpanderDetails"] {
+        padding: 8px !important;
+    }
+
+    .st-key-litlas_discovery_lookup_actions
+    [data-testid="stHorizontalBlock"],
+    .st-key-litlas_discovery_approval_actions
+    [data-testid="stHorizontalBlock"] {
+        gap: 8px !important;
+    }
+}
     </style>
     """,
     unsafe_allow_html=True,
@@ -1538,10 +1795,6 @@ if selected_tool:
 
                 render_favourite_collection()
 
-
-
-
-
     elif selected_tool == "Author":
 
         editor_col, _ = st.columns(
@@ -1554,23 +1807,38 @@ if selected_tool:
                 border=True,
                 key="litlas_editor_card",
             ):
-                with st.container(
-                    key="litlas_author_navigation",
-                    gap="xxsmall",
-                ):
-                    author_view = st.segmented_control(
-                        "Author navigation",
-                        options=[
-                            "Explore an Author",
-                            "Authors to Discover",
-                        ],
-                        default="Explore an Author",
-                        selection_mode="single",
-                        label_visibility="collapsed",
-                        key="litlas_author_view",
-                        width="stretch",
+                # Author navigation
+                if "litlas_author_view" not in st.session_state:
+                    st.session_state["litlas_author_view"] = (
+                        "Explore an Author"
                     )
 
+                with st.container(
+                    key="litlas_author_navigation",
+                    horizontal=True,
+                    horizontal_alignment="left",
+                    gap="small",
+                ):
+                    for view, key in (
+                        ("Explore an Author", "author_nav_explore"),
+                        ("Authors to Discover", "author_nav_discover"),
+                    ):
+                        selected = (
+                            st.session_state["litlas_author_view"] == view
+                        )
+
+                        if st.button(
+                            view,
+                            key=key,
+                            type="primary" if selected else "secondary",
+                            width="content",
+                        ):
+                            st.session_state["litlas_author_view"] = view
+                            st.rerun()
+
+                author_view = st.session_state["litlas_author_view"]
+
+                # Authors to Discover
                 if author_view == "Authors to Discover":
                     with st.container(
                         key="litlas_author_discoveries",
@@ -1578,6 +1846,7 @@ if selected_tool:
                     ):
                         render_author_discoveries()
 
+                # Explore an Author
                 else:
                     st.caption(
                         "Rediscover the authors' journey."

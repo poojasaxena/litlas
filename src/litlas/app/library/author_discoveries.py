@@ -23,6 +23,7 @@ from litlas.app.library.author_profile import (
     author_lifespan,
 )
 from litlas.enrichment.wikidata import (
+    find_author_candidates,
     lookup_author_for_discovery,
     WikidataRateLimit,
 )
@@ -67,15 +68,30 @@ def render_add_discovery():
     name_key = "discovery_lookup_name"
     manual_key = "discovery_manual_entry"
     approved_key = "discovery_identity_approved"
+    matches_key = "discovery_wikidata_matches"
+    manual_qid_key = "discovery_manual_qid_mode"
 
     # Reset lookup information when the author changes.
     if st.session_state.get(name_key) != name:
         st.session_state[name_key] = name
+
         st.session_state.pop(profile_key, None)
         st.session_state.pop(manual_key, None)
         st.session_state.pop(approved_key, None)
+
+        st.session_state.pop(matches_key, None)
+        st.session_state.pop(manual_qid_key, None)
+
         st.session_state.pop("discovery_author_country", None)
         st.session_state.pop("discovery_confirm_similar", None)
+        st.session_state.pop("discovery_selected_qid", None)
+        st.session_state.pop("discovery_manual_qid", None)
+        st.session_state.pop("discovery_lookup_missing", None)
+
+    wikidata_id = None
+    iso3 = None
+    confirm_similar = False
+    ready_to_save = existing is not None
 
     wikidata_id = None
     iso3 = None
@@ -91,9 +107,177 @@ def render_add_discovery():
         # WIKIDATA LOOKUP
         # ----------------------------------------------
 
+        matches = st.session_state.get(matches_key, [])
+        manual_qid_mode = st.session_state.get(
+            manual_qid_key, False
+        )
+
+        def load_selected_identity(qid):
+            """Retrieve the biography of the selected identity."""
+
+            try:
+                with st.spinner("Looking up author..."):
+                    result = lookup_author_for_discovery(
+                        name,
+                        qid=qid,
+                    )
+
+            except WikidataRateLimit:
+                st.caption(
+                    "Wikidata is temporarily rate-limited. "
+                    "Please retry later."
+                )
+                return
+
+            except Exception:
+                st.caption(
+                    "Identity lookup unsuccessful. "
+                    "Please check the Wikidata ID or retry."
+                )
+                return
+
+            if result:
+                st.session_state[profile_key] = result
+                st.session_state.pop(matches_key, None)
+                st.session_state.pop(manual_qid_key, None)
+                st.session_state.pop(
+                    "discovery_lookup_missing", None
+                )
+                st.rerun()
+
         if not profile and not manual_entry:
 
-            lookup_col, manual_col = st.columns(2)
+            # Multiple matching identities
+
+            if matches:
+
+                with st.container(key="litlas_discovery_identity_selection"):
+
+                    st.html("""
+                        <style>
+                        .st-key-litlas_discovery_identity_selection {
+                            margin-top: 12px;
+                            margin-bottom: 12px;
+                        }
+
+                        .st-key-litlas_discovery_identity_selection
+                        [data-testid="stCaptionContainer"] {
+                            margin-bottom: 8px;
+                        }
+
+                        .st-key-litlas_discovery_identity_selection
+                        div[role="radiogroup"] {
+                            gap: 8px;
+                        }
+
+                        .st-key-litlas_discovery_identity_selection
+                        div[role="radiogroup"] label {
+                            line-height: 1.5;
+                        }
+                        </style>
+                    """)
+
+                    st.caption("Multiple literary identities found.")
+
+                    match_lookup = {
+                        match["id"]: match
+                        for match in matches
+                    }
+
+                    selected_qid = st.radio(
+                        "Select an identity",
+                        options=list(match_lookup),
+                        format_func=lambda qid: (
+                            match_lookup[qid].get("description")
+                            or match_lookup[qid]["label"]
+                        ),
+                        index=None,
+                        label_visibility="collapsed",
+                        key="discovery_selected_qid",
+                    )
+
+                with st.container(
+                    key="litlas_discovery_lookup_actions"
+                ):
+                    select_col, reject_col = st.columns(
+                        2,
+                        gap="small",
+                        vertical_alignment="center",
+                    )
+
+                with select_col:
+                    if st.button(
+                        "Select identity",
+                        icon=":material/check:",
+                        key="discovery_select_identity",
+                        disabled=selected_qid is None,
+                        width="content",
+                    ):
+                        load_selected_identity(selected_qid)
+
+                with reject_col:
+                    if st.button(
+                        "None of these",
+                        key="discovery_reject_matches",
+                        width="content",
+                    ):
+                        st.session_state.pop(matches_key, None)
+                        st.session_state[manual_qid_key] = True
+                        st.rerun()
+
+                return
+
+            # Manual Wikidata ID
+            if manual_qid_mode:
+
+                manual_qid = st.text_input(
+                    "Wikidata ID",
+                    placeholder="e.g. Q16285",
+                    key="discovery_manual_qid",
+                ).strip()
+
+                with st.container(
+                    key="litlas_discovery_lookup_actions"
+                ):
+                    fetch_col, manual_col = st.columns(
+                        2,
+                        gap="small",
+                        vertical_alignment="center",
+                    )
+
+                with fetch_col:
+                    if st.button(
+                        "Look up",
+                        icon=":material/search:",
+                        key="discovery_lookup_qid",
+                        disabled=not manual_qid,
+                        width="content",
+                    ):
+                        load_selected_identity(manual_qid)
+
+                with manual_col:
+                    if st.button(
+                        "Enter manually",
+                        key="discovery_manual_fallback",
+                        width="content",
+                    ):
+                        st.session_state[manual_key] = True
+                        st.session_state.pop(
+                            manual_qid_key, None
+                        )
+                        st.rerun()
+
+                return
+
+            # Standard name lookup
+            with st.container(
+                key="litlas_discovery_lookup_actions"
+            ):
+                lookup_col, qid_col, manual_col = st.columns(
+                    3,
+                    gap="small",
+                    vertical_alignment="center",
+                )
 
             with lookup_col:
                 lookup_requested = st.button(
@@ -102,6 +286,15 @@ def render_add_discovery():
                     key="discovery_lookup_button",
                     width="content",
                 )
+
+            with qid_col:
+                if st.button(
+                    "Wikidata ID",
+                    key="discovery_enter_qid",
+                    width="content",
+                ):
+                    st.session_state[manual_qid_key] = True
+                    st.rerun()
 
             with manual_col:
                 if st.button(
@@ -113,9 +306,10 @@ def render_add_discovery():
                     st.rerun()
 
             if lookup_requested:
+
                 try:
                     with st.spinner("Looking up author..."):
-                        profile = lookup_author_for_discovery(name)
+                        matches = find_author_candidates(name)
 
                 except WikidataRateLimit:
                     st.caption(
@@ -131,13 +325,25 @@ def render_add_discovery():
                     )
                     return
 
-                if profile:
-                    st.session_state[profile_key] = profile
-                else:
-                    st.session_state[manual_key] = True
-                    st.session_state["discovery_lookup_missing"] = name
+                if len(matches) == 1:
+                    load_selected_identity(matches[0]["id"])
 
-                st.rerun()
+                elif len(matches) > 1:
+                    st.session_state[matches_key] = matches
+                    st.rerun()
+
+                else:
+                    st.session_state[
+                        "discovery_lookup_missing"
+                    ] = name
+
+            if st.session_state.get(
+                "discovery_lookup_missing"
+            ) == name:
+                st.caption(
+                    "No matching literary identity found. "
+                    "Try a Wikidata ID or enter details manually."
+                )
 
             return
 
@@ -162,7 +368,8 @@ def render_add_discovery():
                 <div style="
                     font-family:Georgia,serif;
                     color:#795740;
-                    padding:6px 0;
+                    padding:0;
+                    line-height:1.35;
                 ">
                     <div style="
                         font-size:19px;
@@ -197,7 +404,12 @@ def render_add_discovery():
 
             if not st.session_state.get(approved_key):
 
-                approve_col, reject_col = st.columns(2)
+                with st.container(key="litlas_discovery_approval_actions"):
+                    approve_col, reject_col = st.columns(
+                        2,
+                        gap="small",
+                        vertical_alignment="center",
+                    )
 
                 with approve_col:
                     if st.button(
@@ -285,24 +497,30 @@ def render_add_discovery():
     # ----------------------------------------------
     # OPTIONAL DISCOVERY INFORMATION
     # ----------------------------------------------
-
     with st.container(
         key="litlas_discovery_optional_details",
         gap="xxsmall",
     ):
         st.caption("Optional discovery details")
 
-        source = st.text_input(
-            "Discovered through",
-            placeholder="Book, conversation, recommendation...",
-            key="discovery_source",
+        source_col, book_col = st.columns(
+            2,
+            gap="small",
         )
 
-        suggested_book = st.text_input(
-            "Suggested first book",
-            placeholder="Optional",
-            key="discovery_suggested_book",
-        )
+        with source_col:
+            source = st.text_input(
+                "Discovered through",
+                placeholder="Book, conversation...",
+                key="discovery_source",
+            )
+
+        with book_col:
+            suggested_book = st.text_input(
+                "Suggested first book",
+                placeholder="Optional",
+                key="discovery_suggested_book",
+            )
 
         note = st.text_area(
             "Personal note",
@@ -532,6 +750,10 @@ def render_author_discoveries():
             "discovery_suggested_book",
             "discovery_note",
             "discovery_lookup_missing",
+            "discovery_wikidata_matches",
+            "discovery_manual_qid_mode",
+            "discovery_selected_qid",
+            "discovery_manual_qid",
         ):
             st.session_state.pop(key, None)
             
@@ -556,6 +778,8 @@ def render_author_discoveries():
 
     with st.expander("Add an author for discovery"):
         render_add_discovery()
+
+    st.html('<div style="height: 12px;"></div>')
 
     if not authors:
         st.html("""

@@ -31,7 +31,7 @@ def api(params):
 
 
 def entity(qid):
-    data = api({'action':'wbgetentities', 'ids':qid, 'languages':'en', 'props':'labels|claims'})
+    data = api({'action':'wbgetentities', 'ids':qid, 'languages':'en', 'props': 'labels|descriptions|claims'})
     return data.get('entities',{}).get(qid,{})
 
 
@@ -52,8 +52,13 @@ def normalize_author_name(name):
     return " ".join(name.split())
 
 
-def candidate(author):
+def find_author_candidates(author):
+    """Return all exact-name literary identities."""
+
     author = normalize_author_name(author)
+
+    if not author:
+        return []
 
     results = api(
         {
@@ -61,7 +66,7 @@ def candidate(author):
             "search": author,
             "language": "en",
             "type": "item",
-            "limit": 5,
+            "limit": 10,
         }
     ).get("search", [])
 
@@ -75,12 +80,23 @@ def candidate(author):
         "literary",
     )
 
-    matches = [
+    return [
         r
         for r in results
-        if normalize_author_name(r.get("label", "")).casefold() == author.casefold()
-        and any(word in r.get("description", "").lower() for word in allowed)
+        if normalize_author_name(
+            r.get("label", "")
+        ).casefold() == author.casefold()
+        and any(
+            word in r.get("description", "").lower()
+            for word in allowed
+        )
     ]
+
+
+def candidate(author):
+    """Return an identity only when the match is unambiguous."""
+
+    matches = find_author_candidates(author)
 
     return matches[0] if len(matches) == 1 else None
 
@@ -251,7 +267,8 @@ def get_citizenship_options(entry):
         key=lambda country: country["name"].casefold(),
     )
 
-def lookup_author_for_discovery(author):
+
+def lookup_author_for_discovery(author, *, qid=None):
     """Retrieve a prospective author's identity and country information."""
 
     author = normalize_author_name(author)
@@ -259,12 +276,22 @@ def lookup_author_for_discovery(author):
     if not author:
         raise ValueError("Author name cannot be empty.")
 
-    match = candidate(author)
+    if qid is None:
+        match = candidate(author)
 
-    if not match:
-        return None
+        if not match:
+            return None
 
-    qid = match["id"]
+        qid = match["id"]
+
+    else:
+        qid = qid.strip().upper()
+
+        if not re.fullmatch(r"Q[1-9]\d*", qid):
+            raise ValueError("Invalid Wikidata ID.")
+
+        match = {}
+
     entry = entity(qid)
 
     if not entry or "missing" in entry:
@@ -273,7 +300,6 @@ def lookup_author_for_discovery(author):
     if "Q5" not in claim_values_as_ids(entry, "P31"):
         raise ValueError(f"Entity is not a human: {qid}")
 
-    # Resolve birthplace using the existing Litlas convention.
     birth_country = ""
     birth_status = "review birthplace"
 
@@ -289,7 +315,12 @@ def lookup_author_for_discovery(author):
     return {
         "wikidata_id": qid,
         "wikidata_label": label(entry),
-        "description": match.get("description", ""),
+        "description": (
+            match.get("description")
+            or entry.get("descriptions", {})
+                    .get("en", {})
+                    .get("value", "")
+        ),
         "birth_year": extract_year(entry, "P569"),
         "death_year": extract_year(entry, "P570"),
 
