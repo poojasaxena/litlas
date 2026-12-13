@@ -89,10 +89,95 @@ def render_portrait_enrichment(author):
     [data-testid="stSpinner"] {
         color: #906A52 !important;
     }
+    /* Compact identity approval row */
+.st-key-litlas_portrait_approval {
+    margin-left: 93px;
+    max-width: 250px;
+}
+
+/* Keep both elements on one row */
+.st-key-litlas_portrait_approval
+[data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns: max-content max-content;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.st-key-litlas_portrait_approval
+[data-testid="stColumn"] {
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+/* Suggested Wikidata identity */
+.litlas-suggested-identity {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #906A52;
+    white-space: nowrap;
+}
+
+.litlas-suggested-identity a {
+    color: #906A52 !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Subtle approval button */
+div[class*="st-key-approve_portrait_identity_"] button {
+    background: transparent !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 6px !important;
+    color: #906A52 !important;
+    min-height: 28px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 3px 10px !important;
+    box-shadow: none !important;
+}
+
+div[class*="st-key-approve_portrait_identity_"] button p {
+    font-family: Georgia, serif !important;
+    font-size: 12px !important;
+    color: #906A52 !important;
+}
+
+div[class*="st-key-approve_portrait_identity_"] button:hover {
+    background: #EDE3D4 !important;
+    border-color: #A98160 !important;
+}
+
+.st-key-litlas_author_identity_enrichment
+[data-testid="stSpinner"] {
+    margin-left: 93px;
+}
+
+@media (max-width: 768px) {
+    .st-key-litlas_author_identity_enrichment
+    [data-testid="stSpinner"] {
+        margin-left: 60px;
+    }
+}
+
+/* Mobile approval alignment */
+@media (max-width: 768px) {
+
+    .st-key-litlas_portrait_approval {
+        margin-left: 60px;
+        max-width: calc(100% - 60px);
+    }
+
+    .st-key-litlas_portrait_approval
+    [data-testid="stHorizontalBlock"] {
+        gap: 6px !important;
+    }
+}
     </style>
     """)
 
     review_key = f"portrait_identity_review_{author_id}"
+    suggested_qid = st.session_state.get(review_key)
 
     def fetch_portrait():
 
@@ -124,7 +209,7 @@ def render_portrait_enrichment(author):
                 "No matching author found on Wikidata."
             )
 
-    if st.button(
+    if not suggested_qid and st.button(
         "Retry Portrait" if status else "Fetch Portrait",
         icon=":material/download:",
         key=f"fetch_portrait_{author_id}",
@@ -142,6 +227,7 @@ def render_portrait_enrichment(author):
 
                 elif identity_status == "review_identity":
                     st.session_state[review_key] = resolved_qid
+                    st.rerun()
 
                 else:
                     portrait_message("No matching author found on Wikidata.")
@@ -149,20 +235,40 @@ def render_portrait_enrichment(author):
         except Exception as exc:
             portrait_message(f"Portrait lookup failed: {exc}")
 
-    suggested_qid = st.session_state.get(review_key)
-
     if suggested_qid:
 
-        st.markdown(
-            f"Suggested identity: "
-            f"[{suggested_qid}]"
-            f"(https://www.wikidata.org/wiki/{suggested_qid})"
-        )
-
-        if st.button(
-            "Approve Identity",
-            key=f"approve_portrait_identity_{author_id}",
+        with st.container(
+            key="litlas_portrait_approval",
+            gap="xxsmall",
         ):
+            identity_col, approve_col = st.columns(
+                [1, 1],
+                gap="small",
+                vertical_alignment="center",
+            )
+
+            with identity_col:
+                st.html(f"""
+                    <div class="litlas-suggested-identity">
+                        Identity:
+                        <a href="https://www.wikidata.org/wiki/{escape(suggested_qid)}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            {escape(suggested_qid)}
+                        </a>
+                    </div>
+                """)
+
+            with approve_col:
+                approved = st.button(
+                    "Approve",
+                    icon=":material/check:",
+                    key=f"approve_portrait_identity_{author_id}",
+                    type="secondary",
+                )
+
+        if approved:
+  
             try:
                 placeholder = "%s" if is_postgres() else "?"
 
