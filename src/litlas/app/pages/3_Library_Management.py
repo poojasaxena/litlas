@@ -446,33 +446,18 @@ st.markdown(
         color: #FFF9F1 !important;
     }
 
-    /* Destructive action — Delete Author */
-    .st-key-author_delete_button button {
-        background: #653B35 !important;
-        border-color: #653B35 !important;
-        color: #FFF9F1 !important;
-    }
-
-    .st-key-author_delete_button button:hover {
-        background: #4E2B27 !important;
-        border-color: #4E2B27 !important;
-    }
-
-    /* Both destructive actions use the darker burgundy */
-    .st-key-author_delete_button button,
+    /* Permanent deletion confirmation only */
     .st-key-author_confirm_delete_button button {
         background: #653B35 !important;
         border-color: #653B35 !important;
         color: #FFF9F1 !important;
     }
 
-    .st-key-author_delete_button button:hover,
     .st-key-author_confirm_delete_button button:hover {
         background: #4E2B27 !important;
         border-color: #4E2B27 !important;
     }
 
-    /* Keep disabled confirmation visually distinct */
     .st-key-author_confirm_delete_button button:disabled {
         opacity: 0.45 !important;
     }
@@ -781,69 +766,6 @@ st.markdown(
         color: #58412F;
     }
 
-    .st-key-litlas_author_edit_identity
-    [data-testid="stHorizontalBlock"] {
-        display: grid !important;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-        gap: 6px !important;
-        align-items: end !important;
-    }
-
-    .st-key-litlas_author_edit_identity
-    [data-testid="stColumn"] {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .st-key-author_rename_toggle button {
-        background: transparent !important;
-        border: 1px solid #D4C1A7 !important;
-        color: #906A52 !important;
-        box-shadow: none !important;
-    }
-
-    .st-key-author_rename_toggle button p {
-        color: #906A52 !important;
-        font-size: 13px !important;
-    }
-
-    .st-key-litlas_author_edit_actions
-    [data-testid="stHorizontalBlock"] {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px !important;
-        align-items: center !important;
-    }
-
-    .st-key-litlas_author_edit_actions
-    [data-testid="stColumn"] {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .st-key-litlas_author_edit_actions
-    [data-testid="stFormSubmitButton"] button {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .st-key-author_delete_button button {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        color: #906A52 !important;
-        width: auto !important;
-        min-width: 0 !important;
-        min-height: 28px !important;
-        padding: 2px 0 !important;
-    }
-
-    .st-key-author_delete_button button p {
-        color: #906A52 !important;
-        font-size: 13px !important;
-        font-weight: normal !important;
-    }
-
 }
 
 /* Compact mobile dropdown menus */
@@ -890,21 +812,183 @@ st.markdown(
         line-height: inherit !important;
     }
 }
-/* Author Details — Rename / Cancel button */
-.st-key-author_rename_toggle button {
-    background: #90694E !important;
-    color: #FFFFFF !important;
-    border: 1px solid #90694E !important;
-    border-radius: 7px !important;
+/* ==========================================
+   AUTHOR EDITOR — COMPACT VINTAGE DESIGN
+   ========================================== */
+
+/* Expander */
+.st-key-litlas_author_editor
+[data-testid="stExpander"] details {
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+}
+
+.st-key-litlas_author_editor
+[data-testid="stExpander"] summary {
+    background: transparent !important;
+    color: #795740 !important;
+    padding: 8px 12px !important;
+}
+
+.st-key-litlas_author_editor
+[data-testid="stExpander"] summary p {
     font-family: Georgia, serif !important;
+    font-size: 14px !important;
+    color: #795740 !important;
+}
+
+/* Reduce internal padding and vertical spacing */
+.st-key-litlas_author_editor
+[data-testid="stExpanderDetails"] {
+    padding: 10px 12px !important;
+}
+
+.st-key-litlas_author_editor
+[data-testid="stVerticalBlock"] {
+    gap: 8px !important;
+}
+
+/* Country / author name labels */
+.st-key-litlas_author_editor
+[data-testid="stWidgetLabel"] p {
+    font-family: Georgia, serif !important;
+    color: #906A52 !important;
+    font-size: 13px !important;
+}
+
+/* Country and Rename on one row */
+.st-key-litlas_author_edit_identity
+[data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    gap: 10px !important;
+    align-items: end !important;
+}
+
+.st-key-litlas_author_edit_identity
+[data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+}
+
+/* Rename / Cancel — outlined secondary action */
+.st-key-author_rename_toggle button {
+    background: transparent !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 6px !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 5px 12px !important;
 }
 
 .st-key-author_rename_toggle button:hover {
-    background: #7D5740 !important;
-    border-color: #7D5740 !important;
-    color: #FFFFFF !important;
+    background: #EDE3D4 !important;
+    border-color: #A98160 !important;
 }
 
+/* Save and Delete row */
+.st-key-litlas_author_edit_actions
+[data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.st-key-litlas_author_edit_actions
+[data-testid="stColumn"] {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+/* Save Changes — primary action */
+.st-key-author_save_button button {
+    background: #8B634B !important;
+    border: 1px solid #8B634B !important;
+    border-radius: 6px !important;
+    color: #FFF9F1 !important;
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 5px 18px !important;
+    box-shadow: none !important;
+}
+
+.st-key-author_save_button button:hover {
+    background: #6E4B3A !important;
+    border-color: #6E4B3A !important;
+}
+
+/* Delete Author — subtle text action */
+.st-key-author_delete_button button {
+    background: transparent !important;
+    border: none !important;
+    color: #906A52 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    min-height: 30px !important;
+    padding: 4px 0 !important;
+}
+
+.st-key-author_delete_button button:hover:not(:disabled) {
+    background: transparent !important;
+    color: #653B35 !important;
+}
+
+.st-key-author_delete_button button:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Consistent typography */
+.st-key-author_rename_toggle button p,
+.st-key-author_save_button button p,
+.st-key-author_delete_button button p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: normal !important;
+    color: inherit !important;
+}
+
+/* Deletion availability note */
+.litlas-author-deletion-note {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #99836C;
+    margin: 0;
+    padding: 0;
+}
+
+/* Mobile refinements */
+@media screen and (max-width: 640px) {
+
+
+    .st-key-litlas_author_editor
+    [data-testid="stExpanderDetails"] {
+        padding: 8px !important;
+    }
+
+    .st-key-litlas_author_editor
+    [data-testid="stVerticalBlock"] {
+        gap: 5px !important;
+    }
+
+    .st-key-litlas_author_edit_identity
+    [data-testid="stHorizontalBlock"] {
+        gap: 6px !important;
+    }
+
+    .st-key-litlas_author_edit_actions
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+    }
+}
     </style>
     """,
     unsafe_allow_html=True,

@@ -210,7 +210,7 @@ def render_author_details():
             "author_rename_mode", False
         )
 
-        with st.expander(
+        with st.container(key="litlas_author_editor"), st.expander(
             "Edit author details",
             expanded=(
                 renaming
@@ -255,9 +255,10 @@ def render_author_details():
             with action_col:
                 if st.button(
                     "Cancel" if renaming else "Rename",
+                    icon=":material/close:" if renaming else ":material/edit:",
                     key="author_rename_toggle",
                     type="secondary",
-                    width="stretch",
+                    width="content",
                 ):
                     if renaming:
                         st.session_state.pop(f"author_new_name_{author_id}", None)
@@ -265,37 +266,34 @@ def render_author_details():
                     st.session_state["author_rename_mode"] = not renaming
                     st.rerun()
 
-            # Two actions, one compact row.
-            with st.container(key="litlas_author_edit_actions"):
+            # Compact author editing actions.
+            with st.container(
+                key="litlas_author_edit_actions",
+                gap="xxsmall",
+            ):
                 save_col, delete_col = st.columns(
-                    2,
+                    [1, 1],
                     gap="small",
                     vertical_alignment="center",
                 )
 
             with save_col:
-                with st.form(
-                    f"save_author_form_{author_id}",
-                    border=False,
-                ):
-                    save_submitted = st.form_submit_button(
-                        "Save Changes",
-                        type="secondary",
-                        width="stretch",
-                    )
+                save_submitted = st.button(
+                    "Save Changes",
+                    key="author_save_button",
+                    type="secondary",
+                    width="content",
+                )
 
             with delete_col:
-                with st.form(
-                    f"delete_request_form_{author_id}",
-                    border=False,
-                ):
-                    delete_requested = st.form_submit_button(
-                        "Delete Author",
-                        type="secondary",
-                        disabled=deletion_blocked,
-                        width="stretch",
-                        key="author_delete_button",
-                    )
+                delete_requested = st.button(
+                    "Delete author",
+                    icon=":material/delete:",
+                    key="author_delete_button",
+                    type="secondary",
+                    disabled=deletion_blocked,
+                    width="content",
+                )
 
             ## Show confirmation if author details were recently saved.
             saved = st.session_state.get("author_details_saved")
@@ -348,7 +346,17 @@ def render_author_details():
             # Explain disabled deletion in one small line.
  
             if deletion_blocked:
-                st.caption(f"Deletion unavailable: {books} book(s) are linked.")
+                linked = (
+                    f"{books} linked {'book' if books == 1 else 'books'}"
+                    if books
+                    else f"{works} linked {'work' if works == 1 else 'works'}"
+                )
+
+                st.html(f"""
+                    <div class="litlas-author-deletion-note">
+                        Deletion unavailable · {linked}
+                    </div>
+                """)
 
             # --------------------------------------------------
             # DELETE CONFIRMATION — only for unlinked authors
