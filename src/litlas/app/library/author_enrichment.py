@@ -91,23 +91,26 @@ def render_portrait_enrichment(author):
     }
     /* Compact identity approval row */
 .st-key-litlas_portrait_approval {
-    margin-left: 93px;
+    margin-left: 78px;
     max-width: 250px;
 }
 
 /* Keep both elements on one row */
 .st-key-litlas_portrait_approval
 [data-testid="stHorizontalBlock"] {
-    display: grid !important;
-    grid-template-columns: max-content max-content;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
     align-items: center !important;
-    gap: 10px !important;
+    gap: 12px !important;
 }
 
 .st-key-litlas_portrait_approval
 [data-testid="stColumn"] {
+    flex: 0 0 auto !important;
     width: auto !important;
     min-width: 0 !important;
+    max-width: max-content !important;
 }
 
 /* Suggested Wikidata identity */
