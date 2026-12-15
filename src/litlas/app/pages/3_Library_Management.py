@@ -1485,6 +1485,180 @@ div[class*="st-key-discovery_remove_"] button p {
         gap: 8px !important;
     }
 }
+/* ==========================================
+   ECHOES — LITERARY QUOTATION COLLECTION
+   ========================================== */
+
+div[class*="st-key-echo_card_"] {
+    background: #FFFCF7 !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 8px !important;
+    padding: 14px 18px 8px !important;
+}
+
+/* Quotation heading */
+
+.litlas-echo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.litlas-echo-title {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #795740;
+}
+
+.litlas-echo-source {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #99836C;
+    margin-top: 3px;
+}
+
+/* Preserve the original poetry formatting */
+
+.litlas-echo-quotation {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.65;
+    color: #58412F;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    margin-top: 12px;
+    padding: 2px 0 6px;
+}
+
+/* Private quotation indicator */
+
+.litlas-echo-private {
+    font-size: 11px;
+    color: #99836C;
+    font-style: italic;
+}
+
+/* Subtle editing and deletion actions */
+
+div[class*="st-key-echo_actions_"] button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #906A52 !important;
+    min-height: 28px !important;
+    padding: 2px 6px !important;
+}
+
+div[class*="st-key-echo_actions_"] button p {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    color: inherit !important;
+}
+
+div[class*="st-key-echo_actions_"] button:hover {
+    color: #58412F !important;
+    background: #F0E6D7 !important;
+}
+
+/* ==========================================
+   ECHOES — COMPACT MANAGEMENT COLLECTION
+   ========================================== */
+
+div[class*="st-key-echo_card_"] {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #D4C1A7 !important;
+    border-radius: 0 !important;
+    padding: 6px 4px 10px !important;
+    gap: 2px !important;
+}
+
+.litlas-echo-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.litlas-echo-title {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #795740;
+}
+
+.litlas-echo-source {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #99836C;
+    margin-top: 1px;
+}
+
+.litlas-echo-quotation {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.45;
+    color: #58412F;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    margin-top: 5px;
+    padding: 0;
+}
+
+.litlas-echo-private {
+    font-size: 11px;
+    color: #99836C;
+    font-style: italic;
+}
+
+/* Compact action icons */
+
+div[class*="st-key-echo_actions_"] button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #906A52 !important;
+    min-height: 28px !important;
+    min-width: 28px !important;
+    width: 28px !important;
+    padding: 2px !important;
+}
+
+div[class*="st-key-echo_actions_"] button:hover {
+    background: #EDE3D4 !important;
+    color: #58412F !important;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 640px) {
+
+    div[class*="st-key-echo_card_"] {
+        padding: 5px 0 8px !important;
+    }
+
+    .litlas-echo-title {
+        font-size: 15px;
+    }
+
+    .litlas-echo-source {
+        font-size: 11px;
+    }
+
+    .litlas-echo-quotation {
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    div[class*="st-key-echo_card_"]
+    > [data-testid="stVerticalBlock"]
+    > [data-testid="stHorizontalBlock"] {
+        flex-wrap: nowrap !important;
+    }
+}
     </style>
     """,
     unsafe_allow_html=True,

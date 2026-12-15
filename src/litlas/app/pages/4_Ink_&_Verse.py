@@ -12,6 +12,9 @@ from litlas.processing.paths import (
     JINDAGI_COVER,
     LIFE_ENDLESS_EBB_COVER,
 )
+from litlas.app.library.echoes_collection import (
+    render_echoes_collection,
+)
 
 st.set_page_config(
     page_title="Ink & Verse · Litlas",
@@ -216,6 +219,200 @@ st.markdown(
         margin-bottom: 12px;
     }
 }
+/* ==========================================
+   INK & VERSE — INTERNAL NAVIGATION
+   ========================================== */
+
+.st-key-litlas_ink_verse_navigation {
+    width: 100% !important;
+    gap: 30px !important;
+    margin-bottom: 12px !important;
+}
+
+.st-key-litlas_ink_verse_navigation button {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 6px 16px 10px !important;
+    width: auto !important;
+    color: #99836C !important;
+}
+
+.st-key-litlas_ink_verse_navigation button p {
+    font-family: Georgia, serif !important;
+    font-size: 19px !important;
+    font-style: italic !important;
+    font-weight: normal !important;
+    color: inherit !important;
+    white-space: nowrap !important;
+}
+
+.st-key-litlas_ink_verse_navigation
+button[kind="primary"] {
+    background: transparent !important;
+    border-bottom: 2px solid #A98160 !important;
+    color: #795740 !important;
+}
+
+.st-key-litlas_ink_verse_navigation
+button[kind="primary"] p {
+    font-weight: 600 !important;
+}
+
+.st-key-litlas_ink_verse_navigation button:hover {
+    color: #795740 !important;
+}
+
+
+/* ==========================================
+   ECHOES — LITERARY COLLECTION
+   ========================================== */
+
+.litlas-echoes-intro {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    color: #96785D;
+    margin: 4px 0;
+}
+
+.litlas-echoes-summary {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #99836C;
+    margin-bottom: 12px;
+}
+
+.litlas-public-echoes {
+    width: 90%;
+    max-width: 760px;
+    margin: 12px auto 30px;
+}
+
+.litlas-public-echo {
+    padding: 14px 12px;
+}
+
+.litlas-public-echo-text {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #58412F;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    text-align: center;
+}
+
+.litlas-public-echo-credit {
+    text-align: right;
+    margin-top: 12px;
+}
+
+.litlas-public-echo-author {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #795740;
+}
+
+.litlas-public-echo-source {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #99836C;
+    margin-top: 2px;
+}
+
+.litlas-public-echo-attribution {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #99836C;
+    margin-top: 3px;
+}
+
+
+/* Delicate literary separator */
+
+.litlas-echo-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #B49A7D;
+    font-size: 17px;
+    margin: 4px auto;
+}
+
+.litlas-echo-ornament span {
+    display: block;
+    height: 1px;
+    width: 65px;
+    background: #D4C1A7;
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 650px) {
+
+    .st-key-litlas_ink_verse_navigation {
+        gap: 12px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .st-key-litlas_ink_verse_navigation button {
+        padding: 4px 10px 7px !important;
+    }
+
+    .st-key-litlas_ink_verse_navigation button p {
+        font-size: 15px !important;
+    }
+
+    .litlas-echoes-intro {
+        font-size: 17px;
+    }
+
+    .litlas-echoes-summary {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    .litlas-public-echoes {
+        width: 100%;
+        margin: 6px auto 18px;
+    }
+
+    .litlas-public-echo {
+        padding: 10px 4px;
+    }
+
+    .litlas-public-echo-text {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .litlas-public-echo-credit {
+        margin-top: 8px;
+    }
+
+    .litlas-public-echo-author {
+        font-size: 13px;
+    }
+
+    .litlas-public-echo-source,
+    .litlas-public-echo-attribution {
+        font-size: 11px;
+    }
+
+    .litlas-echo-ornament span {
+        width: 40px;
+    }
+}
+
     </style>
     """,
     unsafe_allow_html=True,
@@ -267,3 +464,40 @@ st.markdown(
     + "</div>",
     unsafe_allow_html=True,
 )
+
+# ---------------------------------------------------------
+# Ink & Verse — internal literary navigation
+# ---------------------------------------------------------
+
+if "litlas_ink_verse_view" not in st.session_state:
+    st.session_state["litlas_ink_verse_view"] = (
+        "My Publications"
+    )
+
+with st.container(
+    key="litlas_ink_verse_navigation",
+    horizontal=True,
+    horizontal_alignment="center",
+    gap="small",
+):
+    for view, key in (
+        ("My Publications", "ink_nav_publications"),
+        ("Echoes", "ink_nav_echoes"),
+    ):
+        selected = (
+            st.session_state["litlas_ink_verse_view"] == view
+        )
+
+        if st.button(
+            view,
+            key=key,
+            type="primary" if selected else "secondary",
+            width="content",
+        ):
+            st.session_state["litlas_ink_verse_view"] = view
+            st.rerun()
+
+
+if st.session_state["litlas_ink_verse_view"] == "Echoes":
+    render_echoes_collection()
+    st.stop()
