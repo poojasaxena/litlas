@@ -197,8 +197,8 @@ def render_author_details():
         
 
         author_id = int(author["id"])
-        books, works = get_author_dependencies(author_id)
-        deletion_blocked = bool(books or works)
+        books, works, echoes = get_author_dependencies(author_id)
+        deletion_blocked = bool(books or works or echoes)
 
         # Display the author's literary profile first.
         render_author_collection(

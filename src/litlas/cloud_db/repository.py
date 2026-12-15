@@ -467,7 +467,7 @@ def update_book_details(
         )
 
 def delete_book(goodreads_id: str) -> str:
-    """Delete a book and its work if no other books reference it."""
+    """Delete a book and remove its work only if no dependencies remain."""
 
     with connect() as db:
         _lock_author_changes(db)
@@ -485,22 +485,35 @@ def delete_book(goodreads_id: str) -> str:
         if book is None:
             raise ValueError("Book not found.")
 
+        # 1. Delete the book.
         db.execute(
             "DELETE FROM books WHERE goodreads_id = %s",
             (goodreads_id,),
         )
 
+        # 2. Delete the work only if nothing references it.
         if book["work_id"] is not None:
             db.execute(
                 """
                 DELETE FROM works
                 WHERE id = %s
                   AND NOT EXISTS (
-                      SELECT 1 FROM books
-                      WHERE work_id = %s
+                      SELECT 1
+                      FROM books
+                      WHERE work_id = works.id
+                  )
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM echoes
+                      WHERE work_id = works.id
+                  )
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM unforgotten_characters
+                      WHERE work_id = works.id
                   )
                 """,
-                (book["work_id"], book["work_id"]),
+                (book["work_id"],),
             )
 
         return book["display_title"]
@@ -819,7 +832,7 @@ def set_author_favourite(author_id: int, tier: int) -> None:
             raise ValueError("Author not found.")
 
 def delete_author(author_id: int) -> str:
-    """Delete an author only when no books or works reference them."""
+    """Delete an author only when no literary dependencies exist."""
 
     with connect() as db:
         _lock_author_changes(db)
@@ -832,20 +845,17 @@ def delete_author(author_id: int) -> str:
         if author is None:
             raise ValueError("Author not found.")
 
-        books = db.execute(
-            "SELECT COUNT(*) AS count FROM books WHERE author_id = %s",
-            (author_id,),
-        ).fetchone()["count"]
+        books, works, echoes = get_author_dependencies(
+            author_id,
+            db=db,
+        )
 
-        works = db.execute(
-            "SELECT COUNT(*) AS count FROM works WHERE author_id = %s",
-            (author_id,),
-        ).fetchone()["count"]
-
-        if books or works:
+        if books or works or echoes:
             raise ValueError(
                 f"Cannot delete {author['name']}: "
-                f"{books} book(s) and {works} work(s) are linked."
+                f"{books} book(s), "
+                f"{works} work(s) and "
+                f"{echoes} echo(es) are linked."
             )
 
         db.execute(
@@ -854,6 +864,7 @@ def delete_author(author_id: int) -> str:
         )
 
         return author["name"]
+    
 
 def get_yearly_highlights():
     """Return one highest-rated completed book per reading year."""
@@ -963,20 +974,36 @@ def get_constellation_book_details():
         return _read_dataframe(db, query)
 
 
-def get_author_dependencies(author_id: int) -> tuple[int, int]:
-    """Count books and works linked to an author."""
-    with connect() as db:
-        books = db.execute(
-            "SELECT COUNT(*) AS count FROM books WHERE author_id = %s",
-            (author_id,),
-        ).fetchone()["count"]
+def get_author_dependencies(
+    author_id: int,
+    *,
+    db=None,
+) -> tuple[int, int, int]:
+    """Count books, works and echoes linked to an author."""
 
-        works = db.execute(
-            "SELECT COUNT(*) AS count FROM works WHERE author_id = %s",
-            (author_id,),
-        ).fetchone()["count"]
+    if db is None:
+        with connect() as connection:
+            return get_author_dependencies(
+                author_id,
+                db=connection,
+            )
 
-    return books, works
+    row = db.execute(
+        """
+        SELECT
+            (SELECT COUNT(*) FROM books
+             WHERE author_id = %s) AS books,
+
+            (SELECT COUNT(*) FROM works
+             WHERE author_id = %s) AS works,
+
+            (SELECT COUNT(*) FROM echoes
+             WHERE author_id = %s) AS echoes
+        """,
+        (author_id, author_id, author_id),
+    ).fetchone()
+
+    return row["books"], row["works"], row["echoes"]
 
 def update_author_details(
     author_id: int,
@@ -1735,3 +1762,244 @@ def remove_author_discovery(author_id: int) -> None:
 
         if cursor.rowcount != 1:
             raise ValueError("Discovery entry not found.")
+
+
+# ============================================================
+# ECHOES — Words that stayed with us
+# ============================================================
+        
+def get_echoes(
+    author_id: int | None = None,
+    work_id: str | None = None,
+    include_hidden: bool = False,
+) -> list[dict]:
+    """Return literary quotations with author and work metadata."""
+
+    conditions = []
+    params = []
+
+    if not include_hidden:
+        conditions.append("e.is_visible = TRUE")
+
+    if author_id is not None:
+        conditions.append("e.author_id = %s")
+        params.append(int(author_id))
+
+    if work_id is not None:
+        conditions.append("e.work_id = %s")
+        params.append(str(work_id))
+
+    where_clause = (
+        "WHERE " + " AND ".join(conditions)
+        if conditions else ""
+    )
+
+    query = f"""
+        SELECT
+            e.*,
+            a.name AS author,
+            a.country,
+            a.iso3,
+            a.wikidata_id,
+            COALESCE(
+                w.title,
+                e.work_title_fallback
+            ) AS work_title
+        FROM echoes AS e
+        JOIN authors AS a
+            ON a.id = e.author_id
+        LEFT JOIN works AS w
+            ON w.id = e.work_id
+        {where_clause}
+        ORDER BY
+            e.created_at DESC,
+            e.id DESC
+    """
+
+    with connect() as db:
+        return [
+            dict(row)
+            for row in db.execute(query, tuple(params))
+        ]
+
+
+def get_works_for_echoes(author_id: int) -> list[dict]:
+    """Return available literary works for the selected author."""
+
+    with connect() as db:
+        return [
+            dict(row)
+            for row in db.execute(
+                """
+                SELECT id, title
+                FROM works
+                WHERE author_id = %s
+                ORDER BY LOWER(title)
+                """,
+                (int(author_id),),
+            )
+        ]
+def _validate_echo(
+    db,
+    author_id: int,
+    work_id: str | None,
+    quote_text: str,
+    language: str,
+) -> None:
+    """Validate quotation content and literary associations."""
+
+    if not quote_text.strip():
+        raise ValueError("Quotation cannot be empty.")
+
+    if not language.strip():
+        raise ValueError("Please select a language.")
+
+    author = db.execute(
+        "SELECT id FROM authors WHERE id = %s",
+        (author_id,),
+    ).fetchone()
+
+    if author is None:
+        raise ValueError("Selected author does not exist.")
+
+    if work_id is not None:
+        work = db.execute(
+            """
+            SELECT id
+            FROM works
+            WHERE id = %s
+              AND author_id = %s
+            """,
+            (work_id, author_id),
+        ).fetchone()
+
+        if work is None:
+            raise ValueError(
+                "Selected work does not belong to this author."
+            )
+
+def add_echo(
+    author_id: int,
+    quote_text: str,
+    language: str,
+    work_id: str | None = None,
+    source_title: str | None = None,
+    translation: str | None = None,
+    personal_note: str | None = None,
+    attribution: str | None = None,
+    is_visible: bool = True,
+    work_title_fallback: str | None = None,
+) -> int:
+    """Preserve a new literary quotation."""
+
+    with connect() as db:
+        _lock_author_changes(db)
+
+        _validate_echo(
+            db, author_id, work_id, quote_text, language
+        )
+
+        row = db.execute(
+            """
+            INSERT INTO echoes (
+                author_id,
+                work_id,
+                work_title_fallback,
+                source_title,
+                quote_text,
+                language,
+                translation,
+                personal_note,
+                attribution,
+                is_visible
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+            """,
+            (
+                int(author_id),
+                work_id,
+                (work_title_fallback or "").strip() or None,
+                (source_title or "").strip() or None,
+                quote_text.strip(),
+                language.strip().lower(),
+                (translation or "").strip() or None,
+                (personal_note or "").strip() or None,
+                (attribution or "").strip() or None,
+                bool(is_visible),
+            ),
+        ).fetchone()
+
+        return row["id"]
+
+def update_echo(
+    echo_id: int,
+    author_id: int,
+    quote_text: str,
+    language: str,
+    work_id: str | None = None,
+    source_title: str | None = None,
+    translation: str | None = None,
+    personal_note: str | None = None,
+    attribution: str | None = None,
+    is_visible: bool = True,
+    work_title_fallback: str | None = None,
+) -> None:
+    """Update an existing literary quotation."""
+
+    with connect() as db:
+        _lock_author_changes(db)
+
+        _validate_echo(
+            db, author_id, work_id, quote_text, language
+        )
+
+        cursor = db.execute(
+            """
+            UPDATE echoes
+            SET
+                author_id = %s,
+                work_id = %s,
+                work_title_fallback = %s,
+                source_title = %s,
+                quote_text = %s,
+                language = %s,
+                translation = %s,
+                personal_note = %s,
+                attribution = %s,
+                is_visible = %s,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = %s
+            """,
+            (
+                int(author_id),
+                work_id,
+                (work_title_fallback or "").strip() or None,
+                (source_title or "").strip() or None,
+                quote_text.strip(),
+                language.strip().lower(),
+                (translation or "").strip() or None,
+                (personal_note or "").strip() or None,
+                (attribution or "").strip() or None,
+                bool(is_visible),
+                int(echo_id),
+            ),
+        )
+
+        if cursor.rowcount != 1:
+            raise ValueError("Quotation not found.")
+
+def delete_echo(echo_id: int) -> None:
+    """Explicitly delete a preserved literary quotation."""
+
+    with connect() as db:
+        cursor = db.execute(
+            """
+            DELETE FROM echoes
+            WHERE id = %s
+            """,
+            (int(echo_id),),
+        )
+
+        if cursor.rowcount != 1:
+            raise ValueError("Quotation not found.")
