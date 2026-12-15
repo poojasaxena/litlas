@@ -15,6 +15,7 @@ from litlas.app.library.author_favourites import (
 )
 
 from textwrap import dedent
+from litlas.app.library.echoes_editor import render_echoes_editor
 from litlas.app.library.author_details import render_author_details
 from litlas.app.library.book_add import render_add_book
 from litlas.app.ui import apply_page_style, render_page_header, is_mobile_browser
@@ -184,6 +185,7 @@ TOOLS = [
     ("Author", "✒️"),
     ("Favourites", "🤎"),
     ("Unforgotten", "📜"),
+    ("Echoes", "🪶"),
 ]
 
 
@@ -520,8 +522,8 @@ st.markdown(
     .st-key-litlas_library_navigation
     [data-testid="stHorizontalBlock"] {
         display: grid !important;
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 5px !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
     }
 
     .st-key-litlas_library_navigation
@@ -1670,7 +1672,7 @@ if "library_tool" not in st.session_state:
 
 with st.container(key="litlas_library_navigation"):
 
-    columns = st.columns(5, gap="small")
+    columns = st.columns(len(TOOLS), gap="small")
 
     for column, (name, symbol) in zip(columns, TOOLS):
         with column:
@@ -1685,6 +1687,7 @@ with st.container(key="litlas_library_navigation"):
                     "Author": "tool_author_details",
                     "Favourites": "tool_favourite_details",
                     "Unforgotten": "tool_unforgotten_details",
+                    "Echoes": "tool_echoes",
                 }.get(name, f"tool_{name}"),
                 type="primary" if selected else "secondary",
                 width="stretch",
@@ -1702,7 +1705,16 @@ if selected_tool:
         unsafe_allow_html=True,
     )
 
-    if selected_tool == "Edit a Book":
+    if selected_tool == "Echoes":
+        if is_mobile:
+            render_echoes_editor()
+        else:
+            editor_col, _ = st.columns([2, 1])
+
+            with editor_col:
+                render_echoes_editor()
+
+    elif selected_tool == "Edit a Book":
         with st.container(gap="xxsmall"):
             st.subheader("Edit a Book")
             st.caption(
