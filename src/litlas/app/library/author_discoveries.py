@@ -17,16 +17,18 @@ from litlas.cloud_db.repository import (
     save_author_discovery,
     remove_author_discovery,
     add_author_for_discovery,
+    link_author_identity,
 )
 
 from litlas.processing.countries import (
     COUNTRY_DISPLAY_NAMES,
     country_name,
 )
-
 from litlas.app.library.author_profile import (
     author_portrait_data_uri,
     author_lifespan,
+    get_author_profile,
+    clear_author_profile_cache,
 )
 from litlas.enrichment.wikidata import (
     find_author_candidates,
@@ -167,10 +169,7 @@ def _retry_missing_portrait(author_id, name, qid, key):
                     clear_author_profile_cache()
 
                     if result in ("collected", "existing"):
-                        discovery_portrait_message(
-                            "Portrait retrieved successfully."
-                        )
-                        return
+                        st.rerun(scope="fragment")
 
                     elif result == "review_required":
                         st.session_state[fallback_key] = (
@@ -440,20 +439,65 @@ def _render_discovery_identity_lookup(author, key):
     if approve:
         approved_qid = profile["wikidata_id"]
 
-        if (
-            author.get("wikidata_id")
-            and author["wikidata_id"] != approved_qid
-        ):
-            discovery_portrait_message(
-                "A different Wikidata identity is already linked."
+        try:
+            link_author_identity(
+                author_id,
+                approved_qid,
             )
+
+        except ValueError as exc:
+            discovery_portrait_message(str(exc))
             return
 
-        st.session_state[f"{key}_approved_qid"] = approved_qid
+        author["wikidata_id"] = approved_qid
 
-        discovery_portrait_message(
-            "Identity approved. Save to collect the portrait."
-        )
+        st.session_state[f"{key}_linked_qid"] = approved_qid
+
+        for suffix in (
+            "profile",
+            "review",
+            "matches",
+            "manual",
+            "fallback",
+            "approved_qid",
+        ):
+            st.session_state.pop(f"{key}_{suffix}", None)
+
+        try:
+            with st.spinner("Collecting portrait..."):
+
+                result = collect_author(
+                    author,
+                    load_author_portrait_metadata(),
+                    delay=2,
+                )
+
+                clear_author_profile_cache()
+
+            if result in ("collected", "existing"):
+                st.rerun(scope="fragment")
+
+            elif result == "missing_portrait":
+                st.session_state[fallback_key] = (
+                    "No portrait available on Wikidata."
+                )
+
+            elif result == "review_required":
+                st.session_state[fallback_key] = (
+                    "Portrait requires review."
+                )
+
+            else:
+                st.session_state[fallback_key] = (
+                    "Portrait retrieval unsuccessful."
+                )
+
+        except Exception:
+            st.session_state[fallback_key] = (
+                "Identity linked. Portrait retrieval unsuccessful."
+            )
+
+        st.rerun(scope="fragment")
 
 def render_add_discovery():
     """Add an existing or new author to the discovery collection."""
@@ -1165,8 +1209,8 @@ def edit_discovery_dialog(author):
             color: #795740 !important;
         }
         .litlas-discovery-edit-name {
-            font: italic 20px/1.25 Georgia, serif;
-            color: #795740;
+            font-family: Georgia, serif;
+            font-style: normal;
             border-bottom: 1px solid #D4C1A7;
             padding-bottom: 8px;
         }
@@ -1189,22 +1233,44 @@ def edit_discovery_dialog(author):
         }
         </style>
     """)
-    st.html(f'<div class="litlas-discovery-edit-name">{escape(author["name"])}</div>')
-
-    qid = str(author.get("wikidata_id") or "")
+    st.html(f"""
+        <div class="litlas-discovery-edit-name litlas-discovery-name">
+            {escape(author["name"])}
+        </div>
+    """)
     portrait_key = f"retry_edit_{author_id}"
 
-    _retry_missing_portrait(
-        author_id,
-        author["name"],
-        qid,
-        portrait_key,
+    qid = (
+        author.get("wikidata_id")
+        or st.session_state.get(
+            f"{portrait_key}_linked_qid"
+        )
+        or ""
     )
 
-    link_id = st.session_state.get(
-        f"{portrait_key}_approved_qid"
-    )
-    
+    portrait = author_portrait_data_uri(qid)
+
+    if portrait:
+        st.html(f"""
+            <img
+                src="{portrait}"
+                alt="{escape(author['name'])}"
+                style="
+                    width: 65px;
+                    height: 85px;
+                    object-fit: cover;
+                    border-radius: 6px;
+                    border: 1px solid #D4C1A7;
+                "
+            >
+        """)
+    else:
+        _retry_missing_portrait(
+            author_id,
+            author["name"],
+            qid,
+            portrait_key,
+        )
     new_source = st.text_input(
         "Discovered through",
         value=author.get("discovery_source") or "",
@@ -1233,67 +1299,15 @@ def edit_discovery_dialog(author):
             try:
                 save_author_discovery(
                     author_id=author_id,
-                    link_wikidata_id=link_id,
                     discovery_source=new_source,
                     note=new_note,
                     suggested_book=new_book,
                 )
+
             except ValueError as exc:
                 st.error(str(exc))
+
             else:
-                if link_id:
-                    for suffix in (
-                        "approved_qid",
-                        "profile",
-                        "fallback",
-                        "review",
-                        "manual",
-                        "matches",
-                    ):
-                        st.session_state.pop(
-                            f"{portrait_key}_{suffix}", None
-                        )
-                    try:
-                        result = collect_author(
-                            {
-                                "id": author_id,
-                                "name": author["name"],
-                                "wikidata_id": link_id,
-                            },
-                            load_author_portrait_metadata(),
-                            delay=2,
-                        )
-
-                        clear_author_profile_cache()
-
-                        messages = {
-                            "collected": "Portrait successfully retrieved.",
-                            "existing": "Portrait already available.",
-                            "missing_portrait": (
-                                "No portrait available on Wikidata."
-                            ),
-                            "review_required": (
-                                "Portrait requires licence review."
-                            ),
-                            "missing_identity": (
-                                "No matching author found."
-                            ),
-                            "review_identity": (
-                                "Author identity requires confirmation."
-                            ),
-                        }
-
-                        st.session_state["discovery_saved_message"] = (
-                            messages.get(
-                                result,
-                                "Portrait retrieval unsuccessful.",
-                            )
-                        )
-
-                    except Exception:
-                        st.session_state["discovery_saved_message"] = (
-                            "Details saved. Portrait retrieval unsuccessful."
-                        )
                 st.rerun()
 
     with remove_col:

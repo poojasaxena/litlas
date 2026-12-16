@@ -1686,6 +1686,55 @@ def get_discovery_candidates() -> list[dict]:
             for row in db.execute(query)
         ]
 
+def link_author_identity(author_id: int, qid: str) -> None:
+    """Link an approved Wikidata identity independently."""
+
+    import re
+
+    if not re.fullmatch(r"Q[1-9][0-9]*", qid):
+        raise ValueError("Invalid Wikidata ID.")
+
+    with connect() as db:
+        _lock_author_changes(db)
+
+        row = db.execute(
+            """
+            SELECT wikidata_id
+            FROM authors
+            WHERE id = %s
+            FOR UPDATE
+            """,
+            (author_id,),
+        ).fetchone()
+
+        if row is None:
+            raise ValueError("Author not found.")
+
+        if row["wikidata_id"] == qid:
+            return
+
+        if row["wikidata_id"]:
+            raise ValueError(
+                "This author already has a different identity."
+            )
+
+        if db.execute(
+            "SELECT id FROM authors WHERE wikidata_id = %s",
+            (qid,),
+        ).fetchone():
+            raise ValueError(
+                "Another author already uses this identity."
+            )
+
+        db.execute(
+            """
+            UPDATE authors
+            SET wikidata_id = %s
+            WHERE id = %s
+            """,
+            (qid, author_id),
+        )
+        
 def save_author_discovery(
     author_id: int,
     discovery_source: str = "",
