@@ -681,56 +681,68 @@ def render_discovery_card(author):
         </div>
     """)
 
-    with st.expander("Edit discovery details"):
+    if st.button(
+        ":material/edit:",
+        key=f"discovery_pencil_{author_id}",
+        help=f"Edit discovery details for {author['name']}",
+        type="tertiary",
+    ):
+        edit_discovery_dialog(author)
 
-        new_source = st.text_input(
-            "Discovered through",
-            value=author.get("discovery_source") or "",
-            key=f"discovery_source_{author_id}",
-        )
 
-        new_book = st.text_input(
-            "Suggested first book",
-            value=author.get("suggested_book") or "",
-            key=f"discovery_book_{author_id}",
-        )
+@st.dialog("Edit discovery details")
+def edit_discovery_dialog(author):
+    author_id = author["author_id"]
+    st.subheader(author["name"])
 
-        new_note = st.text_area(
-            "Personal note",
-            value=author.get("note") or "",
-            key=f"discovery_note_{author_id}",
-        )
+    new_source = st.text_input(
+        "Discovered through",
+        value=author.get("discovery_source") or "",
+        key=f"discovery_source_{author_id}",
+    )
 
-        save_col, remove_col = st.columns(2)
+    new_book = st.text_input(
+        "Suggested first book",
+        value=author.get("suggested_book") or "",
+        key=f"discovery_book_{author_id}",
+    )
 
-        with save_col:
-            if st.button(
-                "Save Changes",
-                key=f"discovery_update_{author_id}",
-            ):
-                try:
-                    save_author_discovery(
-                        author_id=author_id,
-                        discovery_source=new_source,
-                        note=new_note,
-                        suggested_book=new_book,
-                    )
-                except ValueError as exc:
-                    st.error(str(exc))
-                else:
-                    st.rerun()
+    new_note = st.text_area(
+        "Personal note",
+        value=author.get("note") or "",
+        key=f"discovery_note_{author_id}",
+    )
 
-        with remove_col:
-            if st.button(
-                "Remove",
-                key=f"discovery_remove_{author_id}",
-            ):
-                try:
-                    remove_author_discovery(author_id)
-                except ValueError as exc:
-                    st.error(str(exc))
-                else:
-                    st.rerun()
+    save_col, remove_col = st.columns(2)
+
+    with save_col:
+        if st.button(
+            "Save Changes",
+            key=f"discovery_update_{author_id}",
+        ):
+            try:
+                save_author_discovery(
+                    author_id=author_id,
+                    discovery_source=new_source,
+                    note=new_note,
+                    suggested_book=new_book,
+                )
+            except ValueError as exc:
+                st.error(str(exc))
+            else:
+                st.rerun()
+
+    with remove_col:
+        if st.button(
+            "Remove",
+            key=f"discovery_remove_{author_id}",
+        ):
+            try:
+                remove_author_discovery(author_id)
+            except ValueError as exc:
+                st.error(str(exc))
+            else:
+                st.rerun()
 
 
 def render_author_discoveries(is_mobile=False):
@@ -802,6 +814,44 @@ def render_author_discoveries(is_mobile=False):
         "awaiting discovery"
     )
 
+    st.html("""
+        <style>
+        div[class*="st-key-discovery_card_"] {
+            position: relative;
+        }
+        .litlas-discovery-card .litlas-discovery-information {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .litlas-discovery-card .litlas-discovery-name {
+            padding-right: 42px;
+        }
+        div[class*="st-key-discovery_pencil_"] {
+            position: absolute !important;
+            top: 0;
+            right: 0;
+            width: 40px !important;
+            z-index: 2;
+        }
+        div[class*="st-key-discovery_pencil_"] button {
+            width: 40px !important;
+            height: 40px;
+            padding: 0 !important;
+            color: #906847 !important;
+            border: none !important;
+            background: transparent !important;
+        }
+        div[class*="st-key-discovery_pencil_"] button:hover {
+            background: #A981601A !important;
+        }
+        div[class*="st-key-discovery_pencil_"] button span {
+            color: inherit !important;
+            font-size: 19px !important;
+        }
+        </style>
+    """)
+
     # Responsive discovery collection
     with st.container(
         key="litlas_discovery_grid",
@@ -814,19 +864,19 @@ def render_author_discoveries(is_mobile=False):
                     gap="xxsmall",
                 ):
                     render_discovery_card(author)
+            return
 
-        else:
-            for start in range(0, len(authors), 2):
+        for start in range(0, len(authors), 2):
 
-                columns = st.columns(2, gap="medium")
+            columns = st.columns(2, gap="medium")
 
-                for col, author in zip(
-                    columns,
-                    authors[start:start + 2],
-                ):
-                    with col:
-                        with st.container(
-                            key=f"discovery_card_{author['author_id']}",
-                            gap="xxsmall",
-                        ):
-                            render_discovery_card(author)
+            for col, author in zip(
+                columns,
+                authors[start:start + 2],
+            ):
+                with col:
+                    with st.container(
+                        key=f"discovery_card_{author['author_id']}",
+                        gap="xxsmall",
+                    ):
+                        render_discovery_card(author)
