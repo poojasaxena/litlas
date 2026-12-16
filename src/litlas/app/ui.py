@@ -13,7 +13,7 @@ def load_logo_path() -> Path | None:
     config = load_config()
     path = Path(config["branding"]["logo"]).expanduser()
     return path if path.is_file() else None
-
+from litlas.processing.paths import illustration_path
 
 def apply_page_style():
     """Apply consistent styling across all Litlas pages."""
@@ -579,10 +579,13 @@ a[data-testid="stPageLink-NavLink"] p,
 /* Unified golden mobile navigation */
 
 .st-key-litlas_mobile_nav a,
-.st-key-litlas_mobile_nav a p,
+.st-key-litlas_mobile_nav a *,
 .st-key-litlas_mobile_nav button,
-.st-key-litlas_mobile_nav button p,
-.st-key-litlas_mobile_nav [data-testid="stIconMaterial"] {
+.st-key-litlas_mobile_nav button *,
+.st-key-litlas_mobile_nav a[aria-current="page"],
+.st-key-litlas_mobile_nav a[aria-current="page"] *,
+.st-key-litlas_mobile_nav a[aria-disabled="true"],
+.st-key-litlas_mobile_nav a[aria-disabled="true"] * {
     color: #96785D !important;
 }
 
@@ -673,10 +676,69 @@ def load_illustration_path(name: str) -> Path | None:
 @st.dialog("Ledger", width="small")
 def render_mobile_ledger():
 
-    st.html("""
+    # Change between 3 and 4 to compare layouts
+    n_columns = 3
+
+    tools = [
+        ("Add a Book", "📚", "Add a Book", None),
+        ("Edit a Book", "📖", "Edit a Book", None),
+        ("Echoes", "🪶", "Echoes", None),
+        ("Explore Author", "🏛️", "Author", "Explore an Author"),
+        ("Discover Authors", "🔍", "Author", "Authors to Discover"),
+        ("Favourites", "💌", "Favourites", None),
+        ("Unforgotten", "🏮", "Unforgotten", None),
+    ]
+
+    circle_size = 76 if n_columns == 3 else 62
+    icon_size = 34 if n_columns == 3 else 28
+    label_size = 13 if n_columns == 3 else 12
+
+    icon_css = ""
+
+    illustrations = {
+        "Add a Book": "add_book",
+        "Edit a Book": "edit_book",
+        "Explore Author": "author",
+        "Favourites": "favourite",
+        "Unforgotten": "unforgotten",
+    }
+
+    for index, (label, icon, _, _) in enumerate(tools):
+
+        asset = illustrations.get(label)
+
+        if asset:
+            image_path = Path(illustration_path(asset))
+
+            image_b64 = base64.b64encode(
+                image_path.read_bytes()
+            ).decode("ascii")
+
+            icon_css += f"""
+                .st-key-ledger_tile_{index} button::before {{
+                    content: "";
+                    background-image: url(
+                        "data:image/png;base64,{image_b64}"
+                    );
+                    background-size: 70% 70%;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                }}
+            """
+
+        else:
+            icon_css += f"""
+                .st-key-ledger_tile_{index} button::before {{
+                    content: "{icon}";
+                }}
+            """
+
+    st.html(f"""
         <style>
 
-        [role="dialog"]:has(.st-key-litlas_ledger_sheet) {
+        /* Main bottom sheet */
+
+        [role="dialog"]:has(.st-key-litlas_ledger_sheet) {{
             position: fixed !important;
             bottom: 0 !important;
             top: auto !important;
@@ -686,105 +748,168 @@ def render_mobile_ledger():
             width: 100% !important;
             max-width: 100% !important;
             max-height: 85dvh !important;
+            overflow-y: auto !important;
 
             margin: 0 !important;
             padding-bottom: env(safe-area-inset-bottom);
 
             background: #FAF7F1 !important;
             border: 1px solid #D4C1A7 !important;
-            border-radius: 22px 22px 0 0 !important;
+            border-radius: 24px 24px 0 0 !important;
 
             box-shadow: 0 -8px 30px rgba(88,65,47,0.12);
 
             animation: litlasSlideUp 0.25s ease-out;
-        }
+        }}
 
-        @keyframes litlasSlideUp {
-            from {
-                transform: translateY(100%);
-            }
-            to {
-                transform: translateY(0);
-            }
-        }
+        @keyframes litlasSlideUp {{
+            from {{ transform: translateY(100%); }}
+            to {{ transform: translateY(0); }}
+        }}
+
+        /* Ledger heading */
+
+        /* Hide Ledger heading */
+
+        [role="dialog"]:has(.st-key-litlas_ledger_sheet)
+        [data-testid="stDialogTitle"],
+        [role="dialog"]:has(.st-key-litlas_ledger_sheet) h2,
+        [role="dialog"]:has(.st-key-litlas_ledger_sheet)
+        [role="heading"] {{
+            display: none !important;
+        }}
+
+        /* Tile rows */
 
         .st-key-litlas_ledger_sheet
-        [data-testid="stHorizontalBlock"] {
-            display: grid !important;
-            grid-template-columns: repeat(
-                3, minmax(0, 1fr)
-            ) !important;
-            gap: 12px 8px !important;
-        }
+        [data-testid="stHorizontalBlock"] {{
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            align-items: flex-start !important;
+            gap: 0 !important;
+        }}
 
         .st-key-litlas_ledger_sheet
-        [data-testid="stColumn"] {
-            width: 100% !important;
+        [data-testid="stColumn"] {{
+            flex: 0 0 {100 / n_columns}% !important;
+            width: {100 / n_columns}% !important;
             min-width: 0 !important;
-        }
+            max-width: {100 / n_columns}% !important;
+            padding: 0 !important;
+        }}
 
-        .st-key-litlas_ledger_sheet button {
+        /* Invisible clickable tile */
+
+        .st-key-litlas_ledger_sheet button {{
             display: flex !important;
             flex-direction: column !important;
-            justify-content: center !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
 
             width: 100% !important;
-            min-height: 90px !important;
+            min-width: 0 !important;
 
-            background: #F0E6D7 !important;
-            border: 1px solid #D4C1A7 !important;
-            border-radius: 14px !important;
+            gap: 7px !important;
+            padding: 4px 2px !important;
+            margin: 0 !important;
+
+            background: transparent !important;
+            border: none !important;
             box-shadow: none !important;
 
             color: #795740 !important;
-        }
+            overflow: visible !important;
+        }}
 
-        .st-key-litlas_ledger_sheet button p {
+        /* Circular illustration background */
+
+        .st-key-litlas_ledger_sheet button::before {{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: {circle_size}px;
+            height: {circle_size}px;
+            flex-shrink: 0;
+
+            border-radius: 50%;
+            background-color: #EFE5D5;
+
+            font-size: {icon_size}px;
+            line-height: 1;
+
+            transition: background 0.18s ease,
+                        transform 0.18s ease;
+        }}
+
+        /* Individual illustrations */
+
+        {icon_css}
+
+        /* Labels below illustrations */
+
+        .st-key-litlas_ledger_sheet button p {{
             font-family: Georgia, serif !important;
-            font-size: 13px !important;
-            line-height: 1.3 !important;
-            color: #795740 !important;
-        }
+            font-size: {label_size}px !important;
+            font-weight: normal !important;
+            color: #654832 !important;
 
-        .st-key-litlas_ledger_sheet button:hover {
-            background: #E8D9C3 !important;
-            border-color: #A98160 !important;
-        }
+            text-align: center !important;
+            line-height: 1.25 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+        }}
+
+        .st-key-litlas_ledger_sheet button
+        [data-testid="stMarkdownContainer"] {{
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            width: 100% !important;
+        }}
+
+        /* Touch feedback */
+
+        .st-key-litlas_ledger_sheet button:hover::before {{
+            background-color: #E5D4BB;
+            transform: scale(1.04);
+        }}
+
+        .st-key-litlas_ledger_sheet button:active::before {{
+            transform: scale(0.94);
+        }}
 
         </style>
     """)
 
-    tools = [
-        ("Add a Book", "📚", "Add a Book", None),
-        ("Edit a Book", "📖", "Edit a Book", None),
-        ("Explore Author", "✒️", "Author", "Explore an Author"),
-        ("Favourites", "🤎", "Favourites", None),
-        ("Unforgotten", "📜", "Unforgotten", None),
-        ("Echoes", "🪶", "Echoes", None),
-        ("Discover Authors", "🔍", "Author", "Authors to Discover"),
-    ]
-
     with st.container(
         key="litlas_ledger_sheet",
-        gap="small",
+        gap="medium",
     ):
-        for start in range(0, len(tools), 3):
+        for start in range(0, len(tools), n_columns):
 
-            row = tools[start:start + 3]
-            columns = st.columns(3, gap="small")
+            row = tools[start:start + n_columns]
 
-            if len(row) == 1:
-                columns = [columns[1]]
+            columns = st.columns(
+                len(row),
+                gap="small",
+            )
 
-            for column, item in zip(columns, row):
-
+            for offset, (column, item) in enumerate(
+                zip(columns, row)
+            ):
                 label, icon, tool, author_view = item
 
                 with column:
                     if st.button(
                         label,
-                        icon=icon,
-                        key=f"ledger_sheet_{label}",
+                        key=f"ledger_tile_{start + offset}",
                         width="stretch",
                     ):
                         st.session_state.library_tool = tool
