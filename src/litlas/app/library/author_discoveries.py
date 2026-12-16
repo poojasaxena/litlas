@@ -733,7 +733,7 @@ def render_discovery_card(author):
                     st.rerun()
 
 
-def render_author_discoveries():
+def render_author_discoveries(is_mobile=False):
     """Render the Authors to Discover collection."""
 
     authors = get_authors_to_discover()
@@ -807,17 +807,26 @@ def render_author_discoveries():
         key="litlas_discovery_grid",
         gap="small",
     ):
-        for start in range(0, len(authors), 2):
+        if is_mobile:
+            for author in authors:
+                with st.container(
+                    key=f"discovery_card_{author['author_id']}",
+                    gap="xxsmall",
+                ):
+                    render_discovery_card(author)
 
-            columns = st.columns(2, gap="medium")
+        else:
+            for start in range(0, len(authors), 2):
 
-            for col, author in zip(
-                columns,
-                authors[start:start + 2],
-            ):
-                with col:
-                    with st.container(
-                        key=f"discovery_card_{author['author_id']}",
-                        gap="xxsmall",
-                    ):
-                        render_discovery_card(author)
+                columns = st.columns(2, gap="medium")
+
+                for col, author in zip(
+                    columns,
+                    authors[start:start + 2],
+                ):
+                    with col:
+                        with st.container(
+                            key=f"discovery_card_{author['author_id']}",
+                            gap="xxsmall",
+                        ):
+                            render_discovery_card(author)

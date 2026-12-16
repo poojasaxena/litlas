@@ -929,24 +929,6 @@ button[kind="primary"] p {
     align-items: flex-start !important;
 }
 
-/* Single-column collection on mobile */
-
-@media screen and (max-width: 640px) {
-
-    .st-key-litlas_discovery_grid
-    [data-testid="stHorizontalBlock"] {
-        flex-direction: column !important;
-        gap: 8px !important;
-    }
-
-    .st-key-litlas_discovery_grid
-    [data-testid="stColumn"] {
-        width: 100% !important;
-        flex: 1 1 100% !important;
-        min-width: 0 !important;
-    }
-}
-
 .st-key-litlas_discovery_optional_details
 [data-testid="stHorizontalBlock"] {
     gap: 10px !important;
@@ -2056,7 +2038,7 @@ if selected_tool:
                         key="litlas_author_discoveries",
                         gap="small",
                     ):
-                        render_author_discoveries()
+                        render_author_discoveries(is_mobile=is_mobile)
 
                 # Explore an Author
                 else:
