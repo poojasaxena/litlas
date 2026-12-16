@@ -702,6 +702,7 @@ def render_mobile_ledger():
         "Discover Authors": "discover",
         "Favourites": "favourite",
         "Unforgotten": "unforgotten",
+        "Echoes": "echoes",
     }
 
     for index, (label, icon, _, _) in enumerate(tools):
