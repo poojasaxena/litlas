@@ -89,28 +89,53 @@ def render_portrait_enrichment(author):
     [data-testid="stSpinner"] {
         color: #906A52 !important;
     }
+
     /* Compact identity approval row */
+
+/* Compact identity approval row */
+
 .st-key-litlas_portrait_approval {
     margin-left: 78px;
-    max-width: 250px;
+    margin-top: -6px;
+    margin-bottom: -6px;
 }
 
-/* Keep both elements on one row */
 .st-key-litlas_portrait_approval
 [data-testid="stHorizontalBlock"] {
     display: flex !important;
-    flex-direction: row !important;
-    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     gap: 12px !important;
 }
 
 .st-key-litlas_portrait_approval
-[data-testid="stColumn"] {
+[data-testid="stHorizontalBlock"] > div {
     flex: 0 0 auto !important;
-    width: auto !important;
+    width: fit-content !important;
     min-width: 0 !important;
-    max-width: max-content !important;
+    margin: 0 !important;
+}
+
+.st-key-litlas_portrait_approval
+[data-testid="stMarkdownContainer"] {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.st-key-litlas_portrait_approval
+[data-testid="stMarkdownContainer"] p {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+.st-key-litlas_portrait_approval
+[data-testid="stButton"] {
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 /* Suggested Wikidata identity */
@@ -242,34 +267,32 @@ div[class*="st-key-approve_portrait_identity_"] button:hover {
 
         with st.container(
             key="litlas_portrait_approval",
-            gap="xxsmall",
+            horizontal=True,
+            horizontal_alignment="left",
+            vertical_alignment="center",
+            gap="small",
         ):
-            identity_col, approve_col = st.columns(
-                [1, 1],
-                gap="small",
-                vertical_alignment="center",
+            st.markdown(
+                f"""
+                <span class="litlas-suggested-identity">
+                    <a href="https://www.wikidata.org/wiki/{escape(suggested_qid)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        {escape(suggested_qid)}
+                    </a>
+                </span>
+                """,
+                unsafe_allow_html=True,
+                width="content",
             )
 
-            with identity_col:
-                st.html(f"""
-                    <div class="litlas-suggested-identity">
-                        Identity:
-                        <a href="https://www.wikidata.org/wiki/{escape(suggested_qid)}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                            {escape(suggested_qid)}
-                        </a>
-                    </div>
-                """)
-
-            with approve_col:
-                approved = st.button(
-                    "Approve",
-                    icon=":material/check:",
-                    key=f"approve_portrait_identity_{author_id}",
-                    type="secondary",
-                )
-
+            approved = st.button(
+                "Approve",
+                icon=":material/check:",
+                key=f"approve_portrait_identity_{author_id}",
+                type="secondary",
+                width="content",
+            )
         if approved:
   
             try:

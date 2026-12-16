@@ -1,4 +1,8 @@
-"""Published writing — a personal corner of the Litlas literary world."""
+"""
+litlas.app.pages.4_Ink_&_Verse
+
+Published writing — a personal corner of the Litlas literary world.
+"""
 
 from html import escape
 

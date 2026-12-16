@@ -80,14 +80,29 @@ def find_author_candidates(author):
         "literary",
     )
 
+    target = author.casefold()
+
+    def exact_name(result):
+        """Accept exact primary labels and recognised aliases."""
+
+        match = result.get("match") or {}
+
+        names = [result.get("label") or ""]
+
+        if match.get("type") == "alias":
+            names.append(match.get("text") or "")
+
+        return any(
+            normalize_author_name(name).casefold() == target
+            for name in names
+        )
+
     return [
         r
         for r in results
-        if normalize_author_name(
-            r.get("label", "")
-        ).casefold() == author.casefold()
+        if exact_name(r)
         and any(
-            word in r.get("description", "").lower()
+            word in (r.get("description") or "").lower()
             for word in allowed
         )
     ]

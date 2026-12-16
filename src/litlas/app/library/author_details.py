@@ -1,5 +1,9 @@
 
-"""Find authors and check for possible duplicates."""
+"""
+litlas.app.library.author_details
+
+Find authors and check for possible duplicates.
+"""
 
 from difflib import SequenceMatcher
 import pycountry

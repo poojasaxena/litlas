@@ -1685,7 +1685,93 @@ def get_discovery_candidates() -> list[dict]:
             dict(row)
             for row in db.execute(query)
         ]
+
 def save_author_discovery(
+    author_id: int,
+    discovery_source: str = "",
+    note: str = "",
+    suggested_book: str = "",
+    *,
+    link_wikidata_id: str | None = None,
+) -> None:
+    """Add or update an author's discovery information."""
+
+    with connect() as db:
+        _lock_author_changes(db)
+
+        author = db.execute(
+            """
+            SELECT id, wikidata_id
+            FROM authors
+            WHERE id = %s
+            """,
+            (int(author_id),),
+        ).fetchone()
+
+        if author is None:
+            raise ValueError("Author not found.")
+
+        already_read = db.execute(
+            """
+            SELECT EXISTS (
+                SELECT 1
+                FROM books
+                WHERE author_id = %s
+                  AND shelf = 'read'
+                  AND excluded_from_display = 0
+            ) AS already_read
+            """,
+            (int(author_id),),
+        ).fetchone()["already_read"]
+
+        if already_read:
+            raise ValueError(
+                "This author is already part of your reading collection."
+            )
+
+        if link_wikidata_id:
+            import re
+            qid = link_wikidata_id.strip()
+            if not re.fullmatch(r"Q[1-9][0-9]*", qid):
+                raise ValueError("Invalid Wikidata ID.")
+            if author["wikidata_id"] and author["wikidata_id"] != qid:
+                raise ValueError("This author already has a different Wikidata ID.")
+            if not author["wikidata_id"]:
+                duplicate = db.execute(
+                    "SELECT id FROM authors WHERE wikidata_id = %s AND id <> %s",
+                    (qid, int(author_id)),
+                ).fetchone()
+                if duplicate:
+                    raise ValueError("Another author already uses this Wikidata ID.")
+                db.execute(
+                    "UPDATE authors SET wikidata_id = %s WHERE id = %s",
+                    (qid, int(author_id)),
+                )
+
+        db.execute(
+            """
+            INSERT INTO author_discoveries (
+                author_id,
+                discovery_source,
+                note,
+                suggested_book
+            )
+            VALUES (%s, %s, %s, %s)
+
+            ON CONFLICT (author_id) DO UPDATE SET
+                discovery_source = EXCLUDED.discovery_source,
+                note = EXCLUDED.note,
+                suggested_book = EXCLUDED.suggested_book
+            """,
+            (
+                int(author_id),
+                discovery_source.strip() or None,
+                note.strip() or None,
+                suggested_book.strip() or None,
+            ),
+        )
+        
+def save_author_discovery_obsolete(
     author_id: int,
     discovery_source: str = "",
     note: str = "",

@@ -1,4 +1,7 @@
-"""Access permanently stored author profiles for the Litlas UI."""
+"""
+litlas.app.library.author_profile
+Access permanently stored author profiles for the Litlas UI.
+"""
 
 import base64
 

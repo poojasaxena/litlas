@@ -1,5 +1,9 @@
 
-"""PostgreSQL database schema for cloud-hosted Litlas."""
+"""
+litlas.cloud_db.schema
+
+PostgreSQL database schema for cloud-hosted Litlas.
+"""
 
 from litlas.cloud_db.connection import connect
 

@@ -1,4 +1,8 @@
-"""Manage memorable literary quotations in Litlas."""
+"""
+litlas.app.library.echoes_editor
+
+Manage memorable literary quotations in Litlas.
+"""
 
 import streamlit as st
 from html import escape

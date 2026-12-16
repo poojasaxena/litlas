@@ -1,4 +1,8 @@
-"""Public literary quotation collection for Ink & Verse."""
+"""
+litlas.app.library.echoes_collection
+
+Public literary quotation collection for Ink & Verse.
+"""
 
 from html import escape
 from collections import Counter
