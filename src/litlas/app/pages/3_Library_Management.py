@@ -514,8 +514,9 @@ st.markdown(
     .st-key-litlas_editor_card {
         padding: 10px 10px 6px !important;
     }
+    /* Hide desktop tool navigation on mobile */
     .st-key-litlas_library_navigation {
-        margin-top: -35px !important;
+        display: none !important;
     }
 
     /* Keep all five Streamlit columns in one row */

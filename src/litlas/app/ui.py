@@ -907,8 +907,13 @@ def render_mobile_ledger():
                 label, icon, tool, author_view = item
 
                 with column:
+                    display_label = {
+                        "Add a Book": "Add",
+                        "Edit a Book": "Edit",
+                    }.get(label, label)
+
                     if st.button(
-                        label,
+                        display_label,
                         key=f"ledger_tile_{start + offset}",
                         width="stretch",
                     ):
@@ -1002,6 +1007,27 @@ def render_chapter_navigation(active_page: str) -> None:
                     type="tertiary",
                     width="content",
                 ):
+                    st.html("""
+                        <style>
+                        @media screen and (max-width: 640px) {
+
+                            [data-testid="stDialog"]:not(
+                                :has(.st-key-litlas_ledger_sheet)
+                            ),
+                            [data-baseweb="modal"]:not(
+                                :has(.st-key-litlas_ledger_sheet)
+                            ),
+                            [role="dialog"]:not(
+                                :has(.st-key-litlas_ledger_sheet)
+                            ) {
+                                opacity: 0 !important;
+                                pointer-events: none !important;
+                            }
+
+                        }
+                        </style>
+                    """)
+
                     render_mobile_ledger()
 
             else:
