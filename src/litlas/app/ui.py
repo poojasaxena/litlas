@@ -699,6 +699,7 @@ def render_mobile_ledger():
         "Add a Book": "add_book",
         "Edit a Book": "edit_book",
         "Explore Author": "author",
+        "Discover Authors": "discover",
         "Favourites": "favourite",
         "Unforgotten": "unforgotten",
     }
@@ -890,7 +891,7 @@ def render_mobile_ledger():
 
     with st.container(
         key="litlas_ledger_sheet",
-        gap="medium",
+        gap="small",
     ):
         for start in range(0, len(tools), n_columns):
 
