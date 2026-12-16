@@ -430,65 +430,137 @@ div[data-testid="stAlert"] [data-testid="stIconMaterial"] {
 }
 
 /* Fixed mobile bottom navigation */
+
 .st-key-litlas_mobile_nav {
-    display: flex !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+
     position: fixed !important;
     left: 0;
     right: 0;
     bottom: 0;
+
     z-index: 1000;
     box-sizing: border-box;
-    width: 100%;
+    width: 100% !important;
+
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
     margin: 0 !important;
+    gap: 0 !important;
+
     background: #F5EFE4;
     border-top: 1px solid #D4C1A7;
     box-shadow: 0 -3px 12px rgba(88, 65, 47, 0.08);
-    justify-content: space-around;
-    flex-wrap: nowrap !important;
-    gap: 0 !important;
 }
 
-/* Five equally spaced destinations */
-.st-key-litlas_mobile_nav [data-testid="stPageLink"] {
-    flex: 1 1 20%;
-    min-width: 0;
+/* Equal width for all five destinations */
+
+.st-key-litlas_mobile_nav > div {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-/* Icon above label */
-.st-key-litlas_mobile_nav a[data-testid="stPageLink-NavLink"] {
+/* Shared navigation appearance */
+
+.st-key-litlas_mobile_nav
+a[data-testid="stPageLink-NavLink"],
+.st-key-litlas_mobile_ledger_button button {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 3px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+
+    padding: 4px 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    color: #96785D !important;
+    text-decoration: none !important;
+}
+
+/* Ledger button — compact vertical alignment */
+
+.st-key-litlas_mobile_ledger_button button {
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    color: #96785D !important; 
+}
+
+.st-key-litlas_mobile_ledger_button button
+span[data-has-shortcut] {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 3px !important;
-    width: 100% !important;
-    min-height: 46px;
-    padding: 4px 0 !important;
-    border: none !important;
-    border-radius: 7px !important;
-    background: transparent !important;
-    color: #96785D !important;
-    text-decoration: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
 }
 
-.st-key-litlas_mobile_nav a[data-testid="stPageLink-NavLink"] p {
+.st-key-litlas_mobile_ledger_button
+[data-testid="stIconMaterial"] {
+    font-size: 16px !important;
+    line-height: 16px !important;
+    height: 16px !important;
     margin: 0 !important;
+    padding: 0 !important;
+    color: #96785D !important;
+    transform: translateY(1px);
+}
+
+.st-key-litlas_mobile_ledger_button
+[data-testid="stMarkdownContainer"] {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 12px !important;
+}
+
+.st-key-litlas_mobile_ledger_button button p {
+    color: #96785D !important;
+    line-height: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+/* Shared typography */
+
+.st-key-litlas_mobile_nav
+a[data-testid="stPageLink-NavLink"] p,
+.st-key-litlas_mobile_ledger_button button p {
+    margin: 0 !important;
+    padding: 0 !important;
+
     font-family: Georgia, serif !important;
     font-size: 10px !important;
     line-height: 1.2 !important;
     color: inherit !important;
-    white-space: nowrap;
+    white-space: nowrap !important;
 }
 
 /* Active destination */
+
 .st-key-litlas_mobile_nav a[aria-current="page"],
 .st-key-litlas_mobile_nav a[aria-disabled="true"] {
     background: #E8D9C3 !important;
     color: #58412F !important;
     font-weight: 700 !important;
 }
-
 /* Keep the bottom of each page accessible */
 .stApp .block-container {
     padding-bottom: calc(85px + env(safe-area-inset-bottom)) !important;
@@ -503,6 +575,15 @@ div[data-testid="stAlert"] [data-testid="stIconMaterial"] {
 /* Control spacing within the mobile header */
 .st-key-litlas_sticky_header [data-testid="stVerticalBlock"] {
     gap: 0 !important;
+}
+/* Unified golden mobile navigation */
+
+.st-key-litlas_mobile_nav a,
+.st-key-litlas_mobile_nav a p,
+.st-key-litlas_mobile_nav button,
+.st-key-litlas_mobile_nav button p,
+.st-key-litlas_mobile_nav [data-testid="stIconMaterial"] {
+    color: #96785D !important;
 }
 
 } /* End mobile media query */
@@ -589,6 +670,134 @@ def load_illustration_path(name: str) -> Path | None:
     return path if path.is_file() else None
 
 
+@st.dialog("Ledger", width="small")
+def render_mobile_ledger():
+
+    st.html("""
+        <style>
+
+        [role="dialog"]:has(.st-key-litlas_ledger_sheet) {
+            position: fixed !important;
+            bottom: 0 !important;
+            top: auto !important;
+            left: 0 !important;
+            right: 0 !important;
+
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: 85dvh !important;
+
+            margin: 0 !important;
+            padding-bottom: env(safe-area-inset-bottom);
+
+            background: #FAF7F1 !important;
+            border: 1px solid #D4C1A7 !important;
+            border-radius: 22px 22px 0 0 !important;
+
+            box-shadow: 0 -8px 30px rgba(88,65,47,0.12);
+
+            animation: litlasSlideUp 0.25s ease-out;
+        }
+
+        @keyframes litlasSlideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .st-key-litlas_ledger_sheet
+        [data-testid="stHorizontalBlock"] {
+            display: grid !important;
+            grid-template-columns: repeat(
+                3, minmax(0, 1fr)
+            ) !important;
+            gap: 12px 8px !important;
+        }
+
+        .st-key-litlas_ledger_sheet
+        [data-testid="stColumn"] {
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .st-key-litlas_ledger_sheet button {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+
+            width: 100% !important;
+            min-height: 90px !important;
+
+            background: #F0E6D7 !important;
+            border: 1px solid #D4C1A7 !important;
+            border-radius: 14px !important;
+            box-shadow: none !important;
+
+            color: #795740 !important;
+        }
+
+        .st-key-litlas_ledger_sheet button p {
+            font-family: Georgia, serif !important;
+            font-size: 13px !important;
+            line-height: 1.3 !important;
+            color: #795740 !important;
+        }
+
+        .st-key-litlas_ledger_sheet button:hover {
+            background: #E8D9C3 !important;
+            border-color: #A98160 !important;
+        }
+
+        </style>
+    """)
+
+    tools = [
+        ("Add a Book", "📚", "Add a Book", None),
+        ("Edit a Book", "📖", "Edit a Book", None),
+        ("Explore Author", "✒️", "Author", "Explore an Author"),
+        ("Favourites", "🤎", "Favourites", None),
+        ("Unforgotten", "📜", "Unforgotten", None),
+        ("Echoes", "🪶", "Echoes", None),
+        ("Discover Authors", "🔍", "Author", "Authors to Discover"),
+    ]
+
+    with st.container(
+        key="litlas_ledger_sheet",
+        gap="small",
+    ):
+        for start in range(0, len(tools), 3):
+
+            row = tools[start:start + 3]
+            columns = st.columns(3, gap="small")
+
+            if len(row) == 1:
+                columns = [columns[1]]
+
+            for column, item in zip(columns, row):
+
+                label, icon, tool, author_view = item
+
+                with column:
+                    if st.button(
+                        label,
+                        icon=icon,
+                        key=f"ledger_sheet_{label}",
+                        width="stretch",
+                    ):
+                        st.session_state.library_tool = tool
+
+                        if author_view:
+                            st.session_state[
+                                "litlas_author_view"
+                            ] = author_view
+
+                        st.switch_page(
+                            "pages/3_Library_Management.py"
+                        )
+
 def render_chapter_navigation(active_page: str) -> None:
     """Render the centred literary chapter navigation."""
 
@@ -658,8 +867,24 @@ def render_chapter_navigation(active_page: str) -> None:
         gap="small",
     ):
         for label, path, icon in mobile_tabs:
-            st.page_link(path, label=label, icon=icon)
 
+            if label == "Ledger":
+
+                if st.button(
+                    label,
+                    icon=icon,
+                    key="litlas_mobile_ledger_button",
+                    type="tertiary",
+                    width="content",
+                ):
+                    render_mobile_ledger()
+
+            else:
+                st.page_link(
+                    path,
+                    label=label,
+                    icon=icon,
+                )
 
 def is_mobile_browser() -> bool:
     user_agent = st.context.headers.get("user-agent", "").lower()
