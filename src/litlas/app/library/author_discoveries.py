@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import pycountry
 import streamlit as st
-
+from litlas.app.popups import flag
 from litlas.cloud_db.repository import (
     get_authors_to_discover,
     get_discovery_candidates,
@@ -1123,6 +1123,8 @@ def render_discovery_card(author):
 
     name = escape(author["name"])
     country = escape(author.get("country") or "")
+    iso3 = author.get("iso3")
+    country_flag = flag(iso3) if iso3 else ""
     source = _discovery_links(author.get("discovery_source") or "")
     suggested = _discovery_links(author.get("suggested_book") or "")
     note = _discovery_links(author.get("note") or "")
@@ -1152,7 +1154,7 @@ def render_discovery_card(author):
                 </div>
 
                 <div class="litlas-discovery-country">
-                    {country}
+                    {country_flag} {country}
                 </div>
 
                 <div class="litlas-discovery-lifespan">

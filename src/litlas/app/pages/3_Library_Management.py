@@ -1424,6 +1424,42 @@ div[class*="st-key-discovery_remove_"] button p {
     margin: 0 !important;
 }
 
+/* Discovery form — warm ivory inputs */
+
+/* Discovery author selector — warm parchment */
+
+.st-key-discovery_author_name [data-baseweb="select"] > div,
+.st-key-discovery_author_name [data-baseweb="select"] > div > div,
+.st-key-discovery_author_name [data-baseweb="input"],
+.st-key-discovery_author_name input {
+    background-color: #F7F1E5 !important;
+}
+
+.st-key-litlas_author_discoveries
+[data-baseweb="select"] > div,
+.st-key-litlas_author_discoveries
+[data-baseweb="input"],
+.st-key-litlas_author_discoveries
+[data-baseweb="base-input"],
+.st-key-litlas_author_discoveries
+[data-baseweb="textarea"],
+.st-key-litlas_author_discoveries input,
+.st-key-litlas_author_discoveries textarea {
+    background-color: #FBF7EF !important;
+}
+/* Breathing room above identity confirmation */
+
+.st-key-discovery_confirm_similar {
+    padding-top: 8px !important;
+}
+
+/* Separation between optional heading and fields */
+
+.st-key-litlas_discovery_optional_details
+[data-testid="stCaptionContainer"] {
+    padding-bottom: 8px !important;
+}
+
 /* Reduce vertical spacing throughout discovery */
 .st-key-litlas_author_discoveries,
 .st-key-litlas_author_discoveries
