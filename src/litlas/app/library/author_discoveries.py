@@ -667,7 +667,14 @@ def render_discovery_card(author):
 
                 {
                     f'<div class="litlas-discovery-book">'
-                    f'Suggested reading: <i>{suggested}</i></div>'
+                    '<svg width="17" height="17" viewBox="0 0 24 24" '
+                    'role="img" aria-label="Suggested reading" '
+                    'style="vertical-align:-3px;margin-right:6px" '
+                    'fill="none" stroke="#906847" stroke-width="1.6" '
+                    'stroke-linejoin="round"><title>Suggested reading</title>'
+                    '<path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/>'
+                    '</svg>'
+                    f'<i>{suggested}</i></div>'
                     if suggested else ""
                 }
 
@@ -693,7 +700,44 @@ def render_discovery_card(author):
 @st.dialog("Edit discovery details")
 def edit_discovery_dialog(author):
     author_id = author["author_id"]
-    st.subheader(author["name"])
+    st.html("""
+        <style>
+        [role="dialog"]:has(.litlas-discovery-edit-name) {
+            background: #F7F1E5 !important;
+            border: 1px solid #D4C1A7;
+            border-radius: 16px;
+            color: #594334;
+        }
+        [role="dialog"]:has(.litlas-discovery-edit-name) :is(h1,h2,h3,[data-testid="stDialogTitle"],[data-testid="stDialogTitle"] p) {
+            font: normal 22px/1.2 Georgia, serif !important;
+            color: #795740 !important;
+        }
+        .litlas-discovery-edit-name {
+            font: italic 20px/1.25 Georgia, serif;
+            color: #795740;
+            border-bottom: 1px solid #D4C1A7;
+            padding-bottom: 8px;
+        }
+        [role="dialog"]:has(.litlas-discovery-edit-name) label p {
+            font: 15px Georgia, serif !important;
+            color: #70543F !important;
+        }
+        [role="dialog"]:has(.litlas-discovery-edit-name) :is([data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="textarea"],input,textarea) {
+            background: #FFFBF3 !important;
+            color: #513E30 !important;
+            font: 16px Georgia, serif !important;
+        }
+        [role="dialog"]:has(.litlas-discovery-edit-name) [data-testid="stHorizontalBlock"] {
+            flex-wrap: nowrap !important;
+            gap: 8px !important;
+        }
+        [role="dialog"]:has(.litlas-discovery-edit-name) [data-testid="stColumn"] {
+            min-width: 0 !important;
+            flex: 1 1 0 !important;
+        }
+        </style>
+    """)
+    st.html(f'<div class="litlas-discovery-edit-name">{escape(author["name"])}</div>')
 
     new_source = st.text_input(
         "Discovered through",
@@ -717,7 +761,7 @@ def edit_discovery_dialog(author):
 
     with save_col:
         if st.button(
-            "Save Changes",
+            "Save",
             key=f"discovery_update_{author_id}",
         ):
             try:
