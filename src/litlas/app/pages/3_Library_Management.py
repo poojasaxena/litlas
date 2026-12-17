@@ -182,10 +182,11 @@ if is_postgres():
 TOOLS = [
     ("Add a Book", "📚"),
     ("Edit a Book", "📖"),
-    ("Author", "✒️"),
+    ("Echoes", "🪶"),
+    ("Explore Author", "✒️"),
+    ("Discover Authors", "🔍"),
     ("Favourites", "🤎"),
     ("Unforgotten", "📜"),
-    ("Echoes", "🪶"),
 ]
 
 
@@ -831,18 +832,6 @@ st.markdown(
    /* ==========================================
    AUTHOR NAVIGATION
    ========================================== */
-@media screen and (max-width: 640px) {
-    .st-key-litlas_author_navigation
-    [data-testid="stElementContainer"]:has(button[kind="secondary"]) {
-        display: none !important;
-    }
-}
-
-.st-key-litlas_author_navigation
-button[kind="secondary"] {
-    display: none !important;
-}
-
 /* Both navigation options */
 .st-key-litlas_author_navigation button {
     background: transparent !important;
@@ -1784,31 +1773,39 @@ st.markdown(
 
 author_icon_b64 = image_to_base64(AUTHOR_ICON)
 
+discover_icon_b64 = image_to_base64(illustration_path("discover"))
+
 st.markdown(
     f"""
     <style>
-    /* Vintage author illustration on the Author Details button */
     .st-key-tool_author_details
+    span[data-has-shortcut="false"] > span:first-child {{
+        background-image: url("data:image/png;base64,{author_icon_b64}") !important;
+    }}
+    .st-key-tool_discover_details
+    span[data-has-shortcut="false"] > span:first-child {{
+        background-image: url("data:image/png;base64,{discover_icon_b64}") !important;
+    }}
+    :is(.st-key-tool_author_details, .st-key-tool_discover_details)
     span[data-has-shortcut="false"] > span:first-child {{
         font-size: 0 !important;
         display: block !important;
         width: 80px !important;
         height: 60px !important;
-        background-image: url("data:image/png;base64,{author_icon_b64}") !important;
         background-position: center !important;
         background-repeat: no-repeat !important;
         background-size: contain !important;
     }}
 
     /* Hide the original emoji */
-    .st-key-tool_author_details
+    :is(.st-key-tool_author_details, .st-key-tool_discover_details)
     span[data-has-shortcut="false"] > span:first-child span {{
         visibility: hidden !important;
     }}
 
     /* Mobile illustration size */
     @media screen and (max-width: 640px) {{
-        .st-key-tool_author_details
+        :is(.st-key-tool_author_details, .st-key-tool_discover_details)
         span[data-has-shortcut="false"] > span:first-child {{
             width: 33px !important;
             height: 30px !important;
@@ -1899,19 +1896,33 @@ if "library_tool" not in st.session_state:
 
 with st.container(key="litlas_library_navigation"):
 
+    author_views = {
+        "Explore Author": "Explore an Author",
+        "Discover Authors": "Authors to Discover",
+    }
     columns = st.columns(len(TOOLS), gap="small")
 
     for column, (name, symbol) in zip(columns, TOOLS):
         with column:
-            selected = st.session_state.library_tool == name
-            label =name
+            view = author_views.get(name)
+            tool = "Author" if view else name
+            selected = st.session_state.library_tool == tool
+            if view:
+                selected = selected and st.session_state.get(
+                    "litlas_author_view", "Explore an Author"
+                ) == view
             if st.button(
-                label,
+                {
+                    "Explore Author": "Explore",
+                    "Discover Authors": "Discover",
+                    "Favourites": "Favourite",
+                }.get(name, name),
                 icon=symbol,
                 key={
                     "Add a Book": "tool_add_book",
                     "Edit a Book": "tool_edit_book",
-                    "Author": "tool_author_details",
+                    "Explore Author": "tool_author_details",
+                    "Discover Authors": "tool_discover_details",
                     "Favourites": "tool_favourite_details",
                     "Unforgotten": "tool_unforgotten_details",
                     "Echoes": "tool_echoes",
@@ -1919,7 +1930,9 @@ with st.container(key="litlas_library_navigation"):
                 type="primary" if selected else "secondary",
                 width="stretch",
             ):
-                st.session_state.library_tool = None if selected else name
+                st.session_state.library_tool = None if selected else tool
+                if view:
+                    st.session_state["litlas_author_view"] = view
                 st.rerun()
 
 
@@ -2096,24 +2109,14 @@ if selected_tool:
                     horizontal_alignment="left",
                     gap="small",
                 ):
-                    for view, key in (
-                        ("Explore an Author", "author_nav_explore"),
-                        ("Authors to Discover", "author_nav_discover"),
-                    ):
-                        selected = (
-                            st.session_state["litlas_author_view"] == view
-                        )
-
-                        if st.button(
-                            view,
-                            key=key,
-                            type="primary" if selected else "secondary",
-                            width="content",
-                        ):
-                            st.session_state["litlas_author_view"] = view
-                            st.rerun()
-
-                author_view = st.session_state["litlas_author_view"]
+                    author_view = st.session_state["litlas_author_view"]
+                    st.button(
+                        author_view,
+                        key="author_nav_discover" if author_view == "Authors to Discover"
+                        else "author_nav_explore",
+                        type="primary",
+                        width="content",
+                    )
 
                 # Authors to Discover
                 if author_view == "Authors to Discover":

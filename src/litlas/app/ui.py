@@ -912,6 +912,9 @@ def render_mobile_ledger():
                     display_label = {
                         "Add a Book": "Add",
                         "Edit a Book": "Edit",
+                        "Explore Author": "Explore",
+                        "Discover Authors": "Discover",
+                        "Favourites": "Favourite",
                     }.get(label, label)
 
                     if st.button(
