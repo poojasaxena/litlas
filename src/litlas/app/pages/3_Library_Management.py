@@ -83,7 +83,7 @@ render_page_header(
     mobile_ornament_offset_y=-12,   # Move the line up
     mobile_subtitle_offset_x=13,    # Where stories meet the world
     mobile_subtitle_offset_y=-12,   # Move “Where stories meet the world” up
-    mobile_header_bottom_gap=-20,    # Pull the mobile navigation up toward the header
+    mobile_header_bottom_gap=-90,    # Pull the mobile navigation up toward the header
 )
 
 # Handle a book-editing request from the map only once.
@@ -511,9 +511,13 @@ st.markdown(
 
 @media screen and (max-width: 640px) {
 
-    .st-key-litlas_editor_card {
-        padding: 10px 10px 6px !important;
-    }
+.st-key-litlas_editor_card {
+    padding: 10px 10px 6px !important;
+}
+
+.st-key-litlas_editor_card:has(.st-key-litlas_author_navigation) {
+    row-gap: 4px !important;
+}
     /* Hide desktop tool navigation on mobile */
     .st-key-litlas_library_navigation {
         display: none !important;
@@ -829,9 +833,13 @@ st.markdown(
    ========================================== */
 
 .st-key-litlas_author_navigation {
-    width: 100% !important;
-    gap: 24px !important;
-    margin-bottom: 4px !important;
+    gap: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.st-key-litlas_author_navigation
+button[kind="secondary"] {
+    display: none !important;
 }
 
 /* Both navigation options */
@@ -881,6 +889,21 @@ button[kind="primary"] p {
 
 /* Mobile */
 @media screen and (max-width: 640px) {
+
+.st-key-litlas_author_navigation
+button[kind="primary"] {
+    border-bottom: none !important;
+    padding: 2px 0 4px !important;
+}
+
+.st-key-litlas_author_navigation
+button[kind="primary"] p {
+    font-family: Georgia, serif !important;
+    font-size: 21px !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    color: #795740 !important;
+}
 
     .st-key-litlas_author_navigation {
         gap: 12px !important;
@@ -1983,7 +2006,19 @@ if selected_tool:
                             st.rerun()
 
     elif selected_tool == "Add a Book":
-        st.subheader("Add a Book")
+        st.html("""
+            <div style="
+                font-family: Georgia, serif;
+                font-size: 22px;
+                font-weight: 600;
+                font-style: italic;
+                color: #795740;
+                margin: 0;
+                padding: 0;
+            ">
+                Add a Book
+            </div>
+        """)
         st.caption("Add books directly to your literary collection.")
 
         editor_col, _ = st.columns([2, 1], gap="large")

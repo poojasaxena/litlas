@@ -313,6 +313,7 @@ div[class*="st-key-approve_portrait_identity_"] {
 
         .litlas-author-identity {
             gap: 8px;
+            padding-top: 10px;
             margin-bottom: 2px;
             flex-wrap: nowrap;
         }
