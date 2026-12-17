@@ -831,10 +831,11 @@ st.markdown(
    /* ==========================================
    AUTHOR NAVIGATION
    ========================================== */
-
-.st-key-litlas_author_navigation {
-    gap: 0 !important;
-    margin-bottom: 0 !important;
+@media screen and (max-width: 640px) {
+    .st-key-litlas_author_navigation
+    [data-testid="stElementContainer"]:has(button[kind="secondary"]) {
+        display: none !important;
+    }
 }
 
 .st-key-litlas_author_navigation
@@ -894,6 +895,12 @@ button[kind="primary"] p {
 button[kind="primary"] {
     border-bottom: none !important;
     padding: 2px 0 4px !important;
+}
+
+.st-key-author_nav_discover
+button[kind="primary"] {
+    padding-bottom: 0 !important;
+    min-height: 24px !important;
 }
 
 .st-key-litlas_author_navigation
@@ -1509,6 +1516,10 @@ div[class*="st-key-discovery_remove_"] button p {
 /* Mobile refinements */
 @media screen and (max-width: 640px) {
 
+.st-key-litlas_discovery_grid {
+
+    padding-top: 10px !important;
+}
     .st-key-litlas_author_discoveries,
     .st-key-litlas_author_discoveries
     [data-testid="stVerticalBlock"] {

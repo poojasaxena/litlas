@@ -1356,6 +1356,7 @@ def render_author_discoveries(is_mobile=False):
             font-size: 15px;
             font-style: italic;
             color: #906A52;
+            margin-top: -8px;
         ">
             Literary encounters yet to unfold.
         </div>
@@ -1370,8 +1371,6 @@ def render_author_discoveries(is_mobile=False):
 
     with st.expander("Add an author for discovery"):
         render_add_discovery()
-
-    st.html('<div style="height: 12px;"></div>')
 
     if not authors:
         st.html("""
