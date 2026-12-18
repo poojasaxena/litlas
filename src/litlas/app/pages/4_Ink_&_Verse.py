@@ -422,6 +422,43 @@ button[kind="primary"] p {
     unsafe_allow_html=True,
 )
 
+# ---------------------------------------------------------
+# Ink & Verse — internal literary navigation
+# ---------------------------------------------------------
+
+if "litlas_ink_verse_view" not in st.session_state:
+    st.session_state["litlas_ink_verse_view"] = (
+        "My Publications"
+    )
+
+with st.container(
+    key="litlas_ink_verse_navigation",
+    horizontal=True,
+    horizontal_alignment="center",
+    gap="small",
+):
+    for view, key in (
+        ("My Publications", "ink_nav_publications"),
+        ("Verses", "ink_nav_echoes"),
+    ):
+        selected = (
+            st.session_state["litlas_ink_verse_view"] == view
+        )
+
+        if st.button(
+            view,
+            key=key,
+            type="primary" if selected else "secondary",
+            width="content",
+        ):
+            st.session_state["litlas_ink_verse_view"] = view
+            st.rerun()
+
+
+if st.session_state["litlas_ink_verse_view"] == "Verses":
+    render_echoes_collection()
+    st.stop()
+
 st.markdown(
     '<p class="litlas-books-intro">'
     'Two languages, two poetry collections, a shared thread of thoughts and feelings...'
@@ -469,39 +506,3 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------------------------------------------------------
-# Ink & Verse — internal literary navigation
-# ---------------------------------------------------------
-
-if "litlas_ink_verse_view" not in st.session_state:
-    st.session_state["litlas_ink_verse_view"] = (
-        "My Publications"
-    )
-
-with st.container(
-    key="litlas_ink_verse_navigation",
-    horizontal=True,
-    horizontal_alignment="center",
-    gap="small",
-):
-    for view, key in (
-        ("My Publications", "ink_nav_publications"),
-        ("Echoes", "ink_nav_echoes"),
-    ):
-        selected = (
-            st.session_state["litlas_ink_verse_view"] == view
-        )
-
-        if st.button(
-            view,
-            key=key,
-            type="primary" if selected else "secondary",
-            width="content",
-        ):
-            st.session_state["litlas_ink_verse_view"] = view
-            st.rerun()
-
-
-if st.session_state["litlas_ink_verse_view"] == "Echoes":
-    render_echoes_collection()
-    st.stop()
