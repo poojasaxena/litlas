@@ -2030,20 +2030,6 @@ if selected_tool:
                             st.rerun()
 
     elif selected_tool == "Add a Book":
-        st.html("""
-            <div style="
-                font-family: Georgia, serif;
-                font-size: 22px;
-                font-weight: 600;
-                font-style: italic;
-                color: #795740;
-                margin: 0;
-                padding: 0;
-            ">
-                Add a Book
-            </div>
-        """)
-        st.caption("Add books directly to your literary collection.")
 
         editor_col, _ = st.columns([2, 1], gap="large")
 
@@ -2052,8 +2038,25 @@ if selected_tool:
                 border=True,
                 key="litlas_editor_card",
             ):
-                render_add_book()
+                st.html("""
+                    <div style="
+                        font-family: Georgia, serif;
+                        font-size: 21px;
+                        font-weight: 600;
+                        font-style: italic;
+                        color: #795740;
+                        margin: 0;
+                        padding: 0;
+                    ">
+                        Add a Book
+                    </div>
+                """)
 
+                st.caption(
+                    "Add books directly to your literary collection."
+                )
+
+                render_add_book()
 
     elif selected_tool == "Favourites":
         st.subheader("Favourites")
