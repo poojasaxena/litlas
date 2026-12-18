@@ -5,7 +5,6 @@ Public literary quotation collection for Ink & Verse.
 """
 
 from html import escape
-from collections import Counter
 
 import streamlit as st
 
@@ -16,7 +15,7 @@ def render_echoes_collection():
     """Display preserved literary quotations."""
 
     if not is_postgres():
-        st.info("Echoes requires the PostgreSQL backend.")
+        st.info("Verses requires the PostgreSQL backend.")
         return
 
     repo = get_repository()
@@ -25,12 +24,8 @@ def render_echoes_collection():
     echoes = repo.get_echoes()
 
     if not echoes:
-        st.caption("The Echoes collection is waiting to begin.")
+        st.caption("No passages have been published yet.")
         return
-
-    author_counts = Counter(
-        echo["author_id"] for echo in echoes
-    )
 
     author_names = {
         echo["author_id"]: echo["author"]
@@ -42,37 +37,13 @@ def render_echoes_collection():
         key=lambda author_id: author_names[author_id].casefold(),
     )
 
-    st.html("""
-        <div class="litlas-echoes-intro">
-            Words that stayed with me
-        </div>
-    """)
-
-    st.html(f"""
-        <div class="litlas-echoes-summary">
-            {len(echoes)} passages ·
-            {len(author_names)} literary voices
-        </div>
-    """)
-
-    # Compact, centred author selector.
-    _, filter_col, _ = st.columns([1, 2, 1])
-
-    with filter_col:
-        selected_author = st.selectbox(
-            "Literary voices",
-            options=[None, *author_ids],
-            format_func=lambda author_id: (
-                "All literary voices"
-                if author_id is None
-                else (
-                    f"{author_names[author_id]} "
-                    f"({author_counts[author_id]})"
-                )
-            ),
-            label_visibility="collapsed",
-            key="public_echoes_author_filter",
-        )
+    selected_author = st.selectbox(
+        "Filter verses by author",
+        options=[None, *author_ids],
+        format_func=lambda key: "All authors" if key is None else author_names[key],
+        label_visibility="collapsed",
+        key="public_echoes_author_filter",
+    )
 
     if selected_author is not None:
         echoes = [
@@ -80,61 +51,32 @@ def render_echoes_collection():
             if echo["author_id"] == selected_author
         ]
 
-    fragments = []
-
+    cards = []
     for echo in echoes:
-
-        quotation = escape(echo["quote_text"])
-        author = escape(echo["author"])
-
-        # Avoid repeating the title when the poem
-        # and collection have identical names.
-        source_parts = list(dict.fromkeys(
-            part for part in (
-                echo.get("source_title"),
-                echo.get("work_title"),
-            )
-            if part
+        author = echo["author"]
+        source = (echo.get("source_title") or "").strip()
+        work = (echo.get("work_title") or echo.get("work_title_fallback") or "").strip()
+        title = source or work or author
+        credit = " · ".join(dict.fromkeys(
+            part for part in (author, work, echo.get("attribution"))
+            if part and part != title
         ))
-
-        source = escape(" · ".join(source_parts))
-
-        attribution = escape(
-            echo.get("attribution") or ""
+        byline = (
+            f'<div class="verse-credit">{escape(credit)}</div>' if credit else ""
         )
-
-        attribution_html = (
-            f'<div class="litlas-public-echo-attribution">'
-            f'{attribution}</div>'
-            if attribution else ""
-        )
-
-        fragments.append(f"""
-            <article class="litlas-public-echo">
-
-                <div class="litlas-public-echo-text">{quotation}</div>
-
-                <div class="litlas-public-echo-credit">
-                    <div class="litlas-public-echo-author">
-                        {author}
-                    </div>
-                    <div class="litlas-public-echo-source">
-                        {source}
-                    </div>
-                    {attribution_html}
+        cards.append(f'''
+            <article class="litlas-verse">
+                <div class="verse-heading" role="heading" aria-level="2">
+                    <span>{escape(title)}</span>
+                    <span class="verse-jewel" aria-hidden="true">❦</span>
                 </div>
-
+                {byline}
+                <div class="verse-lines">{escape(echo["quote_text"])}</div>
             </article>
-        """)
-
-    separator = """
-        <div class="litlas-echo-ornament">
-            <span></span> ❦ <span></span>
-        </div>
-    """
+        ''')
 
     st.html(
-        '<div class="litlas-public-echoes">'
-        + separator.join(fragments)
+        '<div class="litlas-verses">'
+        + "".join(cards)
         + '</div>'
     )

@@ -32,7 +32,7 @@ is_mobile = is_mobile_browser()
 
 render_page_header(
     "Ink & Verse",
-    "My literary world, in my own words",
+    "Words that I have written and words that stayed with me",
     illustration="book_author",
     illustration_size=230,
     illustration_top=-42,
@@ -219,8 +219,8 @@ st.markdown(
 @media screen and (max-width: 650px) {
     .stMarkdown p.litlas-books-intro {
         font-size: 0.85rem !important;
-        margin-top: 20px !important;
-        margin-bottom: 12px;
+        margin-top: 0 !important;
+        margin-bottom: 4px;
     }
 }
 /* ==========================================
@@ -269,95 +269,116 @@ button[kind="primary"] p {
     color: #795740 !important;
 }
 
+/* Verses author dropdown */
+div[role="listbox"] {
+    background: #FFFCF7 !important;
+    border: 1px solid #D4C1A7 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px rgba(88, 65, 47, 0.10) !important;
+}
+
+div[role="option"] {
+    background: #FFFCF7 !important;
+    color: #58412F !important;
+    font-family: Georgia, serif !important;
+    font-size: 16px !important;
+    padding: 4px 14px !important;
+    line-height: 20px !important;
+    min-height: 32px !important;
+    height: 32px !important;
+}
+
+div[role="option"]:hover,
+div[role="option"][data-focused="true"],
+div[role="option"][aria-selected="true"] {
+    background: #F0E6D7 !important;
+}
+.st-key-public_echoes_author_filter
+.react-aria-ComboBox [role="group"]:focus-within {
+    border-color: #A47B43 !important;
+    box-shadow: 0 0 0 1px #A47B43 !important;
+}
 
 /* ==========================================
-   ECHOES — LITERARY COLLECTION
+   VERSES — PARCHMENT CARDS
    ========================================== */
 
-.litlas-echoes-intro {
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: 21px;
-    font-style: italic;
-    color: #96785D;
-    margin: 4px 0;
-}
-
-.litlas-echoes-summary {
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: 12px;
-    color: #99836C;
-    margin-bottom: 12px;
-}
-
-.litlas-public-echoes {
-    width: 90%;
+.litlas-verses {
     max-width: 760px;
-    margin: 12px auto 30px;
+    margin-inline: auto;
 }
 
-.litlas-public-echo {
-    padding: 14px 12px;
+/* Compact literary author filter */
+.st-key-public_echoes_author_filter {
+    margin-left: auto !important;
+    margin-right: 0 !important;
 }
 
-.litlas-public-echo-text {
+/* Verses author filter — warm ivory */
+.st-key-public_echoes_author_filter
+.react-aria-ComboBox [role="group"],
+.st-key-public_echoes_author_filter input,
+.st-key-public_echoes_author_filter button {
+    background-color: #FFFCF7 !important;
+}
+
+.st-key-public_echoes_author_filter input {
+    background: transparent !important;
+    font-family: Georgia, serif !important;
+    font-size: 15px !important;
+    font-style: italic !important;
+    color: #795740 !important;
+    text-align: left !important;
+}
+
+.st-key-public_echoes_author_filter button {
+    background: transparent !important;
+    color: #795740 !important;
+}
+
+.litlas-verses {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+.litlas-verse {
+    padding: 16px clamp(13px, 3vw, 24px) 20px;
+    background: #F7F0E4;
+    border: 1px solid #D4C1A7;
+    border-radius: 10px;
     font-family: Georgia, serif;
-    font-size: 20px;
-    font-style: italic;
-    color: #58412F;
-    line-height: 1.65;
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    text-align: center;
+    overflow-wrap: anywhere;
 }
 
-.litlas-public-echo-credit {
-    text-align: right;
-    margin-top: 12px;
-}
-
-.litlas-public-echo-author {
-    font-family: Georgia, serif;
-    font-size: 15px;
-    color: #795740;
-}
-
-.litlas-public-echo-source {
-    font-family: Georgia, serif;
-    font-size: 12px;
-    font-style: italic;
-    color: #99836C;
-    margin-top: 2px;
-}
-
-.litlas-public-echo-attribution {
-    font-family: Georgia, serif;
-    font-size: 12px;
-    color: #99836C;
-    margin-top: 3px;
-}
-
-
-/* Delicate literary separator */
-
-.litlas-echo-ornament {
+.litlas-verse .verse-heading {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: #B49A7D;
-    font-size: 17px;
-    margin: 4px auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    color: #795740;
+    font: italic 600 21px/1.2 Georgia, serif;
 }
 
-.litlas-echo-ornament span {
-    display: block;
-    height: 1px;
-    width: 65px;
-    background: #D4C1A7;
+.litlas-verse .verse-jewel {
+    color: #AD793B;
+    font: 26px/1 Georgia, serif;
 }
 
+.litlas-verse .verse-credit {
+    margin-top: 4px;
+    color: #805E43;
+    font: italic 14px/1.4 Georgia, serif;
+}
+
+.litlas-verse .verse-lines {
+    margin-top: 14px;
+    color: #453326;
+    font: normal clamp(16px, 2vw, 18px)/1.56 Georgia, serif;
+    text-align: left;
+    white-space: pre-wrap;
+}
 
 /* Mobile */
 
@@ -376,45 +397,6 @@ button[kind="primary"] p {
         font-size: 15px !important;
     }
 
-    .litlas-echoes-intro {
-        font-size: 17px;
-    }
-
-    .litlas-echoes-summary {
-        font-size: 11px;
-        margin-bottom: 6px;
-    }
-
-    .litlas-public-echoes {
-        width: 100%;
-        margin: 6px auto 18px;
-    }
-
-    .litlas-public-echo {
-        padding: 10px 4px;
-    }
-
-    .litlas-public-echo-text {
-        font-size: 15px;
-        line-height: 1.6;
-    }
-
-    .litlas-public-echo-credit {
-        margin-top: 8px;
-    }
-
-    .litlas-public-echo-author {
-        font-size: 13px;
-    }
-
-    .litlas-public-echo-source,
-    .litlas-public-echo-attribution {
-        font-size: 11px;
-    }
-
-    .litlas-echo-ornament span {
-        width: 40px;
-    }
 }
 
     </style>
@@ -427,9 +409,7 @@ button[kind="primary"] p {
 # ---------------------------------------------------------
 
 if "litlas_ink_verse_view" not in st.session_state:
-    st.session_state["litlas_ink_verse_view"] = (
-        "My Publications"
-    )
+    st.session_state["litlas_ink_verse_view"] = "Ink on Paper"
 
 with st.container(
     key="litlas_ink_verse_navigation",
@@ -438,7 +418,7 @@ with st.container(
     gap="small",
 ):
     for view, key in (
-        ("My Publications", "ink_nav_publications"),
+        ("Ink on Paper", "ink_nav_publications"),
         ("Verses", "ink_nav_echoes"),
     ):
         selected = (
