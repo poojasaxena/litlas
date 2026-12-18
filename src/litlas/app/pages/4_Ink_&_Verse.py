@@ -32,7 +32,7 @@ is_mobile = is_mobile_browser()
 
 render_page_header(
     "Ink & Verse",
-    "Words that I have written and words that stayed with me",
+    "Words I wrote, words that stayed.",
     illustration="book_author",
     illustration_size=230,
     illustration_top=-42,

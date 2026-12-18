@@ -939,6 +939,23 @@ button[kind="primary"] p {
     color: #99836C !important;
 }
 
+/* Desktop author headings */
+@media screen and (min-width: 641px) {
+
+    .st-key-litlas_author_navigation
+    button[kind="primary"] {
+        border-bottom: none !important;
+        padding: 0 !important;
+        min-height: 28px !important;
+    }
+
+    .st-key-litlas_author_navigation
+    button[kind="primary"] p {
+        font-size: 25px !important;
+        color: #795740 !important;
+    }
+}
+
 /* ==========================================
    AUTHORS TO DISCOVER
    ========================================== */

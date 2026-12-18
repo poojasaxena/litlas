@@ -1,5 +1,6 @@
 """On-demand, exportable reading postcard for a completed-book year."""
 
+from email.mime import image
 from functools import lru_cache
 from io import BytesIO
 
@@ -7,7 +8,7 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont, ImageOps, features
 import streamlit as st
 
-from litlas.app.ui import is_mobile_browser
+from litlas.app.ui import is_mobile_browser, load_logo_path
 from litlas.processing.countries import (
     explored_country_codes,
     litlas_country_features,
@@ -323,7 +324,33 @@ def _draw_header(image, draw, year):
     logo = _logo_art(ILLUSTRATIONS_DIR / "litlas_logo.png", LITLAS_LOGO_SIZE)
     image.paste(logo, (CONTENT_MARGIN, 42), logo)
 
-    author_logo = _logo_art(ASSETS_DIR / "branding" / "author_logo.png", AUTHOR_LOGO_SIZE)
+    author_path = load_logo_path()
+
+    if author_path and author_path.suffix.lower() == ".svg":
+        from resvg_py import svg_to_bytes
+
+        svg = author_path.read_text(encoding="utf-8")
+
+        with Image.open(
+            BytesIO(bytes(svg_to_bytes(svg_string=svg, width=600)))
+        ) as source:
+            author_logo = source.convert("RGBA")
+
+        bounds = author_logo.getchannel("A").getbbox()
+
+        if bounds:
+            author_logo = author_logo.crop(bounds)
+
+        author_logo = ImageOps.contain(
+            author_logo,
+            AUTHOR_LOGO_SIZE,
+            Image.Resampling.LANCZOS,
+        )
+    else:
+        author_logo = _logo_art(
+            author_path or ASSETS_DIR / "branding" / "author_logo.png",
+            AUTHOR_LOGO_SIZE,
+        )
     author_x = WIDTH - CONTENT_MARGIN - author_logo.width
     author_y = 42 + (logo.height - author_logo.height) // 2
     image.paste(author_logo, (author_x, author_y), author_logo)
