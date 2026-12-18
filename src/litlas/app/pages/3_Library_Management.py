@@ -516,7 +516,8 @@ st.markdown(
     padding: 10px 10px 6px !important;
 }
 
-.st-key-litlas_editor_card:has(.st-key-litlas_author_navigation) {
+.st-key-litlas_editor_card:has(.st-key-litlas_author_navigation),
+.st-key-litlas_editor_card:has(.st-key-litlas_add_book_identity) {
     row-gap: 4px !important;
 }
     /* Hide desktop tool navigation on mobile */
@@ -1956,10 +1957,6 @@ if selected_tool:
 
     elif selected_tool == "Edit a Book":
         with st.container(gap="xxsmall"):
-            st.subheader("Edit a Book")
-            st.caption(
-                "Revise your personal book ratings and page counts."
-            )
 
             editor_col, confirm_col = st.columns(
                 [2, 1],
@@ -1971,7 +1968,26 @@ if selected_tool:
                 with st.container(
                     border=True,
                     key="litlas_editor_card",
+                    gap="xxsmall",
                 ):
+                    st.html("""
+                        <div style="
+                            font-family: Georgia, serif;
+                            font-size: 21px;
+                            font-weight: 600;
+                            font-style: italic;
+                            color: #795740;
+                            margin: 0;
+                            padding: 0;
+                        ">
+                            Edit a Book
+                        </div>
+                    """)
+
+                    st.caption(
+                        "Revise your personal book ratings and page counts."
+                    )
+
                     render_book_editor_contents(show_heading=False)
 
             # Right: deletion confirmation

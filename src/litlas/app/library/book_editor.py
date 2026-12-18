@@ -27,27 +27,37 @@ RATING_OPTIONS = {
     "5 ★": 5.0,
 }
 
-st.html("""
+BOOK_EDITOR_CSS = """
 <style>
 .st-key-compact_book_editor [data-testid="stVerticalBlock"] {
     gap: 0.1rem !important;
 }
 
-/* Save to Litlas — warm brown */
-div.st-key-book_save_area button[kind="secondary"] {
-    background-color: #906A52 !important;
-    border: 1px solid #906A52 !important;
-    color: #FFFFFF !important;
-    border-radius: 7px !important;
+/* Save to Litlas */
+.st-key-book_save_button [data-testid="stButton"] {
+    display: flex !important;
+    justify-content: center !important;
 }
 
-div.st-key-book_save_area button[kind="secondary"]:hover {
-    background-color: #79533D !important;
-    border-color: #79533D !important;
+.st-key-book_save_button button {
+    background: #8B634B !important;
+    border: 1px solid #8B634B !important;
+    color: #FFF9F1 !important;
+    border-radius: 6px !important;
+    width: 200px !important;
+    max-width: 100% !important;
+    min-height: 42px !important;
 }
 
-div.st-key-book_save_area button[kind="secondary"] p {
-    color: #FFFFFF !important;
+.st-key-book_save_button button p {
+    color: #FFF9F1 !important;
+    font-family: Georgia, serif !important;
+    font-size: 15px !important;
+}
+
+.st-key-book_save_button button:hover {
+    background: #6E4B3A !important;
+    border-color: #6E4B3A !important;
 }
 
 /* Delete remains a separate, small, darker text action. */
@@ -93,7 +103,7 @@ div.st-key-book_save_area button[kind="secondary"] p {
 }
 
 </style>
-""")
+"""
 
 
 @st.dialog("Delete book?")
@@ -130,7 +140,7 @@ def confirm_book_delete(book_id: str, title: str, author: str):
 
 def render_book_editor_contents(show_heading=True):
     """Render the searchable book editor in the current location."""
-
+    st.html(BOOK_EDITOR_CSS)
     if st.session_state.pop("reset_delete_confirmation", False):
         st.session_state.pop("confirm_delete_book_checkbox", None)
     if st.session_state.pop("reset_book_selection", False):
