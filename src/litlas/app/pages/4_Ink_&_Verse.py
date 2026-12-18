@@ -384,6 +384,32 @@ div[role="option"][aria-selected="true"] {
 
 @media screen and (max-width: 650px) {
 
+.litlas-verses {
+    gap: 8px;
+}
+
+.litlas-verse {
+    padding: 10px 12px;
+}
+
+.litlas-verse .verse-heading {
+    font-size: 18px;
+}
+
+.litlas-verse .verse-jewel {
+    font-size: 21px;
+}
+
+.litlas-verse .verse-credit {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.litlas-verse .verse-lines {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 8px;
+}
     .st-key-litlas_ink_verse_navigation {
         gap: 12px !important;
         margin-bottom: 4px !important;

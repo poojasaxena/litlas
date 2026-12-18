@@ -7,7 +7,7 @@ Public literary quotation collection for Ink & Verse.
 from html import escape
 
 import streamlit as st
-
+from litlas.app.popups import flag
 from litlas.db_backend import get_repository, is_postgres
 
 
@@ -54,11 +54,21 @@ def render_echoes_collection():
     cards = []
     for echo in echoes:
         author = echo["author"]
+        country = echo.get("country") or ""
+        iso3 = echo.get("iso3") or ""
+        country_flag = flag(iso3) if iso3 else ""
+
+        country_label = f"{country_flag} {country}".strip()
         source = (echo.get("source_title") or "").strip()
         work = (echo.get("work_title") or echo.get("work_title_fallback") or "").strip()
         title = source or work or author
         credit = " · ".join(dict.fromkeys(
-            part for part in (author, work, echo.get("attribution"))
+            part for part in (
+                author,
+                country_label,
+                work,
+                echo.get("attribution"),
+            )
             if part and part != title
         ))
         byline = (
